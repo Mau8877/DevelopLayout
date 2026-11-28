@@ -4,7 +4,7 @@ import { loginSchema } from '../schemas'
 
 describe('loginSchema', () => {
   it('acepta credenciales válidas', () => {
-    expect(loginSchema.safeParse({ email: 'a@b.co', password: 'ClaveSegura123' }).success).toBe(true)
+    expect(loginSchema.safeParse({ email: 'a@b.co', password: 'ClaveSegura123' }).success).toBe(true) // gitleaks:allow
   })
 
   it('rechaza campos vacíos con mensajes en español', () => {
@@ -16,7 +16,7 @@ describe('loginSchema', () => {
   })
 
   it('rechaza un correo inválido', () => {
-    const result = loginSchema.safeParse({ email: 'no-es-correo', password: 'ClaveSegura123' })
+    const result = loginSchema.safeParse({ email: 'no-es-correo', password: 'ClaveSegura123' }) // gitleaks:allow
     expect(traducirMensaje(result.error?.issues[0].message)).toBe('El correo no es válido')
   })
 
