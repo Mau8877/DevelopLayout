@@ -38,7 +38,7 @@ filtra `ci.yml` pasa a importar otro, se agrega también a ese filtro.
 ## `project:init`: convertir la plantilla en un proyecto nuevo
 
 ```bash
-pnpm project:init --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme [--dry-run]
+pnpm project:init --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --titular "Acme S.R.L." [--dry-run]
 ```
 
 Cambia los nombres genéricos de la plantilla en backend, web, mobile, Docker, CI y scripts. Se usa una sola vez sobre una copia sin cambios pendientes y no toca ningún `.env`. Guía completa en [docs/README.md](../docs/README.md).
@@ -48,6 +48,10 @@ Cambia los nombres genéricos de la plantilla en backend, web, mobile, Docker, C
   README y de `CLAUDE.md`, la descripción de la app, la prueba de inicialización
   del CI, y marca la auditoría como heredada. Usa marcas `plantilla:...` en esos
   archivos: no las quites.
+- **Licencia:** `LICENSE` pasa a ser MIT a nombre de `--titular`, con el año
+  actual. `LICENSE-PLANTILLA` viaja sin cambios: es el aviso MIT del código que
+  viene de la plantilla, que su licencia exige conservar. La prueba falla si deja
+  de coincidir con la licencia de la plantilla.
 - Reemplaza una **lista cerrada** de nombres. Si agregás un contenedor nuevo con el prefijo de la plantilla, sumalo a `RECURSOS` en `init-project.mjs`.
 - No armes esos nombres al ejecutar, juntando el prefijo con una variable: escribilos enteros, o no se pueden renombrar. Las pruebas lo detectan.
 - Mientras el repo sea la plantilla, una prueba lo recorre entero y falla si quedaría algún nombre conocido o si una regla ya no encuentra nada.

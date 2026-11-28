@@ -12,7 +12,9 @@ import {
 } from './init-project.mjs';
 import { problemasDeHerencia } from './ensayo-init.mjs';
 
-const DATOS = { nombre: 'Acme Tienda', slug: 'acme-tienda', paquete: 'org.acme.web' };
+const DATOS = {
+  nombre: 'Acme Tienda', slug: 'acme-tienda', paquete: 'org.acme.web', titular: 'Acme S.R.L.', anio: 2031,
+};
 const valores = crearValores(DATOS);
 const cambiar = (ruta, texto) => transformar(ruta, texto, crearReglas(valores));
 
@@ -141,8 +143,34 @@ describe('lo que un proyecto nuevo no hereda', () => {
       /A new Flutter project/);
   });
 
+  it('deja la licencia MIT a nombre del titular nuevo, sin interpretar sus símbolos', () => {
+    const original = 'MIT License\n\nCopyright (c) 2026 Mau8877\n\nPermission is hereby granted\n';
+
+    assert.equal(aplicado('LICENSE', original), 'MIT License\n\nCopyright (c) 2031 Acme S.R.L.\n\nPermission is hereby granted\n');
+    assert.equal(transformar('LICENSE', original, crearReglas({ ...valores, titular: "O'Neil & Hijos (Sur)" })),
+      original.replace('2026 Mau8877', "2031 O'Neil & Hijos (Sur)"));
+  });
+
+  it('exige un titular de una línea y sin símbolos de código', () => {
+    for (const titular of [undefined, '', '   ', 'Dos\nlíneas', '<script>', 'a'.repeat(81), '$1']) {
+      assert.throws(() => crearValores({ ...DATOS, titular }), /--titular/, String(titular));
+    }
+    assert.equal(crearValores({ ...DATOS, titular: '  José Núñez, S.A.  ' }).titular, 'José Núñez, S.A.');
+  });
+
+  it('el aviso de la plantilla contiene entera su licencia', () => {
+    const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+    const leerLf = (ruta) => readFileSync(join(raiz, ruta), 'utf8').replaceAll('\r\n', '\n');
+    const aviso = leerLf('LICENSE-PLANTILLA');
+    const permiso = (texto) => texto.slice(texto.indexOf('Permission is hereby granted'));
+
+    assert.match(aviso, /Copyright \(c\) 2026 Mau8877/);
+    assert.equal(permiso(aviso), permiso(leerLf('LICENSE')));
+  });
+
   it('la revisión de herencia detecta cada cosa que quedara', () => {
     const sucio = {
+      LICENSE: 'Copyright (c) 2026 Mau8877', 'LICENSE-PLANTILLA': '',
       '.gitleaksignore': '# c\nabc:ruta:regla:1\n',
       'README.md': 'Plantilla base', '.claude/CLAUDE.md': 'Plantilla base',
       'docs/seguridad/AUDITORIA_OWASP.md': '', 'projects/mobile/pubspec.yaml': 'A new Flutter project',
@@ -150,7 +178,7 @@ describe('lo que un proyecto nuevo no hereda', () => {
       '.github/workflows/ci.yml': '  inicializacion:\n', 'package.json': '"test:init"',
     };
 
-    assert.equal(problemasDeHerencia((ruta) => sucio[ruta]).length, 9);
+    assert.equal(problemasDeHerencia((ruta) => sucio[ruta]).length, 11);
   });
 });
 

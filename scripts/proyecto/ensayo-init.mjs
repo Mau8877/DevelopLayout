@@ -16,16 +16,22 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const PROYECTO = { nombre: 'Proyecto de Ensayo', slug: 'proyecto-ensayo', paquete: 'com.ensayo' };
+export const PROYECTO = {
+  nombre: 'Proyecto de Ensayo', slug: 'proyecto-ensayo', paquete: 'com.ensayo', titular: 'Equipo de Ensayo S.R.L.',
+};
 
 /**
  * Lo que un proyecto recién creado no debe traer de la plantilla.
  * `leer(ruta)` devuelve el texto del archivo del proyecto.
  */
-export function problemasDeHerencia(leer, nombre = PROYECTO.nombre) {
+export function problemasDeHerencia(leer, nombre = PROYECTO.nombre, titular = PROYECTO.titular) {
   const problemas = [];
   const revisar = (mal, descripcion) => mal && problemas.push(descripcion);
 
+  const licencia = leer('LICENSE');
+  revisar(!licencia.includes(titular) || licencia.includes('Mau8877') || !licencia.includes('Permission is hereby granted'),
+    'LICENSE no es una MIT a nombre del titular del proyecto');
+  revisar(!leer('LICENSE-PLANTILLA').includes('Mau8877'), 'falta el aviso MIT de la plantilla en LICENSE-PLANTILLA');
   revisar(leer('.gitleaksignore').split(/\r?\n/).some((l) => l.trim() && !l.startsWith('#')),
     '.gitleaksignore conserva excepciones de la plantilla');
   for (const ruta of ['README.md', '.claude/CLAUDE.md']) {
@@ -134,7 +140,7 @@ function main(argumentos) {
     git(copia, 'init', '-q', '-b', 'main');
     guardar(copia, 'chore[REPO]: Copiar la plantilla');
     correr('Inicializar el proyecto',
-      `node scripts/proyecto/init-project.mjs --nombre "${PROYECTO.nombre}" --slug ${PROYECTO.slug} --paquete ${PROYECTO.paquete}`,
+      `node scripts/proyecto/init-project.mjs --nombre "${PROYECTO.nombre}" --slug ${PROYECTO.slug} --paquete ${PROYECTO.paquete} --titular "${PROYECTO.titular}"`,
       copia);
 
     const problemas = problemasDeHerencia((ruta) => readFileSync(join(copia, ruta), 'utf8'));
