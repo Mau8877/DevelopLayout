@@ -220,6 +220,39 @@ el almacenamiento de archivos preparado para los proyectos que nazcan de ella.
   **Solo scrapea el backend** — no hay métricas de frontend, postgres,
   redis ni minio configuradas (ninguno expone un endpoint Prometheus hoy).
 
+### `alertmanager` y las reglas de alerta
+
+Prometheus evalúa `infrastructure/prometheus/alerts.yml` y `alertmanager`
+(`prom/alertmanager:v0.35.1`) envía cada alerta **por correo**, y otro cuando se
+resuelve.
+
+| Alerta | Cuándo avisa |
+| --- | --- |
+| `BackendSinResponder` | Prometheus no lee el backend desde hace 2 minutos |
+| `ErroresDelServidor` | Más de 5 respuestas 5xx en 5 minutos |
+| `MuchasPeticionesSinAutenticar` | Más de 50 respuestas 401 en 5 minutos |
+| `MuchosAccesosDenegados` | Más de 20 respuestas 403 en 5 minutos |
+| `MuchasPeticionesLimitadas` | Más de 50 respuestas 429 en 5 minutos |
+| `TopeDeIntentosPorCuenta` | Una cuenta llegó a su tope de intentos sumando todas las IP |
+
+- **A quién avisa:** `ALERT_EMAIL_TO`. En desarrollo cae en Mailpit
+  (http://localhost:8025) y la interfaz de Alertmanager está en
+  http://localhost:9093. En producción es **obligatoria**, usa el mismo SMTP que
+  la aplicación y no publica puertos.
+- Alertmanager no admite variables en su archivo: lo arma
+  `infrastructure/alertmanager/iniciar.sh` al arrancar. La contraseña SMTP queda
+  en un archivo en memoria, no en la configuración.
+- Los umbrales son un punto de partida: ajústalos al tráfico real.
+- ! No ven los 429 que corta nginx antes de llegar al backend (quedan en el log
+  de acceso del proxy). Y si se cae todo el servidor, tampoco hay quien avise:
+  para eso hace falta un control externo, que depende del despliegue.
+
+Cada regla tiene sus casos en `alerts.test.yml` (los corre el job `docker` del CI):
+
+```bash
+docker run --rm -v "$PWD/infrastructure/prometheus:/p:ro" -w /p --entrypoint promtool prom/prometheus:v3.14.0 test rules alerts.test.yml
+```
+
 ### 2.8 `grafana` — visualización de métricas
 
 - **Imagen**: `grafana/grafana:13.3.0` (tag fijo).
@@ -291,6 +324,7 @@ la segunda capa de defensa para el mismo problema.
 | `redis_data` | `app-redis_data` | Persistencia AOF de Redis | `docker compose down -v` |
 | `minio_data` | `app-minio_data` | Objetos guardados en MinIO | `docker compose down -v` |
 | `prometheus_data` | `app-prometheus_data` | Historial de métricas | `docker compose down -v` |
+| `alertmanager_data` | `app-alertmanager_data` | Silencios y avisos ya enviados | `docker compose down -v` |
 | `frontend_node_modules_root` | `app-frontend-node_modules-root` | `node_modules` de la raíz del workspace pnpm, **dentro del contenedor** | `docker compose down -v` o `docker compose rm -f -s -v frontend` |
 | `frontend_node_modules_pkg` | `app-frontend-node_modules-pkg` | `node_modules` de `projects/frontend/`, **dentro del contenedor** | ídem |
 
@@ -370,7 +404,7 @@ Usadas por `docker-compose.yml` (y por `docker-compose.prod.yml`) para levantar 
 | `MINIO_ROOT_USER` | `minio_admin` | Usuario admin de MinIO (mínimo 3 caracteres, si no MinIO no arranca) |
 | `MINIO_ROOT_PASSWORD` | `CAMBIAME` | Password admin de MinIO (obligatoria, **mínimo 8 caracteres**, si no MinIO tira `FATAL` y no arranca) |
 
-Solo para producción (ver sección 7c): `TLS_CERT_DIR`, `CORS_ALLOWED_ORIGINS`, `MINIO_IMAGE` y `APP_VERSION`.
+Solo para producción (ver sección 7c): `TLS_CERT_DIR`, `CORS_ALLOWED_ORIGINS`, `MINIO_IMAGE`, `APP_VERSION` y `ALERT_EMAIL_TO`.
 
 ### 6.2 Backend (`projects/backend/.env`, a partir de `.env.example`)
 
@@ -512,14 +546,16 @@ docker compose -f docker-compose.prod.yml --env-file .env up -d --build
 | Código | bind mount + hot reload | imágenes construidas, sin bind mounts |
 | `docker.sock` | montado (Testcontainers) | **no se monta** |
 | Puertos publicados | todos, en `127.0.0.1` | solo el proxy: `80` (redirige) y `443` (TLS) |
-| Postgres, Redis, MinIO, Prometheus, Grafana | accesibles desde el host | solo red interna |
+| Postgres, Redis, MinIO, Prometheus, Alertmanager, Grafana | accesibles desde el host | solo red interna |
 | Proxy | `nginx.conf`, HTTP | `nginx.prod.conf`, TLS 1.2/1.3, HSTS, CSP estricto |
 | Contenedores | root en varios | sin root, `cap_drop: ALL`, `no-new-privileges`, `read_only` donde aplica |
 
 Variables obligatorias además de las de desarrollo (el compose falla si
 faltan): `TLS_CERT_DIR` (carpeta con `fullchain.pem` y `privkey.pem`),
-`CORS_ALLOWED_ORIGINS` (origen HTTPS del frontend) y `MINIO_IMAGE` (tag o
-digest fijo). `APP_VERSION` es opcional (tag de las imágenes construidas).
+`CORS_ALLOWED_ORIGINS` (origen HTTPS del frontend), `MINIO_IMAGE` (tag o
+digest fijo), `APP_VERSION` (tag de las imágenes que se construyen, por ejemplo
+el commit; así se puede volver a la anterior) y `ALERT_EMAIL_TO` (quién recibe
+las alertas).
 
 **Permisos de la clave privada TLS.** El proxy corre como uid `101` (sin
 root), así que `privkey.pem` tiene que poder leerla ese usuario; si no,
@@ -586,6 +622,47 @@ Grafana y Prometheus no tienen puertos: se consultan por túnel SSH o con
 - Config base del backend segura; lo cómodo (Swagger, `show-sql`, health
   detallado) solo en el perfil `dev`.
 
+## 7e. Compilar y firmar la app Android
+
+El release **no se firma con la clave de debug**: sin tu clave, la compilación se
+detiene con un mensaje.
+
+1. Crea tu clave **una sola vez** y guarda una copia en un lugar seguro: sin ella
+   no se puede publicar una actualización. `keytool` viene con el JDK y pide la
+   contraseña sin dejarla en el historial:
+
+   ```bash
+   keytool -genkeypair -v -keystore mi-app.jks -alias mi-app -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+2. Copia `projects/mobile/android/key.properties.example` como `key.properties`
+   y complétalo (`storeFile` admite una ruta completa). Git ignora ese archivo y
+   los `.jks`.
+3. Compila **ofuscado**, guardando los símbolos de cada versión para poder leer
+   sus errores (no se publican):
+
+   ```bash
+   cd projects/mobile
+   flutter build apk --release --obfuscate --split-debug-info=build/symbols
+   ```
+
+Fuera de debug, Android no permite capturar ni grabar la pantalla y la vista de
+apps recientes sale en blanco. En iOS se tapa la pantalla en el selector de apps;
+una captura hecha por la propia persona no se puede impedir. La firma y la
+distribución en iOS dependen de la cuenta de Apple de cada proyecto.
+
+## 7f. Escaneo dinámico (OWASP ZAP)
+
+```bash
+pnpm test:prod --zap
+```
+
+Levanta el stack de producción desechable y, además de sus comprobaciones, hace
+un escaneo **pasivo** por el proxy y uno **activo** de la API con sesión de
+administrador, según `docs/api/openapi.json`. Descarga una imagen de unos 4 GB y
+deja los informes en `backups/zap/` (git los ignora). No corre en el CI. El
+escaneo activo envía ataques y modifica datos: **nunca** se apunta a otro destino.
+
 ## 7d. Respaldos de la base
 
 `pnpm db:backup` / `pnpm db:verify` (ver `scripts/README.md`). Es manual: no hay
@@ -617,9 +694,8 @@ levantes el backend antes de restaurar.
 
 ## 8. Qué NO está implementado todavía (para que quede explícito, no ambiguo)
 
-- **Sin reglas de alerta** — Prometheus recibe las métricas, pero nadie recibe un
-  aviso (pendiente P-02 de la
-  [auditoría](seguridad/AUDITORIA_OWASP.md#pendientes)).
+- **Sin vigilancia externa** — las alertas salen del mismo servidor: si cae
+  entero, nadie avisa. Depende de dónde se despliegue.
 - **Sin dashboards de Grafana** — solo el datasource de Prometheus está
   provisionado.
 - **Sin métricas de nada más que el backend** — frontend/postgres/redis/minio

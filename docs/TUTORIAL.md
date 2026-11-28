@@ -21,7 +21,7 @@ PowerShell; donde cambian en Linux o macOS, se indica.
 | --- | --- |
 | Inicio y cierre de sesión, renovación automática y bloqueo por intentos | MinIO para archivos (ningún código lo usa) |
 | Recuperar y cambiar la contraseña, con aviso por correo | JasperReports para reportes (no hay reportes) |
-| Usuarios con invitación por correo y roles `SUPER_ADMIN` y `USUARIO` | Grafana y Prometheus (sin paneles ni alertas) |
+| Usuarios con invitación por correo y roles `SUPER_ADMIN` y `USUARIO` | Grafana (sin paneles) y alertas por correo con Prometheus y Alertmanager |
 | Mis sesiones, sesiones de usuarios y bitácora | La campana de notificaciones (oculta hasta que tenga datos) |
 | Español e inglés en web, app, respuestas y correos | Despliegue automático (no hay CD) |
 | Base de datos privada con seguridad por fila (RLS) | |
