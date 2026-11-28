@@ -58,6 +58,12 @@ fallando (no un caso aislado esperable), **se investiga y se soluciona** en
 la medida de lo posible — no se "acostumbra" el equipo a verlo en los logs.
 Un `WARN` recurrente que nadie revisa es indistinguible de no tener logging.
 
+## Rechazos
+
+Los 403 (`RestAccessDeniedHandler`, con el código del usuario) y los 429
+(`RateLimitFilter`) se registran en `WARN` con `module=security`. Llevan método y
+ruta, **nunca** la consulta de la URL, el body ni la IP.
+
 ## Nunca loguear
 
 - Passwords (ni hasheadas ni en texto plano).
@@ -65,6 +71,37 @@ Un `WARN` recurrente que nadie revisa es indistinguible de no tener logging.
   un problema con un token, loguear un identificador corto/hash del token, no
   el token entero.
 - Datos de pago (número de tarjeta, CVV, etc.).
+
+### Lo que escribe Spring por su cuenta
+
+No basta con no escribir `LOG.info(password)`: el framework también registra.
+
+| Vía | Qué escribe | Protección |
+| --- | --- | --- |
+| Capa web en `DEBUG` | El `toString()` de cada body que lee y responde | `toString()` oculto en todo `record` con secretos o datos personales (ver [CONVENCIONES_JAVA_BACKEND.md](CONVENCIONES_JAVA_BACKEND.md#estilo-general)) |
+| Excepción resuelta (con `devtools` sale en `WARN`, sin activar nada) | El **valor rechazado** por la validación, aunque el `toString()` esté oculto | `ExceptionHandlerExceptionResolver` en `OFF` en `application.properties` |
+
+| Mensajes de la base y de las librerías | Repiten el dato que falló (un correo repetido, un valor mal formado) | Ver abajo |
+
+- ! **No se vuelve a encender ese logger.** Si hace falta ver por qué falla una
+  petición, se usa el depurador o la respuesta de la API.
+- `SecretosEnLogsTest` comprueba las dos vías. Un endpoint nuevo que reciba o
+  devuelva un secreto se agrega ahí.
+- ! El `DEBUG` de la capa web sigue siendo **solo para desarrollo con datos de
+  prueba**, nunca en producción: un dato con un nombre que no se reconozca
+  podría salir.
+
+### Excepciones que no son nuestras
+
+- ! **Nunca `LOG.error("...", e)` con una excepción de la base o de una
+  librería.** Se escribe `LOG.error("...", ExcepcionSinMensajes.de(e))`: conserva
+  clases, traza, causas, SQLState y restricción, sin los mensajes. Si basta con
+  el tipo, `e.getClass().getSimpleName()`.
+- El logger `org.hibernate.orm.jdbc.error` está en `OFF` (escribe el mensaje de
+  Postgres tal cual) y la conexión usa `logServerErrorDetail=false`.
+- `DatosEnErroresInesperadosTest` lo comprueba con errores reales de la base.
+- Para identificar a una persona en un log se usa su `codigo`, **nunca el correo**
+  (tampoco al crear el administrador inicial).
 
 Si un DTO/Model que se loguea completo (ej. para debug) puede contener
 alguno de estos campos, se excluye explícitamente antes de loguear (no se

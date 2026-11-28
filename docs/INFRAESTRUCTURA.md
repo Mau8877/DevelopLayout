@@ -365,7 +365,7 @@ Usadas por `docker-compose.yml` (y por `docker-compose.prod.yml`) para levantar 
 | `JWT_SECRET` | `CAMBIAME_MINIMO_32_CARACTERES_ALEATORIOS` | Clave HS256 para firmar los access token (mínimo 32 caracteres, sin default; la app no arranca si falta, es corta o conserva el valor de ejemplo). Generar con `openssl rand -base64 48` |
 | `REFRESH_TOKEN_SECRET` | `CAMBIAME_MINIMO_32_CARACTERES_ALEATORIOS` | Clave que firma los refresh token (mínimo 32 caracteres, distinta de `JWT_SECRET`, sin default). Cambiarla cierra todas las sesiones. `pnpm setup:env` la genera |
 | `INITIAL_ADMIN_EMAIL` | `admin@midominio.com` | Correo del `SUPER_ADMIN` inicial (solo se usa si todavía no existe ninguno) |
-| `INITIAL_ADMIN_PASSWORD` | `CAMBIAME` | Contraseña del `SUPER_ADMIN` inicial (8 a 72 bytes; sin ella, con la base vacía, la app no arranca) |
+| `INITIAL_ADMIN_PASSWORD` | `CAMBIAME` | Contraseña del `SUPER_ADMIN` inicial (8 a 72 bytes y que no sea una de las muy usadas; sin ella, con la base vacía, la app no arranca) |
 | `MINIO_ROOT_USER` | `minio_admin` | Usuario admin de MinIO (mínimo 3 caracteres, si no MinIO no arranca) |
 | `MINIO_ROOT_PASSWORD` | `CAMBIAME` | Password admin de MinIO (obligatoria, **mínimo 8 caracteres**, si no MinIO tira `FATAL` y no arranca) |
 
@@ -575,8 +575,13 @@ Grafana y Prometheus no tienen puertos: se consultan por túnel SSH o con
 - El bucket de MinIO es **privado**.
 - Imágenes con tag fijo (`prom/prometheus:v3.14.0`, `grafana/grafana:13.3.0`,
   `nginx:stable-alpine`).
-- nginx: `server_tokens off`, cabeceras de seguridad, `limit_req` en `/api/`
-  y `X-Forwarded-For` sobrescrito (no acumulado).
+- nginx: `server_tokens off`, cabeceras de seguridad, `limit_req` en `/api/`,
+  cuerpo máximo de **1 MB** y `X-Forwarded-For` sobrescrito (no acumulado). Un
+  endpoint que reciba archivos amplía el límite solo en su `location`.
+- El backend limita sus esperas: 30 s por consulta, 10 s para obtener o abrir una
+  conexión y 2 s en Redis (ver `PERSISTENCIA_BD_BACKEND.md`).
+- El estado frente a OWASP, con sus pendientes, está en
+  [seguridad/AUDITORIA_OWASP.md](seguridad/AUDITORIA_OWASP.md).
 - Config base del backend segura; lo cómodo (Swagger, `show-sql`, health
   detallado) solo en el perfil `dev`.
 
@@ -611,6 +616,9 @@ levantes el backend antes de restaurar.
 
 ## 8. Qué NO está implementado todavía (para que quede explícito, no ambiguo)
 
+- **Sin reglas de alerta** — Prometheus recibe las métricas, pero nadie recibe un
+  aviso (pendiente P-02 de la
+  [auditoría](seguridad/AUDITORIA_OWASP.md#pendientes)).
 - **Sin dashboards de Grafana** — solo el datasource de Prometheus está
   provisionado.
 - **Sin métricas de nada más que el backend** — frontend/postgres/redis/minio
