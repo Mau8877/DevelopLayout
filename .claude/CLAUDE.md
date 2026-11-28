@@ -20,7 +20,7 @@ proyectos independientes más la infraestructura de desarrollo:
   de navegador y de producción, y `update-deps` (ver
   [scripts/README.md](../scripts/README.md)).
 - **`infrastructure/`** — configuración de Docker Compose: nginx (proxy),
-  postgres, redis, minio, prometheus, grafana. `docker-compose.yml` es solo
+  postgres, redis, minio, prometheus, alertmanager, grafana. `docker-compose.yml` es solo
   desarrollo; `docker-compose.prod.yml` es la base de producción (TLS, sin
   `docker.sock`, solo el proxy publica puertos).
 
@@ -75,7 +75,7 @@ docker compose up
 ```
 
 Levanta proxy (puerto 80), frontend (5173), backend (8080), postgres (5432),
-redis (6379), minio (9000/9001), mailpit (8025/1025), prometheus (9090) y grafana (3000), todos
+redis (6379), minio (9000/9001), mailpit (8025/1025), prometheus (9090), alertmanager (9093) y grafana (3000), todos
 publicados solo en `127.0.0.1`. Ver [docs/INFRAESTRUCTURA.md](../docs/INFRAESTRUCTURA.md)
 para el detalle de servicios y variables de entorno, y
 [docs/README.md](../docs/README.md) para el checklist de puesta en marcha de

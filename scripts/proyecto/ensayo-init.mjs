@@ -102,6 +102,7 @@ function comprobarProyecto(copia, { mobile }) {
   correr('Compose de producción válido', 'docker compose -f docker-compose.prod.yml config --quiet', copia, {
     TLS_CERT_DIR: tmpdir(), CORS_ALLOWED_ORIGINS: 'https://ensayo.test', SPRING_MAIL_HOST: 'smtp.invalid',
     MAIL_FROM: 'no-reply@ensayo.test', APP_FRONTEND_BASE_URL: 'https://ensayo.test', MINIO_IMAGE: 'ensayo/minio:fijo',
+    APP_VERSION: 'ensayo', ALERT_EMAIL_TO: 'alertas@ensayo.test',
   });
 
   correr('Pruebas de scripts', 'node --test "scripts/**/*.test.mjs"', copia);

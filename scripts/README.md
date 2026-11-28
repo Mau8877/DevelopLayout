@@ -13,6 +13,7 @@ el Java de `JAVA_HOME`.
 | `scripts/dependencias/update-deps.*` | Actualizar dependencias |
 | `pnpm test:prod` | Probar producción de punta a punta |
 | `pnpm test:e2e` | Pruebas de navegador |
+| `pnpm test:prod --zap` | La prueba de producción más un escaneo con OWASP ZAP ([cómo](../docs/INFRAESTRUCTURA.md#7f-escaneo-dinámico-owasp-zap)) |
 | `pnpm test:scripts` | Pruebas de estos scripts |
 | `pnpm test:init` | Comprobar que de la plantilla sale un proyecto que funciona (solo en la plantilla) |
 

@@ -37,7 +37,7 @@ formato de esta rule aplica igual.
 
 Orden de implementación: `Base` → `Login` → `Refresh` → `Logout` →
 `OlvidePassword` → `SesionesAdmin` → `Bitacora` → `Sesiones` → `Usuarios` →
-`Roles` → `Convenciones` → `Idiomas` → `PruebasNavegador` → `CambiarPassword` → `Carga`. Cada una puede suponer ya implementadas las anteriores.
+`Roles` → `Convenciones` → `Idiomas` → `PruebasNavegador` → `CambiarPassword` → `Carga` → `Endurecimiento`. Cada una puede suponer ya implementadas las anteriores.
 
 ## Granularidad: una HU, un flujo
 

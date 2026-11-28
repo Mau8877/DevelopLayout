@@ -21,7 +21,7 @@ lo comprueban.
 | **Backend** (`projects/backend`) | Java 21 + Spring Boot 4.2 (Maven), PostgreSQL + Flyway, Redis (límites de intentos, sesiones revocadas y tokens), MinIO (preparado para archivos; todavía sin código que lo use), JasperReports 7 (preparado para reportes) |
 | **Frontend** (`projects/frontend`) | React 19 + TypeScript + Vite, TanStack (Query/Router/Form/Table), Tailwind CSS 4 + shadcn, i18next; Playwright para las pruebas de navegador |
 | **Mobile** (`projects/mobile`) | Flutter/Dart, Riverpod (estado), `go_router` (navegación), `dio` (HTTP) |
-| **Infraestructura** (`infrastructure/`) | Docker Compose (desarrollo y producción): nginx (proxy), postgres, redis, minio, prometheus, grafana y, en desarrollo, Mailpit (correo de prueba) |
+| **Infraestructura** (`infrastructure/`) | Docker Compose (desarrollo y producción): nginx (proxy), postgres, redis, minio, prometheus, alertmanager, grafana y, en desarrollo, Mailpit (correo de prueba) |
 
 `pnpm-workspace.yaml` maneja `projects/*` como un workspace de pnpm
 (el paquete de Node es el frontend; el backend (Maven) y la app (Flutter)
@@ -36,7 +36,7 @@ DevelopLayout/
 │   ├── backend/       # API REST (Spring Boot)
 │   ├── frontend/       # Panel web (React)
 │   └── mobile/         # App móvil (Flutter)
-├── infrastructure/      # Config de nginx, postgres, redis, minio, prometheus, grafana
+├── infrastructure/      # Config de nginx, postgres, redis, minio, prometheus, alertmanager, grafana
 ├── scripts/             # Inicializador, .env, respaldos, contrato, pruebas de navegador y de producción, update-deps
 ├── .github/             # CI (ci.yml) y Dependabot
 ├── docs/
@@ -79,6 +79,7 @@ Entra a http://localhost:5173 con `INITIAL_ADMIN_EMAIL` y el
 | Correo de prueba (Mailpit) | http://localhost:8025 (SMTP en `1025`) |
 | MinIO (API / consola) | `9000` / http://localhost:9001 |
 | Prometheus / Grafana | http://localhost:9090 / http://localhost:3000 |
+| Alertmanager | http://localhost:9093 |
 | PostgreSQL / Redis | `5432` (configurable con `POSTGRES_HOST_PORT`) / `6379` |
 
 Todos los puertos se publican solo en `127.0.0.1`. Para comprobar el backend:

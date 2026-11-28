@@ -20,7 +20,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 /** Contenedores, red, volúmenes, bucket e imágenes que usan el prefijo `app-`. */
 const RECURSOS = [
   'proxy', 'frontend-node', 'frontend', 'backend', 'postgres', 'redis', 'minio-permisos', 'minio-init',
-  'minio', 'mailpit', 'prometheus', 'grafana', 'network', 'storage', 'prod',
+  'minio', 'mailpit', 'prometheus', 'alertmanager', 'grafana', 'network', 'storage', 'prod',
 ];
 
 /** Lo que hay entre `<!-- plantilla:nombre -->` y su cierre. */

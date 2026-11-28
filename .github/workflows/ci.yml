@@ -152,9 +152,16 @@ jobs:
           MVNW_VERBOSE: 'true'
         run: |
           for intento in 1 2 3; do
-            if ./mvnw -B --version; then
+            if salida=$(./mvnw -B --version 2>&1); then
+              echo "$salida"
               echo "MVN=./mvnw" >> "$GITHUB_ENV"
               exit 0
+            fi
+            echo "$salida"
+            # La huella no coincide: no es un problema de red y no se sigue con otro Maven.
+            if grep -q 'Failed to validate Maven distribution' <<< "$salida"; then
+              echo "::error::La huella SHA-256 de Maven no coincide (maven-wrapper.properties)."
+              exit 1
             fi
             echo "Intento $intento fallido"
             if [ "$intento" -lt 3 ]; then sleep $((intento * 15)); fi
@@ -236,7 +243,13 @@ jobs:
         run: |
           chmod +x ./mvnw
           for intento in 1 2 3; do
-            if ./mvnw -B --version; then exit 0; fi
+            if salida=$(./mvnw -B --version 2>&1); then echo "$salida"; exit 0; fi
+            echo "$salida"
+            # La huella no coincide: no es un problema de red y no se sigue con otro Maven.
+            if grep -q 'Failed to validate Maven distribution' <<< "$salida"; then
+              echo "::error::La huella SHA-256 de Maven no coincide (maven-wrapper.properties)."
+              exit 1
+            fi
             echo "Intento $intento fallido"
             if [ "$intento" -lt 3 ]; then sleep $((intento * 15)); fi
           done
@@ -333,7 +346,13 @@ jobs:
         run: |
           chmod +x ./mvnw
           for intento in 1 2 3; do
-            if ./mvnw -B --version; then exit 0; fi
+            if salida=$(./mvnw -B --version 2>&1); then echo "$salida"; exit 0; fi
+            echo "$salida"
+            # La huella no coincide: no es un problema de red y no se sigue con otro Maven.
+            if grep -q 'Failed to validate Maven distribution' <<< "$salida"; then
+              echo "::error::La huella SHA-256 de Maven no coincide (maven-wrapper.properties)."
+              exit 1
+            fi
             echo "Intento $intento fallido"
             if [ "$intento" -lt 3 ]; then sleep $((intento * 15)); fi
           done
@@ -434,6 +453,13 @@ jobs:
           MAIL_FROM: no-reply@ci.example.com
           APP_FRONTEND_BASE_URL: https://ci.example.com
           MINIO_IMAGE: cgr.dev/chainguard/minio:latest
+          APP_VERSION: ci
+          ALERT_EMAIL_TO: alertas@ci.example.com
+      # Cada regla de alerta con sus casos (OWASP A09). La imagen es la del compose.
+      - name: Probar las reglas de alerta
+        run: |
+          docker run --rm -v "$PWD/infrastructure/prometheus:/p:ro" -w /p --entrypoint promtool \
+            prom/prometheus:v3.14.0 test rules alerts.test.yml
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22

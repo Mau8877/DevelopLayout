@@ -240,8 +240,21 @@ describe('valores que no coinciden entre la raíz y el backend', () => {
     assert.match(leer('projects/backend/.env'), /^SPRING_FLYWAY_PASSWORD=valorPropio123$/m);
   });
 
+  for (const usuario of ['postgres', 'app_admin']) {
+    it(`rechaza que el backend se conecte como ${usuario}, que se salta RLS`, () => {
+      cambiar('.env', 'POSTGRES_USER', 'app_admin');
+      cambiar('projects/backend/.env', 'SPRING_FLYWAY_USER', 'app_admin');
+      cambiar('projects/backend/.env', 'SPRING_DATASOURCE_USERNAME', usuario);
+
+      const backend = verificar().backend;
+
+      assert.equal(backend.estado, 'distinto');
+      assert.ok(backend.distintas.some((d) => d.startsWith('SPRING_DATASOURCE_USERNAME')));
+    });
+  }
+
   it('el comando --check sale con error y no imprime los valores', () => {
-    cambiar('projects/backend/.env', 'SPRING_DATA_REDIS_PASSWORD', 'valorQueNoCoincide123');
+    cambiar('projects/backend/.env', 'SPRING_DATA_REDIS_PASSWORD', 'valorQueNoCoincide123'); // gitleaks:allow
     const script = fileURLToPath(new URL('./setup-env.mjs', import.meta.url));
     const r = spawnSync(process.execPath, [script, '--check', '--root', root], { encoding: 'utf8' });
     assert.equal(r.status, 1);

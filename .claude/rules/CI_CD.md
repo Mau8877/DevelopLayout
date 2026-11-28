@@ -28,7 +28,8 @@ proyecto).
   filesystem (dependencias vulnerables de `pom.xml`, `pnpm-lock.yaml` y
   `pubspec.lock`, más misconfiguraciones de los `Dockerfile`), con
   `HIGH,CRITICAL` y `ignore-unfixed`.
-- **Job `docker`**: construye las imágenes de producción (backend, web y proxy),
+- **Job `docker`**: prueba las reglas de alerta con `promtool`, construye las
+  imágenes de producción (backend, web y proxy),
   las escanea con Trivy, valida `docker-compose.prod.yml` y **levanta el stack
   completo** (`scripts/produccion/prod-smoke.mjs`, `pnpm test:prod` en local). Corre si
   cambian el backend, el frontend, `infrastructure/`, el compose de producción,
@@ -95,6 +96,11 @@ actualizar un despliegue que ya tiene datos de una versión anterior.
 
 ## Descarga de Maven
 
+`maven-wrapper.properties` fija `distributionSha256Sum`, comprobada contra la
+SHA-512 que publica Apache. **Dependabot no la actualiza:** al subir de Maven se
+cambia la huella en el mismo cambio, verificándola igual. Si no coincide, el
+paso «Preparar Maven» falla y no usa otro Maven.
+
 `mvnw` baja Maven de Maven Central y esa descarga puede fallar en el runner. En
 el job `backend`, `setup-java` (`cache: maven`) guarda `~/.m2/wrapper/dists`; el
 paso «Preparar Maven» reintenta mostrando el error y, si no hay caso, usa el
@@ -133,6 +139,13 @@ commit ya hecho, su fingerprint en `.gitleaksignore` con el motivo. Nunca se
 desactiva una regla ni se excluye una carpeta. gitleaks revisa cada commit del
 PR, así que rebasear cambia los hashes anotados. **Un secreto real no se ignora:
 se rota.**
+
+**El CI solo revisa los commits de cada Pull Request.** Para revisar todo el
+historial y los archivos actuales (lo que hereda un proyecto nuevo) se corre
+gitleaks a mano; los comandos están en la
+[auditoría](../../docs/seguridad/AUDITORIA_OWASP.md#cómo-repetir-las-comprobaciones).
+Antes de usar una versión nueva de un escáner, se revisan sus avisos de
+seguridad: en marzo de 2026 se publicaron binarios e imágenes maliciosos de Trivy.
 
 ## Acciones fijadas por SHA
 
