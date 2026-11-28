@@ -153,7 +153,10 @@ del archivo** — no se deja vacía "por si acaso".}
 - Mientras no esté `Hecha`, puede llevar bajo la tabla una nota
   `> **Avance:**` que diga qué falta. Al cerrarla se reemplaza por
   `> **Validación:**` con cómo se comprobó. Una historia solo pasa a `Hecha` con
-  todos sus criterios comprobados; lo que no se pudo probar se escribe.
+  todos sus criterios comprobados; lo que no se pudo probar se escribe. Única
+  excepción: lo que no se puede verificar (un dispositivo o servidor que no hay)
+  y cuyo riesgo la persona responsable acepta por escrito, con su nombre y la
+  fecha. Nunca se anota como comprobado.
   Además, su [UT de seguridad](UNIDADES_DE_TRABAJO.md#toda-hu-termina-con-una-ut-de-seguridad)
   debe estar hecha, sin ningún `No cumple`.
 - Un cambio de comportamiento en una historia ya escrita agrega un criterio
