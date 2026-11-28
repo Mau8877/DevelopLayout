@@ -290,6 +290,7 @@ la segunda capa de defensa para el mismo problema.
 | `postgres_data` | `app-postgres_data` | Datos de la base de datos | `docker compose down -v` |
 | `redis_data` | `app-redis_data` | Persistencia AOF de Redis | `docker compose down -v` |
 | `minio_data` | `app-minio_data` | Objetos guardados en MinIO | `docker compose down -v` |
+| `prometheus_data` | `app-prometheus_data` | Historial de métricas | `docker compose down -v` |
 | `frontend_node_modules_root` | `app-frontend-node_modules-root` | `node_modules` de la raíz del workspace pnpm, **dentro del contenedor** | `docker compose down -v` o `docker compose rm -f -s -v frontend` |
 | `frontend_node_modules_pkg` | `app-frontend-node_modules-pkg` | `node_modules` de `projects/frontend/`, **dentro del contenedor** | ídem |
 

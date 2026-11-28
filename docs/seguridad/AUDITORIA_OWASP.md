@@ -1,5 +1,7 @@
 # Auditoría de seguridad (OWASP)
 
+<!-- plantilla:auditoria -->
+
 | Dato | Valor |
 | --- | --- |
 | Fecha | 2026-11-28 |
