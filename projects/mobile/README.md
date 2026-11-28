@@ -23,14 +23,16 @@ cp .env.example .env
 
 Sin ese archivo, `flutter analyze` falla con `asset_does_not_exist`.
 `pnpm setup:env` (desde la raíz) también lo crea. `API_BASE_URL` trae la
-dirección para el emulador de Android (`10.0.2.2` es tu computadora); en un
-dispositivo físico va la IP de tu máquina en la red. En una compilación de
-publicación la URL tiene que ser `https://`.
+dirección para el emulador de Android (`10.0.2.2` es tu computadora); para un
+teléfono por USB, ver el
+[tutorial](../../docs/TUTORIAL.md#app-mobile). En una compilación de publicación
+la URL tiene que ser `https://` y hace falta
+[tu clave de firma](../../docs/INFRAESTRUCTURA.md#7e-compilar-y-firmar-la-app-android).
 
 La versión de Flutter es la que fija el CI en `.github/workflows/ci.yml`.
 
-> La app tiene pruebas automáticas, pero **todavía no se ha validado en un
-> emulador o dispositivo** dentro de las historias que lo requieren.
+> La app tiene pruebas automáticas y se probó a mano en un teléfono Android 16.
+> **iOS no se ha compilado ni probado.**
 
 ## Estructura
 
