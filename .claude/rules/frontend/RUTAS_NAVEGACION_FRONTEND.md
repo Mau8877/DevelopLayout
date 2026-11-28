@@ -96,7 +96,7 @@ no se copia la validación de sesión adentro de cada ruta nueva.
 > que choca con `index.tsx`. No es un bug, es cómo funciona el file-based
 > routing de esta librería. Por eso hoy existe
 > `_authenticated/dashboard.tsx` — una pantalla mínima, no una feature real, que
-> le da al guard un hijo válido y monta el layout según el rol. **Se
+> le da al guard un hijo válido. **Se
 > reemplaza (o se le suman hermanos al lado) en cuanto exista la primera
 > feature real detrás del login** — no se borra sin poner al menos otra
 > ruta hija en su lugar, o el build vuelve a romperse por el mismo motivo.
@@ -118,20 +118,20 @@ para el esquema de roles del lado del backend — el frontend usa el mismo
   [ESTADO_GLOBAL_FRONTEND.md](ESTADO_GLOBAL_FRONTEND.md) para dónde vive el
   estado de sidebar/tema que `AppShell` consume) — le pasa su `appName` y
   `navItems` propios, nunca al revés (`AppShell` no conoce roles).
-- Asociación ruta ↔ layout: se agrupan las rutas de cada rol bajo su propio
-  layout pathless dentro de `_authenticated/`, ej.
-  `_authenticated/_admin/...` usa `AdminLayout`, `_authenticated/_usuario/...`
-  usa `UsuarioLayout`. La decisión de a qué grupo pertenece cada ruta es
-  estructural (en qué carpeta vive el archivo), no una condición en runtime
-  dentro de un layout único.
-- `_authenticated/_admin.tsx` es el layout de administrador: su `beforeLoad`
-  manda a `/dashboard` a quien no es `SUPER_ADMIN` y monta `AdminLayout`. El título
-  de cada pantalla es el `staticData.breadcrumb` de su ruta. Toda pantalla de
-  administrador va dentro de `_authenticated/_admin/`.
-- **Pantallas comunes a todos los roles** (`/dashboard`, `/my-sessions`,
-  `/change-password`): usan
-  `layouts/LayoutPorRol.tsx`, que elige el layout según el usuario. Es solo para
-  ellas; una pantalla de un solo rol se agrupa bajo el layout de ese rol.
+- **El layout se monta una sola vez**, en `_authenticated.tsx`, para todas las
+  pantallas privadas: `layouts/LayoutPorRol.tsx` elige el del usuario. Así el
+  menú y la cabecera no se vuelven a montar al navegar, y el esqueleto de carga
+  aparece dentro de ellos. Una ruta **no** monta un layout.
+- El título de cada pantalla es el `staticData.breadcrumb` de su ruta, que es
+  obligatorio: `layouts/titulosDeRuta.test.ts` falla si falta o si una ruta
+  monta un layout.
+- **Quién puede entrar se decide por carpeta**, no por el layout:
+  `_authenticated/_admin.tsx` es un layout pathless que solo tiene el guard
+  (`beforeLoad` manda a `/dashboard` a quien no es `SUPER_ADMIN`). Toda pantalla
+  de administrador va dentro de `_authenticated/_admin/`; las comunes
+  (`/dashboard`, `/my-sessions`, `/change-password`), directo en
+  `_authenticated/`. Un rol nuevo agrega su layout en `LayoutPorRol` y su grupo
+  de rutas con su guard.
 - El menú lateral navega con `Link` (sin recargar la app).
 - Los layouts de rol conectan "Cerrar sesión" (`useLogout`) y se lo pasan a
   `AppShell` como `onLogout`.
@@ -142,3 +142,29 @@ para el esquema de roles del lado del backend — el frontend usa el mismo
   confía en el rol resuelto una vez por el guard de `_authenticated.tsx` (o
   por el hook de sesión que este consulte), para no repetir la misma
   verificación en cascada.
+
+## Carga: la pantalla aparece al instante (obligatorio)
+
+Al navegar, la persona ve **de inmediato** que cambió de pantalla. Nunca queda
+la anterior congelada, ni una página en blanco, mientras algo carga.
+
+| Qué está cargando | Qué se ve | Quién lo pone |
+| --- | --- | --- |
+| El código de la pantalla (cada ruta se descarga aparte) | Título y menú de la pantalla nueva, y `PageSkeleton` en el contenido | El router (`defaultPendingComponent` en `main.tsx`): **no se repite por ruta** |
+| Los datos de la pantalla | La pantalla real (título, filtros, botones y encabezados) con **esqueletos donde irán los datos** | Cada pantalla |
+
+- `defaultPendingMs` y `defaultPendingMinMs` valen `0`: sin espera antes de
+  mostrar el esqueleto y sin duración mínima que frene una carga rápida.
+- Una tabla o una lista de tarjetas recibe `isLoading={consulta.isPending}`
+  (`DataTable` y `DataCards` ya dibujan sus esqueletos). Otro contenido que
+  espera datos usa `Skeleton` con una forma parecida a lo que reemplaza.
+- **La pantalla no se reemplaza entera** por un esqueleto, un spinner o un
+  «Cargando...» mientras llegan los datos: solo la parte que depende de ellos.
+- Nada que dependa de los datos se muestra como si ya hubiera cargado: ni
+  «no hay resultados» ni totales en cero. Una acción que necesita el dato queda
+  deshabilitada hasta que llega.
+- Los datos no se piden en un `loader` de la ruta: eso dejaría la pantalla sin
+  aparecer hasta tenerlos. Se piden con los hooks de `api/`.
+- Un botón que envía muestra su propio estado y queda deshabilitado.
+- Pruebas: `e2e/carga.spec.ts` retiene el código y los datos y comprueba los dos
+  momentos. **Una pantalla nueva con datos se agrega a su lista.**

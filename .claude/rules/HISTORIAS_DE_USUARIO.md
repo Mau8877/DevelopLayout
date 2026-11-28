@@ -26,7 +26,7 @@ con el campo "Nombre corto de HU" de la tabla interna (ver abajo).
 
 ## HU iniciales (`HU-INICIAL-{Nombre}`)
 
-El layout trae HU ya redactadas para la autenticación, la administración de usuarios, los idiomas y las pruebas de navegador, en
+El layout trae HU ya redactadas para la autenticación, la administración de usuarios, los idiomas, las pruebas de navegador y la carga de pantallas, en
 `docs/HistoriasDeUsuario/HU-INICIAL-{Nombre}.md` (la lista completa es la del
 orden de implementación, más abajo). Van **fuera de la numeración**
 `HU{NN}`: no consumen números, así que las HU propias de cada proyecto
@@ -37,7 +37,7 @@ formato de esta rule aplica igual.
 
 Orden de implementación: `Base` → `Login` → `Refresh` → `Logout` →
 `OlvidePassword` → `SesionesAdmin` → `Bitacora` → `Sesiones` → `Usuarios` →
-`Roles` → `Convenciones` → `Idiomas` → `PruebasNavegador` → `CambiarPassword`. Cada una puede suponer ya implementadas las anteriores.
+`Roles` → `Convenciones` → `Idiomas` → `PruebasNavegador` → `CambiarPassword` → `Carga`. Cada una puede suponer ya implementadas las anteriores.
 
 ## Granularidad: una HU, un flujo
 
