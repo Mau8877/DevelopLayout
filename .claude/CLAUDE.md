@@ -1,6 +1,10 @@
 # DevelopLayout
 
-Plantilla base de arquitectura full-stack. Monorepo con pnpm workspaces
+<!-- plantilla:descripcion -->
+Plantilla base de arquitectura full-stack.
+<!-- /plantilla:descripcion -->
+
+Monorepo con pnpm workspaces
 (`pnpm-workspace.yaml`: `projects/*`) que contiene tres
 proyectos independientes más la infraestructura de desarrollo:
 
@@ -49,6 +53,8 @@ pnpm test      # Vitest
 
 Desde la raíz: `pnpm test:e2e` (navegador), `pnpm test:prod` (producción),
 `pnpm test:scripts`, y `pnpm openapi:sync` + `pnpm openapi:types` (contrato).
+En la plantilla (no en un proyecto ya creado), `pnpm test:init` comprueba que de
+ella sale un proyecto que funciona.
 
 ### Mobile (`projects/mobile`)
 
@@ -77,8 +83,10 @@ un proyecto nuevo.
 
 ## Seguridad — regla transversal obligatoria
 
-Todo el proyecto cumple **OWASP Top 10:2025**, **API Security Top 10:2023**
-y **MASVS 2.1.0**. Antes de implementar cualquier cosa, leer
+Todo el proyecto **debe cumplir** **OWASP Top 10:2025**, **API Security Top
+10:2023** y **MASVS 2.1.0**. Es lo que se exige, no una afirmación de que ya se
+logró: el estado real, control por control, está en la auditoría citada abajo, y
+no se dice «cumple» de algo sin evidencia. Antes de implementar cualquier cosa, leer
 [SEGURIDAD_OWASP.md](rules/SEGURIDAD_OWASP.md). La base de datos es siempre
 privada y con RLS por defecto
 ([BASE_DE_DATOS_PRIVADA_RLS.md](rules/backend/BASE_DE_DATOS_PRIVADA_RLS.md));

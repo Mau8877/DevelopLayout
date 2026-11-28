@@ -28,17 +28,23 @@ Partí de una copia recién clonada, **sin cambios sin commitear** (en GitHub: �
 | `--nombre` | `"Acme Tienda"` | Textos visibles de la web y la app, y el título de los README |
 | `--slug` | `acme-tienda` | Contenedores, red, volúmenes, bucket, imágenes, artefacto Maven, base (`acme_tienda_db`) y paquete Dart (`acme_tienda_mobile`) |
 | `--paquete` | `com.acme` | Paquete Java (`com.acme.backend`) e identificador de la app (`com.acme.mobile`) |
+| `--titular` | `"Acme S.R.L."` | Quién tiene los derechos: va en `LICENSE` (MIT) |
 
 El paquete es tu dominio al revés, en minúsculas y **sin guiones ni guiones bajos** (iOS y Android no admiten lo mismo).
 
 ### 2. Ejecutá el inicializador
 
 ```bash
-pnpm project:init --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --dry-run  # solo muestra los cambios
-pnpm project:init --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme
+pnpm project:init --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --titular "Acme S.R.L." --dry-run  # solo muestra los cambios
+pnpm project:init --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --titular "Acme S.R.L."
 ```
 
 No necesita `pnpm install` (alcanza con Node y git: también sirve `node scripts/proyecto/init-project.mjs`). Edita los archivos, mueve las carpetas de Java y de Kotlin y renombra la clase principal. Se usa **una sola vez**: se niega si ya se ejecutó o si hay cambios sin commitear. Revisá el resultado con `git status` y `git diff`; para deshacerlo, `git checkout -- . && git clean -fd`.
+
+**No se hereda** (el inicializador lo cambia o lo quita): las excepciones de
+`gitleaks`, la presentación del README y de `CLAUDE.md` (queda un texto para que
+la completes), la descripción de la app mobile y la prueba de inicialización del
+CI. La auditoría OWASP queda marcada como evidencia heredada.
 
 **A propósito, no cambia:**
 
@@ -69,7 +75,8 @@ curl http://localhost:8080/prometheus | head   # métricas en texto plano
 
 ### 4. Lo que queda a mano
 
-- [ ] Descripción de `README.md` y de `pubspec.yaml`, y el titular de `LICENSE`.
+- [ ] Describe tu proyecto en `README.md` y en `.claude/CLAUDE.md` (quedan con un texto para completar).
+- [ ] Revisa la licencia: `LICENSE` queda en **MIT** a nombre del titular que indicaste. Si tu proyecto no va a ser libre, cámbiala antes de publicar o compartir el código. `LICENSE-PLANTILLA` no se borra.
 - [ ] Íconos y pantalla de inicio: `android/.../mipmap-*`, `ios/Runner/Assets.xcassets`, `macos/Runner/Assets.xcassets`, `web/icons` y `windows/runner/resources`.
 - [ ] Solo si vas a publicar la app de escritorio: el nombre del ejecutable (`BINARY_NAME` en `linux/` y `windows/CMakeLists.txt`, `PRODUCT_NAME` en `macos/Runner/Configs/AppInfo.xcconfig` y los textos de `windows/runner/Runner.rc`).
 - [ ] **Seguridad:** revisa los [pendientes de la auditoría](seguridad/AUDITORIA_OWASP.md#pendientes) y decide cuáles resolver antes de publicar. El informe describe la plantilla: tu proyecto actualiza el suyo cuando cambie un control.

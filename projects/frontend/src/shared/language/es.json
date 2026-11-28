@@ -3,6 +3,7 @@
     "cambiar": "Cambiar idioma"
   },
   "comun": {
+    "cargando": "Cargando...",
     "reintentar": "Reintentar",
     "cancelar": "Cancelar",
     "cerrar": "Cerrar",
@@ -61,8 +62,7 @@
     "misSesiones": "Mis sesiones",
     "sesionesUsuarios": "Sesiones de usuarios",
     "bitacora": "Bitácora",
-    "usuarios": "Usuarios",
-    "administracion": "Administración"
+    "usuarios": "Usuarios"
   },
   "rol": {
     "administrador": "Administrador",

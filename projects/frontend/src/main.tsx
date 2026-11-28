@@ -6,6 +6,7 @@ import './shared/language'
 import { routeTree } from './routeTree.gen'
 import { PaginaNoEncontrada } from './components/layout'
 import { ErrorState } from './components/ui/error-state'
+import { PageSkeleton } from './components/ui/page-skeleton'
 import { Toaster } from './components/ui/sonner'
 import { manejarSesionExpirada } from './features/auth'
 import { QueryProvider, ensureCsrfCookie, onSesionExpirada, queryClient } from './store'
@@ -20,6 +21,11 @@ const router = createRouter({
     return <ErrorState onReintentar={reset} />
   },
   defaultNotFoundComponent: PaginaNoEncontrada,
+  // * Al navegar, la pantalla nueva se muestra al instante: mientras llega su
+  // * código se ve el esqueleto. Sin espera previa ni duración mínima artificial.
+  defaultPendingComponent: PageSkeleton,
+  defaultPendingMs: 0,
+  defaultPendingMinMs: 0,
 })
 
 declare module '@tanstack/react-router' {

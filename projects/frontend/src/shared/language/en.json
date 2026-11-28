@@ -3,6 +3,7 @@
     "cambiar": "Change language"
   },
   "comun": {
+    "cargando": "Loading...",
     "reintentar": "Retry",
     "cancelar": "Cancel",
     "cerrar": "Close",
@@ -61,8 +62,7 @@
     "misSesiones": "My sessions",
     "sesionesUsuarios": "User sessions",
     "bitacora": "Audit log",
-    "usuarios": "Users",
-    "administracion": "Administration"
+    "usuarios": "Users"
   },
   "rol": {
     "administrador": "Administrator",

@@ -1,5 +1,7 @@
-import { createFileRoute, Outlet, redirect } from '@tanstack/react-router'
+import { createFileRoute, Outlet, redirect, useMatches } from '@tanstack/react-router'
 import { ensureSession } from '@/features/auth'
+import { LayoutPorRol } from '@/layouts'
+import { traducirMensaje } from '@/shared/language'
 import { queryClient } from '@/store'
 
 // Layout "pathless" (prefijo `_`) que envuelve todas las rutas privadas.
@@ -22,6 +24,16 @@ export const Route = createFileRoute('/_authenticated')({
   component: AuthenticatedLayout,
 })
 
+// * El layout vive acá y no en cada pantalla: así el menú y la cabecera no se
+// * vuelven a montar al navegar, y el esqueleto de carga aparece dentro de ellos.
 function AuthenticatedLayout() {
-  return <Outlet />
+  const { usuario } = Route.useRouteContext()
+  // El título de cada pantalla es el `staticData.breadcrumb` de su ruta.
+  const titulo = useMatches({ select: (matches) => matches.at(-1)?.staticData.breadcrumb })
+
+  return (
+    <LayoutPorRol title={traducirMensaje(titulo) ?? ''} usuario={usuario}>
+      <Outlet />
+    </LayoutPorRol>
+  )
 }

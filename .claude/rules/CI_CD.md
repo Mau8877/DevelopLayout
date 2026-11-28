@@ -49,6 +49,19 @@ proyecto).
 > agrega a un `.trivyignore`, no se baja la severidad del escaneo.
 > `scripts/dependencias/update-deps.*` hace la misma auditoría en local.
 
+## Inicialización de la plantilla
+
+El job `inicializacion` corre `scripts/proyecto/ensayo-init.mjs` (en local,
+`pnpm test:init`): crea un proyecto desde la plantilla, comprueba que no herede
+lo que solo vale para ella y le pasa lo que correría su primer Pull Request. Es
+**solo de la plantilla**: sus partes van entre `# plantilla:solo` y
+`project:init` las quita. Repite pruebas de otros jobs a propósito, porque las
+corre sobre el proyecto **ya renombrado**. No cubre navegador, producción,
+`gitleaks` ni Trivy del proyecto nuevo.
+
+Si `main` exige checks, `inicializacion` se agrega a la lista en la regla de
+protección de la rama (en la plantilla, no en los proyectos creados).
+
 ## Contrato de la API
 
 `docs/api/openapi.json` y `shared/api/schema.d.ts` son **generados** y están
@@ -199,6 +212,7 @@ sin nada adicional inventado solo para CI:
 | `frontend` | `pnpm install --frozen-lockfile` (desde la raíz, ver [docs/README.md](../../docs/README.md)) → tipos al día con el contrato → `pnpm lint` → `pnpm test` → `pnpm build` → `pnpm audit --audit-level moderate` |
 | `mobile` | `flutter pub get` → `flutter analyze` → `flutter test` |
 | `scripts` | `node --test "scripts/**/*.test.mjs"` |
+| `inicializacion` (solo la plantilla) | `node scripts/proyecto/ensayo-init.mjs` |
 | `e2e` | `pnpm install --frozen-lockfile` → `playwright install --with-deps chromium` → `node scripts/e2e/e2e.mjs` |
 
 - El job de `backend` levanta `postgres:18-alpine` y `redis:8-alpine` como

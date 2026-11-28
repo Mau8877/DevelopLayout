@@ -109,8 +109,8 @@ archivo: `pnpm test:e2e sesiones`. Vitest no las incluye (`test.include` es
 `src/**`).
 
 Cubren flujos clave, no cada criterio: arranque, sesiones (cookies, renovación,
-revocación), recuperación e invitación por correo, administración y permisos, e
-idiomas. Lo que ya prueba un componente no se repite acá.
+revocación), recuperación e invitación por correo, administración y permisos,
+carga de pantallas e idiomas. Lo que ya prueba un componente no se repite acá.
 
 - Cada prueba **crea sus datos** (`soporte/api.ts`): no depende del orden ni de otra.
 - **Sin esperas fijas** (`waitForTimeout`): se espera a que algo ocurra.

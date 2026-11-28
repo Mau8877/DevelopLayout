@@ -223,6 +223,13 @@ async function comprobarServicios(compose) {
   comprobar(caidos.length === 0, 'todos los servicios siguen en marcha', caidos.join(', '));
   const publican = filas.filter((f) => (f.Publishers ?? []).some((p) => p.PublishedPort > 0)).map((f) => f.Service);
   comprobar(publican.join(',') === 'proxy', 'solo el proxy publica puertos', publican.join(', '));
+  // * Un volumen sin nombre se llama con 64 hexadecimales: queda suelto y se pierde su contenido.
+  const sinNombre = filas.flatMap((f) =>
+    docker('inspect', f.Name, '--format', '{{range .Mounts}}{{if eq .Type "volume"}}{{.Name}} {{end}}{{end}}')
+      .split(' ')
+      .filter((v) => /^[0-9a-f]{64}$/.test(v))
+      .map(() => f.Service));
+  comprobar(sinNombre.length === 0, 'ningún servicio usa volúmenes sin nombre', sinNombre.join(', '));
 }
 
 async function comprobarEntrada(pedir) {

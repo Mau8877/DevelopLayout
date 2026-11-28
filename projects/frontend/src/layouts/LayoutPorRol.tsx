@@ -11,9 +11,9 @@ interface LayoutPorRolProps {
 }
 
 /**
- * Layout para las pantallas COMUNES a todos los roles. Es solo experiencia de
- * usuario: la autorización es del backend. Una pantalla de un solo rol va bajo
- * el layout de ese rol en las rutas, no acá.
+ * Elige el layout según el rol. Lo monta una sola vez la ruta `_authenticated`
+ * para todas las pantallas privadas. Es solo experiencia de usuario: la
+ * autorización es del backend.
  */
 export function LayoutPorRol({ usuario, title, children }: LayoutPorRolProps) {
   const { t } = useTranslation('shared')

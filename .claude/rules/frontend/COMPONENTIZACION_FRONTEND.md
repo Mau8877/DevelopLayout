@@ -39,7 +39,7 @@ componente genérico no tiene dueño de dominio.
 ## Qué se componentiza siempre
 
 Antes de crear uno, revisa los que ya existen: `FormField`,
-`CheckboxGroupField`, `ErrorState`, `ModalConfirmacion`, `ModalDestructive`,
+`CheckboxGroupField`, `ErrorState`, `Skeleton`, `PageSkeleton`, `ModalConfirmacion`, `ModalDestructive`,
 `modal-layout/`, `tanstack-table/` y los avisos de `toast.ts` en
 `components/ui/`; `CenteredCardLayout`, `SelectorIdioma` y
 `PaginaNoEncontrada` en `components/layout/`.
@@ -50,7 +50,9 @@ Cada patrón de esta lista es un componente, no markup repetido:
   que se muestran los errores de Zod, ver
   [FORMULARIOS_ZOD_TANSTACK_FRONTEND.md](FORMULARIOS_ZOD_TANSTACK_FRONTEND.md).
 - Encabezado de página (título, acciones, breadcrumbs).
-- Estados de una query: cargando (skeleton), vacío, error con "Reintentar" (ver
+- Estados de una query: cargando (skeleton, ver
+  [Carga](RUTAS_NAVEGACION_FRONTEND.md#carga-la-pantalla-aparece-al-instante-obligatorio)),
+  vacío, error con "Reintentar" (ver
   [ERRORES_LOGGING_FRONTEND.md](ERRORES_LOGGING_FRONTEND.md)).
 - Confirmación de acción destructiva (`modal-destructive`), tablas
   (`tanstack-table/`), modales (`modal-layout/`), badges de estado, tarjetas.

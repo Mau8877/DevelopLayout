@@ -5,7 +5,7 @@ obligatoria, no una sugerencia: ninguna implementación, UT o PR se da por
 terminada si incumple un punto de acá. Si una regla más específica
 (`backend/`, `frontend/`, `mobile/`) es más estricta, gana la más estricta.
 
-## Estándares que se cumplen siempre
+## Estándares obligatorios
 
 | Estándar | Versión de referencia | Se aplica a |
 | --- | --- | --- |

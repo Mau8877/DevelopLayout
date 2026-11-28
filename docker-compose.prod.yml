@@ -246,6 +246,9 @@ services:
     container_name: app-prometheus
     volumes:
       - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # * La imagen declara /prometheus: sin nombre, cada recreación dejaba un volumen
+      # * anónimo suelto y se perdía el historial.
+      - prometheus_data:/prometheus
     networks:
       - app-network
 
@@ -271,6 +274,8 @@ networks:
     driver: bridge
 
 volumes:
+  prometheus_data:
+    name: app-prod-prometheus_data
   postgres_data:
     name: app-prod-postgres_data
   redis_data:
