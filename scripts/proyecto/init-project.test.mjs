@@ -10,6 +10,7 @@ import {
   aplicar, crearReglas, crearValores, exigirPlantillaLimpia, leerArgumentos, nuevaRuta, planificar, restos,
   transformar,
 } from './init-project.mjs';
+import { problemasDeHerencia } from './ensayo-init.mjs';
 
 const DATOS = { nombre: 'Acme Tienda', slug: 'acme-tienda', paquete: 'org.acme.web' };
 const valores = crearValores(DATOS);
@@ -99,6 +100,57 @@ describe('reemplazos', () => {
 
   it('señala un nombre armado al ejecutar, que no podría renombrar', () => {
     assert.deepEqual(restos('docker(`app-${nombre}`)'), ['app-${']);
+  });
+});
+
+describe('lo que un proyecto nuevo no hereda', () => {
+  const reglas = crearReglas(valores);
+  const aplicado = (ruta, texto) => transformar(ruta, texto, reglas);
+
+  it('quita las excepciones de gitleaks y conserva el encabezado, con LF o CRLF', () => {
+    for (const salto of ['\n', '\r\n']) {
+      const original = ['# Encabezado.', '# Segunda línea.', '#', '# Motivo', 'abc123:ruta.ts:regla:1', ''].join(salto);
+
+      assert.equal(aplicado('.gitleaksignore', original), ['# Encabezado.', '# Segunda línea.', ''].join(salto));
+    }
+  });
+
+  it('cambia la presentación marcada del README y de CLAUDE.md, y deja el resto', () => {
+    const texto = 'antes\n<!-- plantilla:descripcion -->\nPlantilla base.\n<!-- /plantilla:descripcion -->\ndespués\n';
+    for (const ruta of ['README.md', '.claude/CLAUDE.md']) {
+      const salida = aplicado(ruta, texto);
+
+      assert.match(salida, /^antes\n[\s\S]*Acme[\s\S]*\ndespués\n$/);
+      assert.doesNotMatch(salida, /plantilla:descripcion|Plantilla base/);
+    }
+  });
+
+  it('quita del CI y de package.json lo que solo vale en la plantilla', () => {
+    const ci = 'jobs:\n  # plantilla:solo\n  inicializacion:\n    x: 1\n  # /plantilla:solo\n  otro:\n'
+      + '  # plantilla:solo\n  otra_cosa: 2\n  # /plantilla:solo\n  final:\n';
+
+    assert.equal(aplicado('.github/workflows/ci.yml', ci), 'jobs:\n  otro:\n  final:\n');
+    assert.equal(aplicado('package.json', '{\n\t\t"test:init": "x",\n\t\t"test:scripts": "y"\n}\n'),
+      '{\n\t\t"test:scripts": "y"\n}\n');
+  });
+
+  it('marca la auditoría como heredada y cambia la descripción de ejemplo de la app', () => {
+    assert.match(aplicado('docs/seguridad/AUDITORIA_OWASP.md', '# A\n<!-- plantilla:auditoria -->\n'),
+      /todavía no está auditado/);
+    assert.doesNotMatch(aplicado('projects/mobile/pubspec.yaml', 'description: "A new Flutter project."\n'),
+      /A new Flutter project/);
+  });
+
+  it('la revisión de herencia detecta cada cosa que quedara', () => {
+    const sucio = {
+      '.gitleaksignore': '# c\nabc:ruta:regla:1\n',
+      'README.md': 'Plantilla base', '.claude/CLAUDE.md': 'Plantilla base',
+      'docs/seguridad/AUDITORIA_OWASP.md': '', 'projects/mobile/pubspec.yaml': 'A new Flutter project',
+      'projects/mobile/web/index.html': '', 'projects/mobile/web/manifest.json': '',
+      '.github/workflows/ci.yml': '  inicializacion:\n', 'package.json': '"test:init"',
+    };
+
+    assert.equal(problemasDeHerencia((ruta) => sucio[ruta]).length, 9);
   });
 });
 

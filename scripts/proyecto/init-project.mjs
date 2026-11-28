@@ -22,6 +22,9 @@ const RECURSOS = [
   'proxy', 'frontend-node', 'frontend', 'backend', 'postgres', 'redis', 'minio-permisos', 'minio-init',
   'minio', 'mailpit', 'prometheus', 'grafana', 'network', 'storage', 'prod',
 ];
+
+/** Lo que hay entre `<!-- plantilla:nombre -->` y su cierre. */
+const bloqueMarcado = (nombre) => new RegExp(`<!-- plantilla:${nombre} -->[\\s\\S]*?<!-- /plantilla:${nombre} -->`, 'g');
 const RECURSO = new RegExp(`(?<![A-Za-z0-9_-])app-(${RECURSOS.join('|')})(?![A-Za-z0-9])`, 'g');
 const DOMINIO = /(?<![A-Za-z0-9])com\.example(?![A-Za-z0-9])/g;
 
@@ -29,7 +32,8 @@ const DOMINIO = /(?<![A-Za-z0-9])com\.example(?![A-Za-z0-9])/g;
 // * los nombres de la plantilla, este script y sus pruebas, y los lockfiles.
 const EXCLUIDOS = [
   'docs/HistoriasDeUsuario/', 'docs/UnidadesTrabajo/', 'docs/README.md', 'docs/TUTORIAL.md',
-  'scripts/proyecto/init-project.mjs', 'scripts/proyecto/init-project.test.mjs', 'pnpm-lock.yaml', 'projects/mobile/pubspec.lock',
+  'scripts/proyecto/init-project.mjs', 'scripts/proyecto/init-project.test.mjs', 'scripts/proyecto/ensayo-init.mjs',
+  'pnpm-lock.yaml', 'projects/mobile/pubspec.lock',
 ];
 
 /** Palabras que no pueden ser parte de un paquete de Java, Kotlin o Dart. */
@@ -113,6 +117,44 @@ export function crearReglas(v) {
     {
       id: 'dato-de-ejemplo', donde: en('projects/backend/src/main/resources/db/migration/V1__init_schema.sql'),
       buscar: /'App'/g, poner: `'${v.nombre}'`,
+    },
+    // --- Lo que no debe heredar el proyecto nuevo ---
+    {
+      id: 'descripcion-del-readme', donde: en('README.md'), buscar: bloqueMarcado('descripcion'),
+      poner: `Describe aquí qué hace ${v.nombre} y para quién es.
+
+Nació de una plantilla que ya trae inicio de sesión y renovación, recuperación y
+cambio de contraseña, usuarios con invitación, roles, sesiones, bitácora, español
+e inglés, y las pruebas y el CI que lo comprueban.`,
+    },
+    {
+      id: 'descripcion-de-claude', donde: en('.claude/CLAUDE.md'), buscar: bloqueMarcado('descripcion'),
+      poner: `Proyecto ${v.nombre}. TODO: describe qué hace y para quién es.`,
+    },
+    {
+      id: 'auditoria-heredada', donde: en('docs/seguridad/AUDITORIA_OWASP.md'), buscar: /<!-- plantilla:auditoria -->/g,
+      poner: `> ! **Evidencia heredada de la plantilla: ${v.nombre} todavía no está auditado.**
+> Los estados de abajo valen para el código tal como nació el proyecto. Cada cambio
+> los puede invalidar: audita tu proyecto y actualiza la fecha y el alcance.`,
+    },
+    {
+      // * Sus commits no existen en el historial nuevo. Se conserva solo el encabezado.
+      id: 'excepciones-de-gitleaks', donde: en('.gitleaksignore'),
+      buscar: /^((?:#[^\n]*\n){2})[\s\S]+$/, poner: (_, encabezado) => encabezado,
+    },
+    {
+      id: 'descripcion-de-la-app',
+      donde: en('projects/mobile/pubspec.yaml', 'projects/mobile/web/index.html', 'projects/mobile/web/manifest.json'),
+      buscar: /A new Flutter project\./g, poner: `App móvil de ${v.nombre}`,
+    },
+    {
+      // * Lo que solo tiene sentido en la plantilla, como probar que se puede inicializar.
+      id: 'solo-de-la-plantilla-en-ci', donde: en('.github/workflows/ci.yml'),
+      buscar: /^[ \t]*# plantilla:solo[^\n]*\n[\s\S]*?^[ \t]*# \/plantilla:solo[^\n]*\n/gm, poner: '',
+    },
+    {
+      id: 'solo-de-la-plantilla-en-scripts', donde: en('package.json'),
+      buscar: /^[ \t]*"test:init": [^\n]*\n/m, poner: '',
     },
     { id: 'etiqueta-android', donde: en('projects/mobile/android/app/src/main/AndroidManifest.xml'), buscar: /android:label="mobile"/g, poner: `android:label="${v.nombre}"` },
     { id: 'nombre-ios', donde: en('projects/mobile/ios/Runner/Info.plist'), buscar: /<string>[Mm]obile<\/string>/g, poner: `<string>${v.nombre}</string>` },
@@ -276,7 +318,7 @@ Seguí con:
   3. docker compose up
 
 Queda a mano (ver docs/README.md): íconos y pantalla de inicio, el nombre del archivo
-ejecutable de escritorio, el titular de LICENSE y la descripción del README.`);
+ejecutable de escritorio, la licencia de tu proyecto y la descripción del README.`);
     if (existsSync(join(raiz, '.env')) || existsSync(join(raiz, 'projects/backend/.env'))) {
       console.log('\n! Ya tenías archivos .env y no se tocaron: revisá el nombre y el usuario de la base.');
     }

@@ -1,5 +1,6 @@
 # DevelopLayout
 
+<!-- plantilla:descripcion -->
 Plantilla base de arquitectura full-stack. Monorepo con tres proyectos
 independientes (backend, frontend, mobile) más la infraestructura de
 desarrollo que los conecta a todos.
@@ -8,6 +9,7 @@ Trae resuelto lo que casi todo proyecto necesita: inicio de sesión y
 renovación, recuperación y cambio de contraseña, usuarios con invitación por
 correo, roles, sesiones, bitácora, español e inglés, y las pruebas y el CI que
 lo comprueban.
+<!-- /plantilla:descripcion -->
 
 > **¿Primera vez?** Empieza por el [tutorial](docs/TUTORIAL.md): crear tu
 > proyecto, levantarlo, recorrerlo y agregar tu primera función.
