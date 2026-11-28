@@ -1,0 +1,76 @@
+# Reglas de alerta de seguridad y disponibilidad (OWASP A09). Las pruebas están en
+# alerts.test.yml. Los umbrales son un punto de partida: ajústalos al tráfico real.
+#
+# * `increase(...)` no ve lo que una serie ya traía al nacer (el primer 500 de la
+# * vida del proceso). Por eso se suma aparte el valor de las series nuevas.
+# ! Aquí solo se ve lo que llega al backend. Los 429 que corta nginx (limit_req)
+# ! no aparecen: quedan en el log de acceso del proxy.
+groups:
+  - name: disponibilidad
+    rules:
+      - alert: BackendSinResponder
+        expr: up{job="app-backend"} == 0
+        for: 2m
+        labels:
+          severidad: critica
+        annotations:
+          summary: 'El backend no responde desde hace 2 minutos'
+          description: 'Prometheus no consigue leer sus métricas. Revisa el contenedor y sus logs.'
+
+      - alert: ErroresDelServidor
+        expr: |
+          sum(increase(http_server_requests_seconds_count{job="app-backend",status=~"5.."}[5m]))
+          + (sum(http_server_requests_seconds_count{job="app-backend",status=~"5.."}
+                 unless http_server_requests_seconds_count offset 5m) or vector(0))
+          > 5
+        labels:
+          severidad: critica
+        annotations:
+          summary: 'Más de 5 respuestas de error del servidor en 5 minutos'
+          description: 'Busca en los logs las entradas ERROR de ese intervalo.'
+
+  - name: seguridad
+    rules:
+      - alert: MuchasPeticionesSinAutenticar
+        expr: |
+          sum(increase(http_server_requests_seconds_count{job="app-backend",status="401"}[5m]))
+          + (sum(http_server_requests_seconds_count{job="app-backend",status="401"}
+                 unless http_server_requests_seconds_count offset 5m) or vector(0))
+          > 50
+        labels:
+          severidad: advertencia
+        annotations:
+          summary: 'Más de 50 respuestas 401 en 5 minutos'
+          description: 'Puede ser alguien probando contraseñas o tokens.'
+
+      - alert: MuchosAccesosDenegados
+        expr: |
+          sum(increase(http_server_requests_seconds_count{job="app-backend",status="403"}[5m]))
+          + (sum(http_server_requests_seconds_count{job="app-backend",status="403"}
+                 unless http_server_requests_seconds_count offset 5m) or vector(0))
+          > 20
+        labels:
+          severidad: advertencia
+        annotations:
+          summary: 'Más de 20 respuestas 403 en 5 minutos'
+          description: 'Puede ser alguien buscando funciones que no le corresponden. Revisa las entradas WARN de seguridad.'
+
+      - alert: MuchasPeticionesLimitadas
+        expr: |
+          sum(increase(http_server_requests_seconds_count{job="app-backend",status="429"}[5m]))
+          + (sum(http_server_requests_seconds_count{job="app-backend",status="429"}
+                 unless http_server_requests_seconds_count offset 5m) or vector(0))
+          > 50
+        labels:
+          severidad: advertencia
+        annotations:
+          summary: 'Más de 50 respuestas 429 en 5 minutos'
+          description: 'Alguien está superando los límites de la aplicación.'
+
+      - alert: TopeDeIntentosPorCuenta
+        expr: sum(increase(auth_login_account_limit_total{job="app-backend"}[10m])) > 0
+        labels:
+          severidad: critica
+        annotations:
+          summary: 'Una cuenta alcanzó su tope de intentos de inicio de sesión sumando todas las IP'
+          description: 'Indica un ataque repartido contra una cuenta. La bitácora tiene el evento con alcance "cuenta".'
