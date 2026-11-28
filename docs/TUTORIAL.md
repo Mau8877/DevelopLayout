@@ -26,12 +26,12 @@ PowerShell; donde cambian en Linux o macOS, se indica.
 | Español e inglés en web, app, respuestas y correos | Despliegue automático (no hay CD) |
 | Base de datos privada con seguridad por fila (RLS) | |
 | Pruebas, CI y `docker-compose` de producción | |
-| [Auditoría OWASP](seguridad/AUDITORIA_OWASP.md), con sus pendientes anotados | Doble factor y alertas de seguridad (no hay) |
+| [Auditoría OWASP](seguridad/AUDITORIA_OWASP.md), con sus pendientes anotados | Doble factor (todavía no hay) |
 
 La administración de usuarios, las sesiones de otras personas y la bitácora están
 **en la web**. La app mobile tiene sesión, recuperación, cambio de contraseña,
-Mis sesiones e idiomas; tiene pruebas automáticas, pero **todavía no se ha
-validado en un emulador o dispositivo**.
+Mis sesiones e idiomas; tiene pruebas automáticas y se probó a mano en un
+teléfono Android. **iOS no se ha compilado ni probado.**
 
 ## 2. Qué necesitas
 
@@ -273,9 +273,23 @@ flutter pub get
 flutter run
 ```
 
-`.env` trae `10.0.2.2`, que desde el emulador de Android es tu computadora. En un
-teléfono físico necesita una dirección que el teléfono pueda alcanzar; ten en
-cuenta que el backend de desarrollo solo se publica en `127.0.0.1`.
+`.env.example` trae `10.0.2.2`, que desde el emulador de Android es tu
+computadora.
+
+**En un teléfono Android conectado por USB** (con la depuración USB activada) el
+backend sigue publicado solo en `127.0.0.1`: pon
+`API_BASE_URL=http://localhost:8080/api/v1` en `projects/mobile/.env` y reenvía
+los puertos por el cable. Hay que repetirlo cada vez que lo reconectas. El 5173
+y el 8025 sirven para abrir en el teléfono el enlace de un correo y Mailpit.
+
+```powershell
+foreach ($p in 8080, 5173, 8025) { & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" reverse "tcp:$p" "tcp:$p" }
+```
+
+En teléfonos Xiaomi hay que activar además **Instalar vía USB**. Si aun así la
+instalación falla al comprobar la firma del APK, instálalo sin *streaming*:
+`adb install --no-streaming -r build/app/outputs/flutter-apk/app-debug.apk`
+(después de `flutter build apk --debug`).
 
 ### Pruebas
 

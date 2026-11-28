@@ -2,9 +2,9 @@
 
 | Id | Nombre corto de HU | Prioridad | PHU | Estado |
 | --- | --- | --- | --- | --- |
-| HU-INICIAL-CONVENCIONES | Direcciones en inglés y código ordenado | Alta |  | En progreso |
+| HU-INICIAL-CONVENCIONES | Direcciones en inglés y código ordenado | Alta |  | Hecha |
 
-> **Avance:** Implementada en backend, web y mobile con pruebas automáticas. Falta la validación mobile en emulador.
+> **Validación:** backend, web y mobile con pruebas automáticas, y la web en el navegador. Mobile, en un teléfono Android 16 real, con la versión de desarrollo contra el backend local (2026-11-28, prueba manual de la persona responsable): el recorrido por sus pantallas funciona con las rutas en inglés.
 
 **Como:** persona que reutiliza la plantilla
 **Quiero:** que todas las direcciones estén en inglés y que cada carpeta exponga su contenido de la misma forma

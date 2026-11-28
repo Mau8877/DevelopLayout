@@ -15,16 +15,19 @@
 | --- | --- | --- | --- | --- |
 | OWASP Top 10:2025 (10) | 9 | 1 (A07) | 0 | 0 |
 | API Security Top 10:2023 (10) | 8 | 0 | 0 | 2 |
-| MASVS 2.1.0 (8) | 5 | 0 | 2 (STORAGE, PLATFORM) | 1 |
+| MASVS 2.1.0 (8) | 7 (STORAGE y PLATFORM, solo en Android) | 0 | 0 | 1 |
 
-**Lo que impide decir que cumple todo:**
+**Lo que impide decir que cumple todo:** en A07 no hay doble factor (P-01). Se
+hará como historia propia.
 
-1. **A07:** no hay doble factor (P-01). Se hará como historia propia.
-2. **MASVS STORAGE y PLATFORM:** el bloqueo de capturas está programado, pero no
-   se comprobó en un dispositivo ni se compiló iOS (P-06).
+**Riesgo aceptado (iOS).** iOS no se compiló ni se probó, porque no hay una Mac
+ni un dispositivo. **Mau8877 acepta ese riesgo el 2026-11-28.** STORAGE y
+PLATFORM se dan por cumplidos **solo en Android**. La aceptación vale para la
+plantilla: un proyecto que vaya a publicar en iOS tiene que comprobarlo (P-06).
 
 > ! **Esto no es una certificación ni una prueba de penetración.** No se probó en
-> un servidor ni en un dispositivo reales y nadie externo revisó el sistema. La
+> un servidor real, en mobile solo en un teléfono Android y nadie externo revisó
+> el sistema. La
 > lista de controles es la que fija el proyecto, no la totalidad de ASVS o de las
 > pruebas de MASTG. «Cumple» significa que lo que se indica en la fila se
 > comprobó, con los límites que se anotan. Un proyecto que nazca de la plantilla
@@ -35,6 +38,7 @@
 | Estado | Significa |
 | --- | --- |
 | **Cumple** | Comprobado en el alcance de esta auditoría, con la evidencia citada |
+| **Cumple (Android)** | Comprobado en Android; en iOS no se verificó y el riesgo está aceptado por escrito |
 | **Parcial** | Hay controles, pero falta algo que se indica |
 | **No verificado** | Está hecho o se revisó, pero no se pudo comprobar aquí |
 | **No aplica** | La plantilla no tiene ese flujo |
@@ -58,6 +62,8 @@
 | gitleaks 8.30.1: archivos actuales e historial (209 commits) | Sin hallazgos tras corregir H-13 |
 | OWASP ZAP 2.17.0, pasivo por el proxy | 0 fallos; avisos explicados [abajo](#avisos-de-zap-que-se-mantienen) |
 | OWASP ZAP 2.17.0, activo sobre la API con sesión de administrador | 0 fallos; sin errores 5xx tras corregir H-12 |
+| Teléfono Android 16, versión de desarrollo | Prueba manual de los flujos de sesión, contraseña, Mis sesiones, idioma, rol de usuario y pérdida de conexión |
+| Teléfono Android 16, release con clave desechable | No es depurable; ventana `SECURE`; captura manual bloqueada y captura por `adb` 100 % negra |
 | APK de release firmado con una clave desechable | `apksigner` muestra esa clave; no es depurable; ofuscado sin nombres de clases (sin ofuscar, sí aparecen) |
 
 ## Hallazgos corregidos
@@ -125,16 +131,18 @@ recuperaciones. Esa protección de nginx no se probó con rutas codificadas.
 
 ## MASVS 2.1.0 (mobile)
 
-> ! **Nada de esta sección se probó en un emulador ni en un dispositivo.** Se
-> comprobó con pruebas, con la configuración y con APK de release compilados.
+> ! Se comprobó con pruebas, con la configuración, con APK compilados y en **un
+> solo teléfono Android (16)**. El release del teléfono usó una dirección de API
+> de relleno: **no se probó contra un servidor HTTPS**. **iOS no se compiló ni se
+> probó.**
 
 | Grupo | Estado | Evidencia y límites |
 | --- | --- | --- |
-| STORAGE | **No verificado** | Tokens solo en el almacenamiento seguro del sistema (`secure_token_storage_test.dart`, `codigo-seguro.test.mjs`); sin copias de seguridad (APK y `data_extraction_rules.xml`). **Falta:** comprobar en un dispositivo el bloqueo de capturas y revisar iOS (P-06) |
+| STORAGE | Cumple (Android) | Tokens solo en el almacenamiento seguro del sistema (`secure_token_storage_test.dart`, `codigo-seguro.test.mjs`); sin copias de seguridad (APK y `data_extraction_rules.xml`); en Android, capturas bloqueadas (probado en el teléfono). **iOS sin verificar**, riesgo aceptado (P-06) |
 | CRYPTO | Cumple | Sin criptografía propia ni claves en el código (`codigo-seguro.test.mjs`); usa el almacenamiento seguro del sistema |
 | AUTH | Cumple | La sesión la decide el servidor (`auth_provider_test.dart`, `refresh_interceptor_test.dart`); sin biometría que la reemplace |
 | NETWORK | Cumple | El release exige HTTPS y no admite tráfico en claro (`network_security_config.xml`, `codigo-seguro.test.mjs`). El *certificate pinning* no se evaluó: se decide en proyectos con datos sensibles |
-| PLATFORM | **No verificado** | Solo pide internet, solo exporta la pantalla principal y no abre enlaces profundos (`codigo-seguro.test.mjs` y el APK). **Falta:** comprobar en dispositivos lo de capturas (P-06) |
+| PLATFORM | Cumple (Android) | Solo pide internet, solo exporta la pantalla principal y no abre enlaces profundos (`codigo-seguro.test.mjs` y el APK); en Android, ventana protegida (probado en el teléfono). **iOS sin verificar**, riesgo aceptado (P-06) |
 | CODE | Cumple | `flutter analyze`; firma propia obligatoria y release ofuscado comprobados compilando; `pubspec.lock` sin vulnerabilidades. **Límite:** Gradle sin analizar (P-09) |
 | RESILIENCE | No aplica | La regla del proyecto lo exige solo si el análisis de riesgo lo pide |
 | PRIVACY | Cumple | Sin analítica, publicidad ni identificadores (`codigo-seguro.test.mjs`); solo permiso de internet; los logs solo salen en debug |
@@ -160,7 +168,7 @@ Un identificador no se reutiliza.
 | Id | Pendiente | Cuándo hace falta |
 | --- | --- | --- |
 | P-01 | Doble factor, al menos para `SUPER_ADMIN` | Decidido: historia propia después de esta auditoría |
-| P-06 | Comprobar en un dispositivo Android el bloqueo de capturas; compilar y revisar iOS en una Mac | Etapa mobile |
+| P-06 | Compilar iOS en una Mac y comprobar que su contenido no queda en el selector de apps. Riesgo aceptado por Mau8877 el 2026-11-28 | Antes de publicar en iOS |
 | P-09 | Analizar las dependencias de Gradle (Android) y los plugins de Maven | Antes de publicar |
 | P-10 | Vigilancia externa al servidor y aviso de los 429 de nginx | Al definir el despliegue |
 

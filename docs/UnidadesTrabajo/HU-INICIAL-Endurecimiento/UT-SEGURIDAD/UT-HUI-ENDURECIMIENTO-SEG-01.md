@@ -72,15 +72,16 @@ indica lo que toca esta historia.
 | API8 | Cumple | `ControlesDeSeguridadTest` y `pnpm test:prod` |
 | API9 | Cumple | `OpenApiContractTest`: el contrato no cambió |
 | API10 | No aplica | No consume APIs de terceros |
-| STORAGE | No verificado | Capturas programadas (`plataforma_segura_test.dart`); falta un dispositivo |
+| STORAGE | No verificado | Android comprobado en un teléfono: ventana `SECURE`, captura manual bloqueada y `screencap` en negro (`plataforma_segura_test.dart`). Falta iOS: compilar y probar en una Mac |
 | CRYPTO | No aplica | No agrega criptografía; la clave de firma no está en el repositorio |
 | AUTH | No aplica | No cambia la sesión |
 | NETWORK | No aplica | No cambia el tráfico de la app |
-| PLATFORM | No verificado | Falta comprobar capturas en Android y compilar iOS |
+| PLATFORM | No verificado | Android comprobado en el teléfono. Falta compilar y probar iOS |
 | CODE | Cumple | Sin clave, el release falla; con una desechable, `apksigner` muestra esa clave; ofuscado sin nombres de clases |
 | RESILIENCE | No aplica | El análisis de riesgo no lo pide |
 | PRIVACY | No aplica | No recoge datos |
 
 **Hallazgos:** H-12 a H-20 del informe, cada uno reproducido, corregido y con su prueba.
-**Sin verificar:** STORAGE y PLATFORM en un dispositivo, e iOS. Nadie aceptó ese
-riesgo: por eso la historia sigue `En progreso`.
+**Sin verificar:** STORAGE y PLATFORM en iOS: no hay una Mac ni un dispositivo.
+**Riesgo aceptado por Mau8877 el 2026-11-28.** Se comprueba antes de publicar en
+iOS (P-06).

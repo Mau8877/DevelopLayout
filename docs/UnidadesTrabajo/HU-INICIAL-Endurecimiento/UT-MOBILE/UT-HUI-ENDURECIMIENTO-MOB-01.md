@@ -44,4 +44,4 @@ Sin clave, el release se detiene; con ella, sale firmado y ofuscado.
 2. `flutter build apk --release` sin `key.properties`: falla con la explicación.
 3. Con una clave desechable: `apksigner verify --print-certs` muestra esa clave.
 4. El binario ofuscado no contiene nombres de clases de la app; el no ofuscado sí.
-5. En un dispositivo: una captura queda bloqueada (pendiente).
+5. En un teléfono Android con el release: la captura queda bloqueada, la ventana figura como `SECURE` y `adb exec-out screencap` sale en negro (comprobado en Android 16).

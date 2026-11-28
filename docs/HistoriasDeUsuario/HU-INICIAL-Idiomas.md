@@ -2,9 +2,9 @@
 
 | Id | Nombre corto de HU | Prioridad | PHU | Estado |
 | --- | --- | --- | --- | --- |
-| HU-INICIAL-IDIOMAS | Usar el sistema en español o inglés | Alta |  | En progreso |
+| HU-INICIAL-IDIOMAS | Usar el sistema en español o inglés | Alta |  | Hecha |
 
-> **Avance:** Implementada en backend, web y mobile con pruebas automáticas. Falta la validación mobile en emulador.
+> **Validación:** backend, web y mobile con pruebas automáticas, y la web en el navegador. Mobile, en un teléfono Android 16 real, con la versión de desarrollo contra el backend local (2026-11-28, prueba manual de la persona responsable): el cambio de idioma se aplica y se conserva al reabrir. La detección del idioma del teléfono (CA01) la cubren las pruebas automáticas.
 
 **Como:** persona que usa el sistema
 **Quiero:** verlo en español o en inglés y poder cambiar de idioma

@@ -2,7 +2,9 @@
 
 | Id | Nombre corto de HU | Prioridad | PHU | Estado |
 | --- | --- | --- | --- | --- |
-| HU-INICIAL-OLVIDEPASSWORD | Olvidé mi contraseña | Media |  | En progreso (solo falta la prueba mobile) |
+| HU-INICIAL-OLVIDEPASSWORD | Olvidé mi contraseña | Media |  | Hecha |
+
+> **Validación:** backend y web con pruebas automáticas y el flujo en el navegador con Mailpit; producción, con `pnpm test:prod` y el correo caído. Mobile, con pruebas automáticas y en un teléfono Android 16 real, con la versión de desarrollo contra el backend local (2026-11-28, prueba manual de la persona responsable): pedir el enlace, recibir el correo y cambiar la contraseña desde él. No se probó con un servidor SMTP real, lo que no bloquea la historia: se comprueba al desplegar.
 
 **Como:** usuario que no recuerda su contraseña
 **Quiero:** restablecerla mediante un enlace enviado a mi correo
@@ -68,17 +70,6 @@ Depende de [HU-INICIAL-Base](HU-INICIAL-Base.md), de [HU-INICIAL-Login](HU-INICI
 - **Quién puede hacerlo:** cualquiera puede pedir un enlace (sin sesión); solo quien tiene el token vigente cambia la contraseña, y solo la de su cuenta (RLS) (OWASP A01).
 - **Abuso previsible:** cambiar la contraseña sin que la persona se entere (CA19), enumerar cuentas (CA02, CA09), inundar un buzón (CA06, CA12), adivinar o reutilizar tokens (CA04, CA07, CA18), conservar un acceso robado durante el cambio (CA03, CA13) y envenenar el enlace con cabeceras de la petición (la dirección sale de la configuración). Quien conozca un correo puede consumir su cupo de envíos durante una hora; se acepta.
 - Sin tokens ni contraseñas en logs ni en la URL de ninguna API (el token va en el fragmento del enlace y se envía por body al restablecer) (OWASP A07, A09).
-
-## Estado de la validación
-
-**Lo único pendiente es la prueba mobile en un emulador** (UT MOB-02). Backend y
-web: tests automáticos y flujo completo en el navegador con Mailpit; producción:
-`pnpm test:prod` con el correo caído; mobile: implementado y con tests
-automáticos. La prueba en emulador se hará al final, junto con el resto de las
-pruebas mobile; al pasarla, la historia queda `Hecha`.
-
-La entrega con un servidor SMTP real no se probó y **no bloquea** la historia:
-depende del proveedor que elija cada proyecto, y se comprueba al desplegarlo.
 
 ## Desarrollador
 

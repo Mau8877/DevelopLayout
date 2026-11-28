@@ -40,7 +40,7 @@ Sin cambios.
 
 ## Follow-ups (no se implementan en estas UT)
 
-- Comprobar CA05 en un dispositivo Android y compilar iOS en una Mac.
+- Compilar y comprobar iOS (CA05) en una Mac.
 
 ## Qué NO incluyen estas UT
 

@@ -2,7 +2,9 @@
 
 | Id | Nombre corto de HU | Prioridad | PHU | Estado |
 | --- | --- | --- | --- | --- |
-| HU-INICIAL-LOGOUT | Cerrar sesión | Alta |  | En progreso (solo falta la prueba mobile) |
+| HU-INICIAL-LOGOUT | Cerrar sesión | Alta |  | Hecha |
+
+> **Validación:** backend y web con pruebas automáticas. Mobile, con pruebas automáticas y en un teléfono Android 16 real, con la versión de desarrollo contra el backend local (2026-11-28, prueba manual de la persona responsable): cerrar sesión vuelve al inicio y el botón Atrás no regresa. El cierre sin respuesta del servidor (CA04) en mobile lo cubren las pruebas automáticas.
 
 **Como:** usuario con sesión iniciada
 **Quiero:** cerrar mi sesión
@@ -28,13 +30,6 @@ Depende de [HU-INICIAL-Login](HU-INICIAL-Login.md).
 ## Seguridad
 
 - El access token de una sesión revocada se rechaza al instante gracias a la lista de revocadas en Redis (si Redis falla, se deniega).
-
-## Estado de la validación
-
-**Lo único pendiente es la prueba mobile en un emulador** (UT MOB). Backend y web
-están implementados y probados; mobile está implementado y con tests
-automáticos. La prueba en emulador se hará al final, junto con el resto de las
-pruebas mobile; al pasarla, la historia queda `Hecha`.
 
 ## Desarrollador
 

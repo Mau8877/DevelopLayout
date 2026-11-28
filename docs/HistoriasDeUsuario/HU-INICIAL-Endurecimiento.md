@@ -2,9 +2,9 @@
 
 | Id | Nombre corto de HU | Prioridad | PHU | Estado |
 | --- | --- | --- | --- | --- |
-| HU-INICIAL-ENDURECIMIENTO | Alertas y publicación segura | Alta |  | En progreso |
+| HU-INICIAL-ENDURECIMIENTO | Alertas y publicación segura | Alta |  | Hecha |
 
-> **Avance:** implementada y comprobada con pruebas, el correo de una alerta real y una compilación de Android firmada y ofuscada. Falta comprobar en un dispositivo el bloqueo de capturas (CA05) y en una Mac el de iOS.
+> **Validación:** pruebas automáticas, el correo de una alerta real, una compilación de Android firmada y ofuscada, y el bloqueo de capturas en un teléfono Android 16. **La parte de iOS de CA05 no se comprobó** (no hay una Mac); Mau8877 aceptó ese riesgo el 2026-11-28.
 
 **Como:** responsable de un proyecto creado con la plantilla
 **Quiero:** enterarme de los ataques y las caídas, y que lo que publico no use claves ni herramientas inseguras
