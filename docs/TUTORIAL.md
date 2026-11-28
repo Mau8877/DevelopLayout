@@ -96,13 +96,13 @@ Si usaste «Use this template», ya tienes ese primer commit: no borres `.git`.
 Primero mira qué va a cambiar, sin escribir nada:
 
 ```powershell
-node scripts/proyecto/init-project.mjs --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --dry-run
+node scripts/proyecto/init-project.mjs --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --titular "Acme S.R.L." --dry-run
 ```
 
 Si está bien, aplícalo:
 
 ```powershell
-node scripts/proyecto/init-project.mjs --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme
+node scripts/proyecto/init-project.mjs --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --titular "Acme S.R.L."
 ```
 
 | Dato | Qué es |
@@ -110,6 +110,7 @@ node scripts/proyecto/init-project.mjs --nombre "Acme Tienda" --slug acme-tienda
 | `--nombre` | El nombre que ve la gente en la web y la app |
 | `--slug` | Para contenedores, volúmenes, base de datos y paquetes. **Distinto en cada proyecto de la misma máquina** |
 | `--paquete` | Tu dominio al revés, en minúsculas, sin guiones (`com.acme`) |
+| `--titular` | La persona o empresa dueña. `LICENSE` queda en MIT a su nombre; revisa que quieras esa licencia antes de publicar. El aviso de la plantilla queda en `LICENSE-PLANTILLA` |
 
 Se usa una sola vez. Revisa con `git status`; para deshacerlo antes del commit:
 `git checkout -- . && git clean -fd`.
@@ -124,7 +125,7 @@ git add -A
 git commit -m "chore[REPO]: Inicializar el proyecto"
 ```
 
-Lo que queda a mano (íconos, colores, licencia) está en
+Lo que queda a mano (íconos, colores, revisar la licencia) está en
 [la guía de puesta en marcha](README.md#4-lo-que-queda-a-mano).
 
 ## 4. Levantarlo por primera vez
