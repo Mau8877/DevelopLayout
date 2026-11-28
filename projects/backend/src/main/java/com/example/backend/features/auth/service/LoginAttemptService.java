@@ -12,6 +12,9 @@ import org.springframework.stereotype.Service;
 
 import com.example.backend.common.util.Sha256;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+
 /**
  * Límite de intentos de login con dos contadores en Redis: por correo e IP (el
  * bloqueo normal) y por cuenta sumando todas las IP (frena el ataque repartido).
@@ -74,8 +77,11 @@ public class LoginAttemptService {
     private final int maxPorOrigen;
     private final int maxPorCuenta;
     private final Duration duracionBloqueo;
+    // * Lo lee la alerta TopeDeIntentosPorCuenta (infrastructure/prometheus/alerts.yml).
+    // * Sin etiquetas: ni la cuenta ni la IP salen en las métricas.
+    private final Counter topesPorCuenta;
 
-    public LoginAttemptService(StringRedisTemplate redis,
+    public LoginAttemptService(StringRedisTemplate redis, MeterRegistry metricas,
             @Value("${app.auth.max-failed-attempts:5}") int maxPorOrigen,
             @Value("${app.auth.max-failed-attempts-per-account:100}") int maxPorCuenta,
             @Value("${app.auth.lock-duration:PT15M}") Duration duracionBloqueo) {
@@ -87,6 +93,10 @@ public class LoginAttemptService {
         this.maxPorOrigen = maxPorOrigen;
         this.maxPorCuenta = maxPorCuenta;
         this.duracionBloqueo = duracionBloqueo;
+        // * Se registra al arrancar, en 0: así la alerta ve también el primer caso.
+        this.topesPorCuenta = Counter.builder("auth.login.account.limit")
+                .description("Intentos de login rechazados por el tope de la cuenta")
+                .register(metricas);
     }
 
     /** Pide permiso para comprobar una contraseña. Si se permite, ya cuenta como intento. */
@@ -98,7 +108,11 @@ public class LoginAttemptService {
         if (resultado == null) {
             throw new IllegalStateException("Redis no devolvió el resultado de la reserva");
         }
-        return Reserva.values()[resultado.intValue()];
+        Reserva reserva = Reserva.values()[resultado.intValue()];
+        if (reserva == Reserva.BLOQUEADO_CUENTA) {
+            topesPorCuenta.increment();
+        }
+        return reserva;
     }
 
     /** Login correcto: el origen vuelve a cero; en la cuenta solo se devuelve este intento. */

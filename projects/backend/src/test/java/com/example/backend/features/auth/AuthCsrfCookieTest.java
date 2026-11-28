@@ -40,7 +40,9 @@ class AuthCsrfCookieTest extends PostgresRuntimeIntegrationTest {
                 .filter(c -> c.startsWith("XSRF-TOKEN=")).findFirst().orElse(null);
         assertThat(cookie).as("cookie XSRF-TOKEN").isNotNull();
         assertThat(cookie).doesNotContain("HttpOnly");
-        assertThat(cookie).contains("Path=/");
+        assertThat(cookie).contains("Path=/", "SameSite=Strict");
+        // Aquí las cookies seguras están apagadas; con la configuración base llevan Secure (pnpm test:prod).
+        assertThat(cookie).doesNotContain("Secure");
     }
 
     // * Un navegador de verdad: la cookie XSRF-TOKEN tiene que sobrevivir a las

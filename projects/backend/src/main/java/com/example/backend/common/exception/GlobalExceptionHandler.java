@@ -1,6 +1,7 @@
 package com.example.backend.common.exception;
 
 import com.example.backend.common.idioma.Mensajes;
+import org.apache.tomcat.util.http.InvalidParameterException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -63,6 +64,14 @@ public class GlobalExceptionHandler {
     // * Parámetro de ruta o de query que no se puede convertir al tipo esperado.
     @ExceptionHandler(TypeMismatchException.class)
     public ResponseEntity<ApiResponse<Object>> handleTypeMismatch(TypeMismatchException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(ApiResponse.error("ERR_SYS_01", mensajes.de("common.error.datosInvalidos")));
+    }
+
+    // * Consulta que Tomcat no puede leer (`?=`, `%zz`): la envió mal el cliente. Sin
+    // * esto era un 500 que cualquiera provocaba, con su ERROR en el log y su alerta.
+    @ExceptionHandler(InvalidParameterException.class)
+    public ResponseEntity<ApiResponse<Object>> handleInvalidParameter(InvalidParameterException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(ApiResponse.error("ERR_SYS_01", mensajes.de("common.error.datosInvalidos")));
     }

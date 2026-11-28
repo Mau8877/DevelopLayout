@@ -41,6 +41,9 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origins}")
     private List<String> corsAllowedOrigins;
 
+    @Value("${app.cookies.secure:true}")
+    private boolean cookiesSeguras;
+
     private final RateLimitFilter rateLimitFilter;
     private final RestAuthenticationEntryPoint authenticationEntryPoint;
     private final RestAccessDeniedHandler accessDeniedHandler;
@@ -61,7 +64,7 @@ public class SecurityConfig {
         http
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .csrf(csrf -> csrf
-                .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
+                .csrfTokenRepository(repositorioCsrf())
                 .csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler())
                 // ! Sin sesión de servidor, cada request autenticada con JWT cuenta como
                 // ! "recién autenticada" y la estrategia por defecto borraba la cookie
@@ -100,6 +103,14 @@ public class SecurityConfig {
             );
 
         return http.build();
+    }
+
+    // * Legible por JavaScript a propósito (double submit: no es una credencial), pero
+    // * como las de sesión no viaja desde otro sitio ni, en producción, sin cifrar.
+    private CookieCsrfTokenRepository repositorioCsrf() {
+        CookieCsrfTokenRepository repositorio = CookieCsrfTokenRepository.withHttpOnlyFalse();
+        repositorio.setCookieCustomizer(cookie -> cookie.sameSite("Strict").secure(cookiesSeguras));
+        return repositorio;
     }
 
     @Bean
