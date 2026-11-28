@@ -1,0 +1,7 @@
+# Copia este archivo como `key.properties` (git lo ignora) y completa los datos de
+# TU clave de firma. Cómo crearla: docs/INFRAESTRUCTURA.md. Guarda una copia de la
+# clave en un lugar seguro: sin ella no se puede publicar una actualización.
+storeFile=
+storePassword=
+keyAlias=
+keyPassword=
