@@ -416,8 +416,11 @@ código (menos `tests/` y `language/`). Después:
    como `notas:...`, suma `notas` a la expresión de
    `shared/language/sinTextoFijo.test.ts`.
 2. **Ruta**, con nombre en inglés: `routes/_authenticated/notes.tsx` (para todos
-   los roles, con `LayoutPorRol`) o dentro de `_authenticated/_admin/` (solo
-   administradores).
+   los roles) o dentro de `_authenticated/_admin/` (solo administradores). Declara
+   su título en `staticData.breadcrumb` (una clave de idioma) y no montes ningún
+   layout: ya lo pone la ruta privada. Si la pantalla pide datos, la tabla recibe
+   `isLoading` y la pantalla se suma a `e2e/carga.spec.ts` (ver
+   [Carga](../.claude/rules/frontend/RUTAS_NAVEGACION_FRONTEND.md#carga-la-pantalla-aparece-al-instante-obligatorio)).
 3. **Menú:** agrega el enlace en `layouts/{rol}/{rol}NavItems.ts`, su clave en
    `ClaveDeMenu` (`layouts/navegacion/navegacion.ts`) y el texto en
    `shared/language/`.
