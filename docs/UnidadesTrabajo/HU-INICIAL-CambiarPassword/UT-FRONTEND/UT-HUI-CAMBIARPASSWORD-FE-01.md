@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-CambiarPassword-FE |
 | **Depende de** | BE-05 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/features/auth/tests/useCambiarPassword.test.tsx` → no se creó como archivo aparte; sus casos están en `projects/frontend/src/features/auth/tests/CambiarPasswordScreen.test.tsx`
+
 ## Antes de implementar
 
 FORMULARIOS_ZOD_TANSTACK_FRONTEND, TANSTACK_QUERY_FRONTEND (renovación de sesión), ERRORES_LOGGING_FRONTEND e IDIOMAS_FRONTEND.

@@ -7,6 +7,13 @@
 | **Historia** | HU-INICIAL-Usuarios-BE |
 | **Depende de** | 02, 03, 04, 05 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/usuarios/UsuarioErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/usuarios/constant/UsuarioErrorCodes.java`
+> - `projects/backend/src/main/java/com/example/backend/features/usuarios/UsuarioAcciones.java` → `projects/backend/src/main/java/com/example/backend/features/usuarios/constant/UsuarioAcciones.java`
+> - `/api/v1/usuarios` → `/api/v1/users`
+
 ## Antes de implementar
 
 EXCEPCIONES_BACKEND, GUIA_ERRORES_BACKEND, BITACORA_BACKEND, LOGGING_BACKEND y SEGURIDAD_AUTH_BACKEND (conexiones).

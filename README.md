@@ -159,7 +159,7 @@ conflicto.
 Puntos de entrada útiles:
 
 - [`.claude/CLAUDE.md`](.claude/CLAUDE.md) — resumen del proyecto y cómo
-  se trabaja acá (incluye las convenciones de commits de Git).
+  se trabaja aquí (incluye las convenciones de commits de Git).
 - [`.claude/rules/CONVENCIONES_GIT.md`](.claude/rules/CONVENCIONES_GIT.md) —
   formato de mensajes de commit (`tipo[SCOPE]: descripción`) y ramas.
 - [`.claude/rules/ESTANDARES_CODIGO.md`](.claude/rules/ESTANDARES_CODIGO.md) —

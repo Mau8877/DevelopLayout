@@ -17,16 +17,23 @@ PowerShell; donde cambian en Linux o macOS, se indica.
 
 ## 1. Qué trae
 
-| Ya funciona | Queda preparado, sin usar todavía |
-| --- | --- |
-| Inicio y cierre de sesión, renovación automática y bloqueo por intentos | MinIO para archivos (ningún código lo usa) |
-| Recuperar y cambiar la contraseña, con aviso por correo | JasperReports para reportes (no hay reportes) |
-| Usuarios con invitación por correo y roles `SUPER_ADMIN` y `USUARIO` | Grafana (sin paneles) y alertas por correo con Prometheus y Alertmanager |
-| Mis sesiones, sesiones de usuarios y bitácora | La campana de notificaciones (oculta hasta que tenga datos) |
-| Español e inglés en web, app, respuestas y correos | Despliegue automático (no hay CD) |
-| Base de datos privada con seguridad por fila (RLS) | |
-| Pruebas, CI y `docker-compose` de producción | |
-| [Auditoría OWASP](seguridad/AUDITORIA_OWASP.md), con sus pendientes anotados | Doble factor (no se incluye) |
+**Ya funciona:**
+
+- Inicio y cierre de sesión, renovación automática y bloqueo por intentos.
+- Recuperar y cambiar la contraseña, con aviso por correo.
+- Usuarios con invitación por correo y roles `SUPER_ADMIN` y `USUARIO`.
+- Mis sesiones, sesiones de usuarios y bitácora.
+- Español e inglés en web, app, respuestas y correos.
+- Base de datos privada con seguridad por fila (RLS).
+- Alertas por correo con Prometheus y Alertmanager.
+- Pruebas, CI y `docker-compose` de producción.
+- [Auditoría OWASP](seguridad/AUDITORIA_OWASP.md), con sus pendientes anotados.
+
+**Preparado, pero sin usar:** MinIO para archivos (ningún código lo usa),
+JasperReports (no hay reportes), Grafana (sin paneles) y la campana de
+notificaciones (oculta hasta que tenga datos).
+
+**No incluye:** despliegue automático (CD) ni doble factor.
 
 La administración de usuarios, las sesiones de otras personas y la bitácora están
 **en la web**. La app mobile tiene sesión, recuperación, cambio de contraseña,
@@ -328,7 +335,13 @@ Cada tarea dice qué archivos toca, qué **no** hace y cómo se comprueba.
 
 Toda historia lleva además una **tarea de seguridad** en `UT-SEGURIDAD/`, que se
 hace al final y comprueba, con evidencia, que lo implementado cumple los tres
-estándares OWASP. Una prueba falla si falta esa carpeta.
+estándares OWASP.
+
+**Antes de escribir código** tienen que estar la historia y todas sus unidades,
+incluida la de seguridad con su tabla en `No verificado`. Registra además el
+módulo nuevo en [MODULOS.md](MODULOS.md). `pnpm test:scripts` falla si existe un
+módulo `features/` sin registrar, o si una historia que ya no está `Pendiente`
+no tiene su unidad de seguridad.
 
 ### 7.3 Si trabajas con Claude Code
 
@@ -421,9 +434,7 @@ Guíate por `features/usuarios/`.
 
 ### 7.5 Web
 
-Antes de nada, escribe la historia y sus unidades, **incluida la de seguridad**,
-y al crear las carpetas registra el módulo en [MODULOS.md](MODULOS.md):
-`pnpm test:scripts` falla si falta. En `projects/frontend/src/features/notas/`: `api/`, `components/`, `language/`,
+En `projects/frontend/src/features/notas/`: `api/`, `components/`, `language/`,
 `schemas/`, `screens/`, `tests/`, `types/` y un `index.ts` en cada carpeta de
 código (menos `tests/` y `language/`). Después:
 
@@ -511,7 +522,8 @@ los respaldos y llevarlos fuera del servidor. Todo está en
 
 Antes de publicar, repasa además los
 [pendientes de seguridad](seguridad/AUDITORIA_OWASP.md#pendientes): entre otros,
-las alertas, el doble factor y la firma de la app de Android.
+el doble factor, la comprobación en iOS, la vigilancia externa al servidor y las
+herramientas de compilación de Android con hallazgos.
 
 ## 10. Problemas comunes
 

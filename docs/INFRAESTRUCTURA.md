@@ -25,6 +25,8 @@ está configurada como está.
                     │           ──▶ mailpit  (:1025, correo)    │
                     │  minio-permisos, minio-init (una corrida) │
                     │  prometheus ──▶ scrapea backend (:8080)   │
+                    │             ──▶ alertmanager (:9093)      │
+                    │  alertmanager ──▶ correo (mailpit)        │
                     │  grafana    ──▶ lee de prometheus         │
                     └─────────────────────────────────────────┘
 ```
@@ -45,9 +47,10 @@ pasar por el proxy.
 | `9000` / `9001` | `minio` | API S3 (`9000`) y consola web de administración (`9001`) |
 | `8025` / `1025` | `mailpit` | Bandeja del correo de prueba (`8025`) y SMTP (`1025`) |
 | `9090` | `prometheus` | UI de Prometheus (ver targets, correr queries PromQL) |
+| `9093` | `alertmanager` | Alertas activas y silencios |
 | `3000` | `grafana` | Dashboards (sin ninguno provisionado todavía, ver sección 8) |
 
-Todos esos puertos se publican **solo en `127.0.0.1`**: el stack de desarrollo no queda expuesto a tu red local. El de Postgres es configurable con `POSTGRES_HOST_PORT` (por defecto `5432`; usá otro, ej. `5433`, si ya tenés un Postgres propio en esa máquina). Dentro de la red de Docker, el backend siempre usa `5432`.
+Todos esos puertos se publican **solo en `127.0.0.1`**: el stack de desarrollo no queda expuesto a tu red local. El de Postgres es configurable con `POSTGRES_HOST_PORT` (por defecto `5432`; usa otro, ej. `5433`, si ya tienes un Postgres propio en esa máquina). Dentro de la red de Docker, el backend siempre usa `5432`.
 
 ## 2. Los servicios de `docker-compose.yml`
 
@@ -114,7 +117,7 @@ Todos esos puertos se publican **solo en `127.0.0.1`**: el stack de desarrollo n
     Windows, sin esto, la detección automática de Testcontainers falla).
 - **`depends_on` con `condition: service_healthy`**: espera a que
   `postgres` y `redis` pasen su healthcheck antes de arrancar — a
-  diferencia de `proxy`/`frontend`, acá sí importa que la DB esté
+  diferencia de `proxy`/`frontend`, aquí sí importa que la DB esté
   realmente lista (Flyway corre migraciones al arrancar la app).
 
 ### 2.4 `postgres` — base de datos (PostgreSQL 18)
@@ -209,6 +212,13 @@ el almacenamiento de archivos preparado para los proyectos que nazcan de ella.
   ```yaml
   global:
     scrape_interval: 5s
+    evaluation_interval: 15s
+  rule_files:
+    - /etc/prometheus/alerts.yml
+  alerting:
+    alertmanagers:
+      - static_configs:
+          - targets: ['app-alertmanager:9093']
   scrape_configs:
     - job_name: 'app-backend'
       metrics_path: '/prometheus'
@@ -363,7 +373,7 @@ mc anonymous set private myminio/app-storage
 exit 0
 ```
 
-**Historia real de un bug que hubo acá**: la versión original de este
+**Historia real de un bug que hubo aquí**: la versión original de este
 script usaba `mc config host add` (un comando **deprecado**, ya no existe
 en versiones actuales de `mc`) en vez de `mc alias set`, y no tenía
 `set -e`. Resultado: `mc config host add` fallaba con
@@ -458,8 +468,8 @@ Usadas por Vite (`import.meta.env.VITE_*`, solo las que empiezan con
 
 `docker-compose.yml` es exclusivamente para **desarrollo** (imágenes
 genéricas + bind mount del código, sin build). Para producción existen dos
-`Dockerfile` independientes, probados manualmente esta sesión con
-`docker build`/`docker run` reales (no solo revisados a ojo):
+`Dockerfile` independientes. El CI los construye y levanta con el compose de
+producción (ver [CI_CD.md](../.claude/rules/CI_CD.md#prueba-de-producción-de-punta-a-punta)).
 
 ### 7.1 `projects/backend/Dockerfile`
 
@@ -469,8 +479,8 @@ raíz — el backend no es un workspace, es un único módulo Maven):
 1. **Etapa `builder`** (`maven:3.9-eclipse-temurin-21-alpine`): copia
    `pom.xml` primero (cache de capas de Docker), descarga dependencias
    offline, copia `src/`, compila y empaqueta el `.jar` (`-DskipTests`
-   para agilizar el build — los tests ya corrieron en CI/pre-commit antes
-   de llegar acá).
+   para agilizar el build: las pruebas las corre el CI, no la imagen ni el
+   pre-commit, que solo ejecuta los linters).
 2. **Etapa runtime** (`eclipse-temurin:21-jre-alpine`, sin Maven ni
    compiladores — imagen final más liviana): instala `fontconfig` y
    `ttf-dejavu` (JasperReports renderiza con `java.awt` y la imagen alpine
@@ -481,13 +491,9 @@ raíz — el backend no es un workspace, es un único módulo Maven):
 docker build -f projects/backend/Dockerfile -t app-backend projects/backend
 ```
 
-Probado real: build exitoso, y corriendo contra la red de
-`docker-compose.yml` (Postgres/Redis/MinIO reales) arrancó y `/health`
-respondió `200` a la primera, sin ajustes.
-
 ### 7.2 `projects/frontend/Dockerfile`
 
-Build multi-stage, pero acá **el contexto de build es la raíz del repo**,
+Build multi-stage, pero aquí **el contexto de build es la raíz del repo**,
 no `projects/frontend` — es un detalle crítico, documentado en un
 comentario al principio del propio archivo:
 
@@ -527,10 +533,24 @@ que no existen ahí — rompía el build con `Cannot find module`. Excluye
 `.env` reales (dejando pasar los `.env.example`) en cualquier subcarpeta
 del repo.
 
-Probado real (versión anterior, con `nginx:alpine`): build exitoso,
-contenedor corriendo, `200` + `<title>frontend</title>` al pedir `/`. La
-versión actual (nginx-unprivileged slim parcheada) se probó dentro del compose de
-producción completo (sección 7c).
+## 7b. Seguridad de la infraestructura (resumen)
+
+- Todos los puertos publicados al host van en `127.0.0.1`.
+- Redis exige `REDIS_PASSWORD`; Grafana exige `GRAFANA_ADMIN_PASSWORD`;
+  `POSTGRES_PASSWORD` y `MINIO_ROOT_PASSWORD` no tienen default
+  (`docker compose` falla si faltan).
+- El bucket de MinIO es **privado**.
+- Imágenes con tag fijo (`prom/prometheus:v3.14.0`, `grafana/grafana:13.3.0`,
+  `nginx:stable-alpine`).
+- nginx: `server_tokens off`, cabeceras de seguridad, `limit_req` en `/api/`,
+  cuerpo máximo de **1 MB** y `X-Forwarded-For` sobrescrito (no acumulado). Un
+  endpoint que reciba archivos amplía el límite solo en su `location`.
+- El backend limita sus esperas: 30 s por consulta, 10 s para obtener o abrir una
+  conexión y 2 s en Redis (ver `PERSISTENCIA_BD_BACKEND.md`).
+- El estado frente a OWASP, con sus pendientes, está en
+  [seguridad/AUDITORIA_OWASP.md](seguridad/AUDITORIA_OWASP.md).
+- Config base del backend segura; lo cómodo (Swagger, `show-sql`, health
+  detallado) solo en el perfil `dev`.
 
 ## 7c. `docker-compose.prod.yml`
 
@@ -589,7 +609,7 @@ nuevos hay que reconstruir sin caché y sobre la base al día:
 unos 26 s); hasta entonces el proxy responde `502` en `/api/`. No uses
 `up --wait` como señal de éxito: sale con código 1 porque `minio-init` es un
 contenedor de una sola corrida que termina, y puede volver con el backend todavía
-arrancando. Mirá el estado de salud de `app-backend`.
+arrancando. Mira el estado de salud de `app-backend`.
 
 **Prueba automática:** `pnpm test:prod` (y el job `docker` de CI) levanta este
 compose con datos descartables y comprueba lo descrito abajo.
@@ -603,24 +623,34 @@ certificado de una autoridad real y carga sostenida.
 Grafana y Prometheus no tienen puertos: se consultan por túnel SSH o con
 `docker compose exec`, nunca por internet.
 
-## 7b. Seguridad de la infraestructura (resumen)
+## 7d. Respaldos de la base
 
-- Todos los puertos publicados al host van en `127.0.0.1`.
-- Redis exige `REDIS_PASSWORD`; Grafana exige `GRAFANA_ADMIN_PASSWORD`;
-  `POSTGRES_PASSWORD` y `MINIO_ROOT_PASSWORD` no tienen default
-  (`docker compose` falla si faltan).
-- El bucket de MinIO es **privado**.
-- Imágenes con tag fijo (`prom/prometheus:v3.14.0`, `grafana/grafana:13.3.0`,
-  `nginx:stable-alpine`).
-- nginx: `server_tokens off`, cabeceras de seguridad, `limit_req` en `/api/`,
-  cuerpo máximo de **1 MB** y `X-Forwarded-For` sobrescrito (no acumulado). Un
-  endpoint que reciba archivos amplía el límite solo en su `location`.
-- El backend limita sus esperas: 30 s por consulta, 10 s para obtener o abrir una
-  conexión y 2 s en Redis (ver `PERSISTENCIA_BD_BACKEND.md`).
-- El estado frente a OWASP, con sus pendientes, está en
-  [seguridad/AUDITORIA_OWASP.md](seguridad/AUDITORIA_OWASP.md).
-- Config base del backend segura; lo cómodo (Swagger, `show-sql`, health
-  detallado) solo en el perfil `dev`.
+`pnpm db:backup` / `pnpm db:verify` (ver `scripts/README.md`). Es manual: no hay
+programación automática ni copia fuera del servidor — en producción hay que
+agendarlo (cron/tarea del proveedor) y enviar el archivo, cifrado, a otro lugar.
+El respaldo cubre **solo Postgres**: los archivos de MinIO se respaldan aparte.
+
+### Recuperar en un servidor vacío
+
+Con el mismo `.env` (mismos `POSTGRES_USER` y `POSTGRES_DB`), levanta **solo
+Postgres**, restaura y recién después levanta el resto:
+
+```bash
+docker compose -f docker-compose.prod.yml up -d --wait postgres
+pnpm db:restore backups/<archivo>.dump --confirmar --prod
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+Sin Node en el servidor, o con una base administrada, hay que hacer a mano lo que
+hace `db:restore`, en este orden: crear el rol `app_runtime` (`LOGIN`,
+`NOSUPERUSER NOBYPASSRLS`, con `APP_RUNTIME_PASSWORD`), restaurar con
+`pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction` y
+revocar las sesiones activas.
+
+! Un `pg_restore` directo sobre un servidor vacío **deja la app sin arrancar**: el
+volcado no incluye roles, y Flyway no vuelve a crear `app_runtime` porque el
+historial restaurado marca esa migración como aplicada. Por la misma razón, no
+levantes el backend antes de restaurar.
 
 ## 7e. Compilar y firmar la app Android
 
@@ -662,35 +692,6 @@ un escaneo **pasivo** por el proxy y uno **activo** de la API con sesión de
 administrador, según `docs/api/openapi.json`. Descarga una imagen de unos 4 GB y
 deja los informes en `backups/zap/` (git los ignora). No corre en el CI. El
 escaneo activo envía ataques y modifica datos: **nunca** se apunta a otro destino.
-
-## 7d. Respaldos de la base
-
-`pnpm db:backup` / `pnpm db:verify` (ver `scripts/README.md`). Es manual: no hay
-programación automática ni copia fuera del servidor — en producción hay que
-agendarlo (cron/tarea del proveedor) y enviar el archivo, cifrado, a otro lugar.
-El respaldo cubre **solo Postgres**: los archivos de MinIO se respaldan aparte.
-
-### Recuperar en un servidor vacío
-
-Con el mismo `.env` (mismos `POSTGRES_USER` y `POSTGRES_DB`), levantá **solo
-Postgres**, restaurá y recién después levantá el resto:
-
-```bash
-docker compose -f docker-compose.prod.yml up -d --wait postgres
-pnpm db:restore backups/<archivo>.dump --confirmar --prod
-docker compose -f docker-compose.prod.yml up -d --build
-```
-
-Sin Node en el servidor, o con una base administrada, hay que hacer a mano lo que
-hace `db:restore`, en este orden: crear el rol `app_runtime` (`LOGIN`,
-`NOSUPERUSER NOBYPASSRLS`, con `APP_RUNTIME_PASSWORD`), restaurar con
-`pg_restore --clean --if-exists --no-owner --exit-on-error --single-transaction` y
-revocar las sesiones activas.
-
-! Un `pg_restore` directo sobre un servidor vacío **deja la app sin arrancar**: el
-volcado no incluye roles, y Flyway no vuelve a crear `app_runtime` porque el
-historial restaurado marca esa migración como aplicada. Por la misma razón, no
-levantes el backend antes de restaurar.
 
 ## 8. Qué NO está implementado todavía (para que quede explícito, no ambiguo)
 

@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-PruebasNavegador-FE |
 | **Depende de** | 02, 03, 04 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/e2e.mjs` → `scripts/e2e/e2e.mjs`
+
 ## Antes de implementar
 
 CI_CD (acciones fijadas por SHA y permisos) y la guía de `project:init`.

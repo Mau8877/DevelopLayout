@@ -10,7 +10,8 @@ monta cada servicio:
 | `postgres/init/` | Scripts de inicialización de Postgres (vacía por ahora) |
 | `redis/` | `redis.conf` (memoria sin desalojo y persistencia AOF; la contraseña viene del `.env`) |
 | `minio/` | `create-buckets.sh`: crea el bucket privado al levantar el stack (lo corre `minio-init`, con imagen fijada por digest) |
-| `prometheus/` | `prometheus.yml`: scrapea las métricas del backend |
+| `prometheus/` | `prometheus.yml`: scrapea las métricas del backend. `alerts.yml` (reglas de alerta) y `alerts.test.yml` (sus casos) |
+| `alertmanager/` | `iniciar.sh`: arma la configuración al arrancar y envía las alertas por correo |
 | `grafana/` | Provisioning del datasource de Prometheus |
 | `docker/` | Reservada para configuración Docker adicional (vacía por ahora) |
 

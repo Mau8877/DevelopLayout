@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Usuarios-BE |
 | **Depende de** | 01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `/api/v1/usuarios/buscar` → `/api/v1/users/search`
+
 ## Antes de implementar
 
 ENDPOINTS_BACKEND (dato personal fuera de la URL, paginación), RESPONSES_BACKEND y `BitacoraConsultaRepository`.

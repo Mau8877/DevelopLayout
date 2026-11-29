@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Usuarios-BE |
 | **Depende de** | 06 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/usuarios/UsuarioErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/usuarios/constant/UsuarioErrorCodes.java`
+> - `/api/v1/usuarios/{codigo}/reenviar-invitacion` → `/api/v1/users/{codigo}/resend-invitation`
+
 ## Antes de implementar
 
 EXCEPCIONES_BACKEND, BITACORA_BACKEND y `SolicitudesRecuperacion`.

@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-OlvidePassword-FE |
 | **Depende de** | UT-HUI-OLVIDEPASSWORD-FE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/prod-smoke.mjs` → `scripts/produccion/prod-smoke.mjs`
+
 ## Antes de implementar
 
 Leer `frontend/RUTAS_NAVEGACION_FRONTEND.md`, `SEGURIDAD_OWASP.md` (Frontend) y `.claude/rules/SEGURIDAD_OWASP.md`.

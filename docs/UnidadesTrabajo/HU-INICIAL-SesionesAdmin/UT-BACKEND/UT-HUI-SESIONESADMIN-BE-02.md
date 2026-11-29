@@ -7,6 +7,13 @@
 | **Historia** | HU-INICIAL-SesionesAdmin-BE |
 | **Depende de** | UT-HUI-SESIONESADMIN-BE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `/api/v1/admin/sesiones/buscar` → `/api/v1/admin/sessions/search`
+> - `/api/v1/admin/sesiones/{codigo}` → `/api/v1/admin/sessions/{codigo}`
+> - `/api/v1/admin/usuarios/{codigoUsuario}/sesiones/cerrar` → `/api/v1/admin/users/{codigoUsuario}/sessions/revoke`
+
 ## Antes de implementar
 
 Leer `backend/SEGURIDAD_AUTH_BACKEND.md`, `backend/ENDPOINTS_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

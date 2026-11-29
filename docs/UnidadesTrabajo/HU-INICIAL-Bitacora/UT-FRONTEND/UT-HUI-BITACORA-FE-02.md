@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Bitacora-FE |
 | **Depende de** | UT-HUI-BITACORA-FE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `routes/_authenticated/_admin/bitacora.tsx` → `projects/frontend/src/routes/_authenticated/_admin/audit-log.tsx`
+> - `projects/frontend/src/routes/_authenticated/_admin/bitacora.tsx` → `projects/frontend/src/routes/_authenticated/_admin/audit-log.tsx`
+
 ## Antes de implementar
 
 Leer `frontend/RUTAS_NAVEGACION_FRONTEND.md`, `frontend/TAILWIND_STYLES_FRONTEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

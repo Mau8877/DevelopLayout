@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Bitacora-BE |
 | **Depende de** | Base: BitacoraRepository y BitacoraService (HU-INICIAL-Base) |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/bitacora/BitacoraErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/bitacora/constant/BitacoraErrorCodes.java`
+> - `/api/v1/bitacora` → `/api/v1/audit-log`
+
 ## Antes de implementar
 
 Leer `backend/BITACORA_BACKEND.md`, `backend/ENDPOINTS_BACKEND.md`, `backend/RESPONSES_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

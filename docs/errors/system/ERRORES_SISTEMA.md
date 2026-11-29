@@ -2,7 +2,7 @@
 
 Códigos transversales, no ligados a ningún feature de negocio puntual (ver
 [EXCEPCIONES_BACKEND.md](../../../.claude/rules/backend/EXCEPCIONES_BACKEND.md#catálogo-de-códigos-de-error)
-para el criterio de cuándo un código va acá en vez de en el módulo de un
+para el criterio de cuándo un código va aquí en vez de en el módulo de un
 feature).
 
 ## `ERR_SYS_00`

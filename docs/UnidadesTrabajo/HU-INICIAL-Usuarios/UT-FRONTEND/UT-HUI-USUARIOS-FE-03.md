@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Usuarios-FE |
 | **Depende de** | 01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `routes/_authenticated/_admin/usuarios.tsx` → `projects/frontend/src/routes/_authenticated/_admin/users.tsx`
+> - `projects/frontend/src/routes/_authenticated/_admin/usuarios.tsx` → `projects/frontend/src/routes/_authenticated/_admin/users.tsx`
+
 ## Antes de implementar
 
 RUTAS_NAVEGACION_FRONTEND, ERRORES_LOGGING_FRONTEND y `BitacoraScreen`.

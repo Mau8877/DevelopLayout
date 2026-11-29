@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-PruebasNavegador-FE |
 | **Depende de** | — (con HU-INICIAL-Idiomas implementada) |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/e2e.mjs` → `scripts/e2e/e2e.mjs`
+> - `scripts/e2e.test.mjs` → `scripts/e2e/e2e.test.mjs`
+
 ## Antes de implementar
 
 CI_CD (prueba de producción y sus protecciones), TESTING_FRONTEND y SEGURIDAD_OWASP.

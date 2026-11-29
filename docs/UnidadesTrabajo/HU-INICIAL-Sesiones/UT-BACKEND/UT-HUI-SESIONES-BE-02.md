@@ -7,6 +7,14 @@
 | **Historia** | HU-INICIAL-Sesiones-BE |
 | **Depende de** | UT-HUI-SESIONES-BE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthErrorCodes.java`
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthAcciones.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthAcciones.java`
+> - `/api/v1/auth/sesiones/{codigo}` → `/api/v1/auth/sessions/{codigo}`
+> - `/api/v1/auth/sesiones/cerrar-otras` → `/api/v1/auth/sessions/revoke-others`
+
 ## Antes de implementar
 
 Leer `backend/SEGURIDAD_AUTH_BACKEND.md`, `backend/BITACORA_BACKEND.md`, `backend/GUIA_ERRORES_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

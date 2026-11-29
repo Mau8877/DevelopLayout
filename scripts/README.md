@@ -29,7 +29,7 @@ Por tema, con cada script junto a su prueba:
 | `api/` | `openapi-sync` |
 | `e2e/` | Pruebas de navegador, incluida la de interrupción |
 | `produccion/` | `prod-smoke` |
-| `documentacion/` | Formato de historias y unidades, evidencia citada, y que ningún módulo, historia o código de error quede sin su revisión |
+| `documentacion/` | Formato de historias y unidades, evidencia citada, que ningún módulo, historia o código de error quede sin su revisión, y que ningún documento apunte a un enlace, archivo o dirección de la API que no existe |
 | `seguridad/` | Pruebas que vigilan el CI, los compose, las rutas de los scripts y la UT de seguridad de cada historia |
 | `dependencias/` | `update-deps` para Windows y para Linux/macOS |
 
@@ -55,7 +55,7 @@ Cambia los nombres genéricos de la plantilla en backend, web, mobile, Docker, C
   actual. `LICENSE-PLANTILLA` viaja sin cambios: es el aviso MIT del código que
   viene de la plantilla, que su licencia exige conservar. La prueba falla si deja
   de coincidir con la licencia de la plantilla.
-- Reemplaza una **lista cerrada** de nombres. Si agregás un contenedor nuevo con el prefijo de la plantilla, sumalo a `RECURSOS` en `init-project.mjs`.
+- Reemplaza una **lista cerrada** de nombres. Si agregas un contenedor nuevo con el prefijo de la plantilla, súmalo a `RECURSOS` en `init-project.mjs`.
 - No armes esos nombres al ejecutar, juntando el prefijo con una variable: escribilos enteros, o no se pueden renombrar. Las pruebas lo detectan.
 - Mientras el repo sea la plantilla, una prueba lo recorre entero y falla si quedaría algún nombre conocido o si una regla ya no encuentra nada.
 
@@ -100,9 +100,9 @@ pnpm setup:env:check    # no escribe nada; falla si falta algo o queda un CAMBIA
   la misma contraseña de Postgres, del rol `app_runtime`, de Redis y de MinIO, y
   las mismas claves `JWT_SECRET` y `REFRESH_TOKEN_SECRET`.
 - `setup:env:check` falla si falta una clave, queda un `CAMBIAME` o un valor compartido (contraseñas, claves, usuarios) **difiere** entre el `.env` de la raíz y el del backend; muestra solo los nombres. Si la URL local de la base usa otro puerto u otro nombre, solo avisa. Ninguno de los dos comandos pisa un valor existente: se igualan a mano. Ojo: cambiar el `.env` no cambia la contraseña de un Postgres ya creado.
-- **Qué te toca a vos:** cambiar `INITIAL_ADMIN_EMAIL` (el script avisa si sigue
+- **Qué te toca a ti:** cambiar `INITIAL_ADMIN_EMAIL` (el script avisa si sigue
   con el valor de ejemplo), y los nombres de base y usuario si el proyecto usa
-  otros. Los secretos que generó los podés leer del `.env` (ej. la contraseña
+  otros. Los secretos que generó los puedes leer del `.env` (ej. la contraseña
   del administrador inicial).
 - Los tests del script: `pnpm test:scripts`.
 
@@ -118,7 +118,7 @@ pnpm db:restore backups/<archivo>.dump --confirmar
 ```
 
 - Requiere el stack levantado (`docker compose up`). Con `--prod` usa `docker-compose.prod.yml`.
-- Un respaldo que nunca se restauró no es un respaldo: corré `db:verify` después de cada `db:backup`.
+- Un respaldo que nunca se restauró no es un respaldo: corre `db:verify` después de cada `db:backup`.
 - Contiene datos reales (hashes de contraseñas, bitácora): `backups/` está en `.gitignore`. Guardalo cifrado y fuera de la máquina.
 - **`db:restore`** se niega sin `--confirmar`, sin un archivo explícito o con el backend en marcha. Crea el rol `app_runtime` si falta (usa `APP_RUNTIME_PASSWORD` del `.env`), restaura en **una sola transacción** (si falla, la base no cambia) y **revoca todas las sesiones**, porque el respaldo revive las que se cerraron después. Los access token ya emitidos siguen valiendo hasta 15 minutos. Sirve sobre un servidor vacío: ver [INFRAESTRUCTURA.md](../docs/INFRAESTRUCTURA.md#7d-respaldos-de-la-base). No uses `pg_restore` a mano.
 - Tests: `pnpm test:scripts`.
@@ -134,7 +134,7 @@ pnpm openapi:sync --check   # falla si el backend en vivo ya no coincide con el 
 - El snapshot (`docs/api/openapi.json`) **se versiona**: es el contrato, y su diff en un PR
   muestra exactamente qué cambió para frontend y mobile. Se normaliza (claves ordenadas, sin `servers`).
 - El test `OpenApiContractTest` (backend) falla si el contrato publicado difiere del snapshot:
-  si cambiás un endpoint o un DTO, corré `openapi:sync` y commiteá el snapshot con el cambio.
+  si cambias un endpoint o un DTO, corre `openapi:sync` y commitea el snapshot con el cambio.
 - El CI regenera los tipos y falla si no coinciden con los commiteados. Los dos
   archivos están marcados como generados en `.gitattributes`.
 - `schema.d.ts` se **genera, no se edita a mano**. Sí se commitea, para que el build y el
@@ -158,7 +158,7 @@ funcionando. Corre, en orden:
 
 Solo sube dentro del rango compatible: las versiones **mayores** se deciden
 una por una (`pnpm outdated -r` te muestra las pendientes). No commitea nada,
-revisá `git diff` antes.
+revisa `git diff` antes.
 
 ```powershell
 # Windows (desde la raíz del repo)
@@ -178,7 +178,7 @@ versión de Windows cada paso queda marcado con `>>> título` y
 `<<< exit code: N`: un `0` es que pasó, cualquier otro número es que falló.
 
 > El log de Windows mezcla dos codificaciones (PowerShell 5.1 escribe UTF-16 con
-> `Tee-Object` y UTF-8 con `Set-Content`). Para leerlo desde Python, quitá los
+> `Tee-Object` y UTF-8 con `Set-Content`). Para leerlo desde Python, quita los
 > bytes `\x00` antes de decodificar como UTF-8.
 
 La actualización automática semanal de dependencias (Maven, npm, pub, Docker y

@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Usuarios-FE |
 | **Depende de** | — (necesita el endpoint de la UT BE-08) |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/prod-smoke.mjs` → `scripts/produccion/prod-smoke.mjs`
+
 ## Antes de implementar
 
 RUTAS_NAVEGACION_FRONTEND, FORMULARIOS_ZOD_TANSTACK_FRONTEND, `ResetPasswordPage` y CI_CD (prueba de producción).

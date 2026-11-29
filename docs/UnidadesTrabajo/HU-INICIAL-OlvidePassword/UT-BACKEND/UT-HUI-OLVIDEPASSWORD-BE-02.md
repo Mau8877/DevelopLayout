@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-OlvidePassword-BE |
 | **Depende de** | UT-HUI-OLVIDEPASSWORD-BE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/auth/service/CorreoRecuperacionService.java` → `projects/backend/src/main/java/com/example/backend/features/auth/service/CorreoCuentaService.java`
+> - `projects/backend/src/test/java/com/example/backend/features/auth/service/CorreoRecuperacionServiceTest.java` → `projects/backend/src/test/java/com/example/backend/features/auth/service/CorreoCuentaServiceTest.java`
+
 ## Antes de implementar
 
 Leer `backend/CONVENCIONES_JAVA_BACKEND.md`, `backend/LOGGING_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

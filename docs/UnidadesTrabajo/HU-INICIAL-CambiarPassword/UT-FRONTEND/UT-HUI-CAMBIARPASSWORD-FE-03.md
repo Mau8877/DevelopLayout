@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-CambiarPassword-FE |
 | **Depende de** | 02 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/e2e.mjs` → `scripts/e2e/e2e.mjs`
+
 ## Antes de implementar
 
 TESTING_FRONTEND (pruebas de navegador) y CI_CD.
