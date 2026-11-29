@@ -57,11 +57,10 @@ jobs:
               - 'infrastructure/nginx/Dockerfile'
               - 'projects/frontend/Dockerfile'
               - 'package.json'
-              # Una prueba exige la UT de seguridad en cada historia.
-              - 'docs/UnidadesTrabajo/**'
-              - 'docs/HistoriasDeUsuario/**'
-              - 'docs/MODULOS.md'
-              - 'docs/errors/**'
+              # Hay pruebas sobre la documentación: historias, módulos, errores y que
+              # ningún documento apunte a algo que no existe.
+              - 'docs/**'
+              - '**/*.md'
               # Una prueba recorre la plantilla entera (project:init).
               - 'projects/**'
               - 'infrastructure/**'

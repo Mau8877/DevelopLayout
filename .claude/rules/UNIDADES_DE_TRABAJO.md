@@ -304,6 +304,7 @@ un `No verificado` sin riesgo aceptado con nombre y fecha («Riesgo aceptado por
 | Tabla de seguridad sin las filas de API Security (con backend) o de MASVS (con mobile), o un `Cumple` que no cita nada | `cobertura.test.mjs` |
 | Evidencia que cita una prueba inexistente o una clase sin pruebas | `redaccion.test.mjs` |
 | Código de error sin documentar | `cobertura.test.mjs` |
+| Documento con un enlace, un título enlazado, una ruta completa de archivo o una dirección de la API que no existe | `referencias.test.mjs` |
 | Endpoint sin declarar quién puede usarlo, o que no responde 401, 403 y CSRF como se declaró | `MatrizDeAccesoTest` |
 | Tabla sin RLS forzado y con políticas, tabla de negocio en `public`, o `app_runtime` con más poder | `SeguridadDelEsquemaTest` |
 | Peticiones salientes, deserialización, SQL armado con variables, HTML insertado, tokens en el navegador, permisos de la app | `codigo-seguro.test.mjs` |
@@ -320,7 +321,25 @@ un `No verificado` sin riesgo aceptado con nombre y fecha («Riesgo aceptado por
   de RLS aíslen de verdad: existir no basta.
 - Los límites de un flujo sensible nuevo y qué se registra en logs y bitácora.
 - La contraseña nueva en un flujo nuevo (`@PasswordNoComun`).
+- Que lo escrito en una guía sea cierto: `referencias.test.mjs` solo mira que lo
+  citado exista, y no revisa los nombres de archivo citados sin su ruta.
 - Mobile en un dispositivo.
+
+## Cuando cambia un nombre
+
+Una historia o unidad ya escrita no se reescribe. Si un archivo o una dirección
+que cita cambia de nombre o de carpeta, se le agrega (o amplía) este aviso, con
+la ruta completa de antes y la de hoy; sin él, `referencias.test.mjs` falla:
+
+```markdown
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `ruta o dirección de antes` → `ruta o dirección de hoy`
+```
+
+En un proyecto creado desde la plantilla, las fichas `HU-INICIAL-*` son historia
+heredada y este control no las revisa.
 
 ## Reglas estrictas
 
