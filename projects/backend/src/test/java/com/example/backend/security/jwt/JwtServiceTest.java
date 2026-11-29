@@ -86,5 +86,8 @@ class JwtServiceTest {
     void constructor_conSecretCortaONula_falla() {
         assertThatThrownBy(() -> servicio("corta", Duration.ofMinutes(15))).isInstanceOf(IllegalStateException.class);
         assertThatThrownBy(() -> servicio(null, Duration.ofMinutes(15))).isInstanceOf(IllegalStateException.class);
+        // El valor de ejemplo del `.env.example` es largo de sobra: se rechaza por ser el de ejemplo.
+        assertThatThrownBy(() -> servicio("CAMBIAME_MINIMO_32_CARACTERES_ALEATORIOS", Duration.ofMinutes(15)))
+                .isInstanceOf(IllegalStateException.class);
     }
 }
