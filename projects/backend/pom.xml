@@ -41,7 +41,7 @@
 		-->
 		<plexus-utils-3.version>3.6.1</plexus-utils-3.version>
 		<plexus-utils-4.version>4.0.3</plexus-utils-4.version>
-		<plugins.commons-lang3.version>3.18.0</plugins.commons-lang3.version>
+		<plugins.commons-lang3.version>3.22.0</plugins.commons-lang3.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -280,7 +280,7 @@
 					<dependency>
 						<groupId>com.google.guava</groupId>
 						<artifactId>guava</artifactId>
-						<version>33.7.2-jre</version>
+						<version>33.8.0-jre</version>
 					</dependency>
 					<dependency>
 						<groupId>org.iq80.snappy</groupId>
