@@ -50,6 +50,24 @@ proyecto).
 > agrega a un `.trivyignore`, no se baja la severidad del escaneo.
 > `scripts/dependencias/update-deps.*` hace la misma auditoría en local.
 
+## Herramientas de compilación
+
+`pnpm audit:build` (`scripts/seguridad/dependencias-build.mjs`) analiza lo que
+Trivy sobre el repositorio no ve: las dependencias del APK y de Gradle, y las
+dependencias y plugins de Maven. **No corre en el CI:** se ejecuta a mano al
+cambiar de Flutter, Android Gradle Plugin, Spring Boot o un plugin, y antes de
+publicar.
+
+- Falla ante algo alto o crítico en lo que se entrega, en los plugins de Maven
+  que se ejecutan (`PLUGINS_EJECUTADOS`) o en las herramientas de Android que no
+  estén en `dependencias-aceptadas.json`.
+- Una excepción se anota hallazgo por hallazgo, con su motivo. No se anota nada
+  que viaje en el APK o en el `.jar`.
+- Las versiones forzadas de librerías de plugins están en el `pom.xml`
+  (propiedades `plexus-utils-*` y `plugins.commons-lang3.version`, y las de
+  checkstyle). Se quitan cuando el plugin ya traiga una igual o mayor.
+- Incluye un control con una librería vulnerable conocida: si no aparece, falla.
+
 ## Inicialización de la plantilla
 
 El job `inicializacion` corre `scripts/proyecto/ensayo-init.mjs` (en local,

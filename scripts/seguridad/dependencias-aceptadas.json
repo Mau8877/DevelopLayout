@@ -1,0 +1,13 @@
+{
+  "revisado": "2026-11-28",
+  "motivo": "Librerías de las herramientas que compilan Android: las fija Android Gradle Plugin (la versión que usa Flutter 3.44.8), no van en el APK y no se fuerzan porque intervienen en la firma. Revisar cada vez que se suba Flutter o Android Gradle Plugin.",
+  "aceptados": [
+    "com.google.guava:guava:33.3.1-jre CVE-2026-102554",
+    "org.bitbucket.b_c:jose4j:0.9.5 CVE-2024-29371",
+    "org.bouncycastle:bcprov-jdk18on:1.79 CVE-2025-14813",
+    "org.bouncycastle:bcprov-jdk18on:1.79 CVE-2026-13506",
+    "org.bouncycastle:bcprov-jdk18on:1.79 CVE-2026-5598",
+    "org.bouncycastle:bcprov-jdk18on:1.79 CVE-2026-8763",
+    "org.jdom:jdom2:2.0.6 CVE-2021-33813"
+  ]
+}
