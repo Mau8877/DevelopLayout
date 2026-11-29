@@ -4,6 +4,11 @@
 **Fuente HU:** [`HU-INICIAL-Bitacora.md`](../../../HistoriasDeUsuario/HU-INICIAL-Bitacora.md)
 **Recurso HTTP / contrato:** `GET /api/v1/bitacora`.
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `/api/v1/bitacora` → `/api/v1/audit-log`
+
 ## Antes de implementar cualquier UT
 
 Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD_OWASP.md`](../../../../.claude/rules/SEGURIDAD_OWASP.md). Estas fichas **no** sustituyen esas reglas: si hay conflicto, ganan las rules del proyecto.

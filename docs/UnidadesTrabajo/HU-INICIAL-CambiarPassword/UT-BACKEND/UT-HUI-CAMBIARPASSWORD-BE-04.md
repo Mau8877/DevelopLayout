@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-CambiarPassword-BE |
 | **Depende de** | 01, 02, 03 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthAcciones.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthAcciones.java`
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthErrorCodes.java`
+
 ## Antes de implementar
 
 SEGURIDAD_AUTH_BACKEND (conexiones, recuperación y Mis sesiones), BITACORA_BACKEND, LOGGING_BACKEND, EXCEPCIONES_BACKEND y GUIA_ERRORES_BACKEND.

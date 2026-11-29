@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Logout-FE |
 | **Depende de** | UT-HUI-LOGOUT-FE-02 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/features/auth/tests/useLogout.test.ts` → `projects/frontend/src/features/auth/tests/useLogout.test.tsx`
+
 ## Antes de implementar
 
 Leer `frontend/TESTING_FRONTEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

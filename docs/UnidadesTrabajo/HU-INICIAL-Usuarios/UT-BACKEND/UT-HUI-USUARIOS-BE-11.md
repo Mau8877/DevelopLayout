@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Usuarios-BE |
 | **Depende de** | 07, 09, 10 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/prod-smoke.mjs` → `scripts/produccion/prod-smoke.mjs`
+
 ## Antes de implementar
 
 CI_CD (prueba de producción) y GUIA_ERRORES_BACKEND.

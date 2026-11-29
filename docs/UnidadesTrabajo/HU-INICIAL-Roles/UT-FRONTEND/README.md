@@ -4,6 +4,11 @@
 **Fuente HU:** [`HU-INICIAL-Roles.md`](../../../HistoriasDeUsuario/HU-INICIAL-Roles.md)
 **Recurso HTTP / contrato:** Ruta `/usuarios` (modal)
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `/api/v1/usuarios/{codigo}/roles` → `/api/v1/users/{codigo}/roles`
+
 ## Antes de implementar cualquier UT
 
 Leer las rules de [`frontend/`](../../../../.claude/rules/frontend/) y [`SEGURIDAD_OWASP.md`](../../../../.claude/rules/SEGURIDAD_OWASP.md). Estas fichas **no** sustituyen esas reglas: si hay conflicto, ganan las rules del proyecto.

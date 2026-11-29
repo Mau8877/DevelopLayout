@@ -7,6 +7,13 @@
 | **Historia** | HU-INICIAL-Idiomas-BE |
 | **Depende de** | — |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/security/RestAuthenticationEntryPoint.java` → `projects/backend/src/main/java/com/example/backend/security/handler/RestAuthenticationEntryPoint.java`
+> - `projects/backend/src/main/java/com/example/backend/security/RestAccessDeniedHandler.java` → `projects/backend/src/main/java/com/example/backend/security/handler/RestAccessDeniedHandler.java`
+> - `projects/backend/src/test/java/com/example/backend/common/idioma/IdiomaPeticionTest.java` → `projects/backend/src/test/java/com/example/backend/features/usuarios/IdiomaPeticionTest.java`
+
 ## Antes de implementar
 
 IDIOMAS_BACKEND, EXCEPCIONES_BACKEND y SEGURIDAD_AUTH_BACKEND (rate limit).

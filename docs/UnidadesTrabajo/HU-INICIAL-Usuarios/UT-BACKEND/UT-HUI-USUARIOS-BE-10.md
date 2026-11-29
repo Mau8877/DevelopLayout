@@ -7,6 +7,13 @@
 | **Historia** | HU-INICIAL-Usuarios-BE |
 | **Depende de** | 02, 04, 05 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/usuarios/UsuarioErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/usuarios/constant/UsuarioErrorCodes.java`
+> - `projects/backend/src/main/java/com/example/backend/features/usuarios/UsuarioAcciones.java` → `projects/backend/src/main/java/com/example/backend/features/usuarios/constant/UsuarioAcciones.java`
+> - `/api/v1/usuarios/{codigo}/desactivar` → `/api/v1/users/{codigo}/deactivate`
+
 ## Antes de implementar
 
 SEGURIDAD_AUTH_BACKEND, BITACORA_BACKEND y `SesionAdminService`.

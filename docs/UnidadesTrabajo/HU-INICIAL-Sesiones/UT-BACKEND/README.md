@@ -4,6 +4,13 @@
 **Fuente HU:** [`HU-INICIAL-Sesiones.md`](../../../HistoriasDeUsuario/HU-INICIAL-Sesiones.md)
 **Recurso HTTP / contrato:** `GET /api/v1/auth/sesiones`, `DELETE /api/v1/auth/sesiones/{codigo}`, `POST /api/v1/auth/sesiones/cerrar-otras`.
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `/api/v1/auth/sesiones` → `/api/v1/auth/sessions`
+> - `/api/v1/auth/sesiones/{codigo}` → `/api/v1/auth/sessions/{codigo}`
+> - `/api/v1/auth/sesiones/cerrar-otras` → `/api/v1/auth/sessions/revoke-others`
+
 ## Antes de implementar cualquier UT
 
 Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD_OWASP.md`](../../../../.claude/rules/SEGURIDAD_OWASP.md). Estas fichas **no** sustituyen esas reglas: si hay conflicto, ganan las rules del proyecto.

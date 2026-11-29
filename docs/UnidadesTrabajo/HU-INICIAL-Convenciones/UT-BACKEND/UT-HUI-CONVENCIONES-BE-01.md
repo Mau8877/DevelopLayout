@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Convenciones-BE |
 | **Depende de** | — |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/prod-smoke.mjs` → `scripts/produccion/prod-smoke.mjs`
+
 ## Antes de implementar
 
 ENDPOINTS_BACKEND, SEGURIDAD_AUTH_BACKEND (endpoints públicos y límites) y CI_CD (prueba de producción).

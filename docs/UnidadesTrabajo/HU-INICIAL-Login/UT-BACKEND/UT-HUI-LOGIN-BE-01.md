@@ -7,6 +7,13 @@
 | **Historia** | HU-INICIAL-Login-BE |
 | **Depende de** | — |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/security/RestAuthenticationEntryPoint.java` → `projects/backend/src/main/java/com/example/backend/security/handler/RestAuthenticationEntryPoint.java`
+> - `projects/backend/src/main/java/com/example/backend/security/RestAccessDeniedHandler.java` → `projects/backend/src/main/java/com/example/backend/security/handler/RestAccessDeniedHandler.java`
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthErrorCodes.java`
+
 ## Antes de implementar
 
 Leer `backend/SEGURIDAD_AUTH_BACKEND.md`, `SEGURIDAD_OWASP.md`, `backend/RESPONSES_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

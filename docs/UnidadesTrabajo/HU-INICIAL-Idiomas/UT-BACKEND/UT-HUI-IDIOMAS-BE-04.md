@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Idiomas-BE |
 | **Depende de** | 02, 03 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/test/java/com/example/backend/features/auth/CorreoPorIdiomaTest.java` → `projects/backend/src/test/java/com/example/backend/features/usuarios/CorreoPorIdiomaTest.java`
+
 ## Antes de implementar
 
 IDIOMAS_BACKEND (correos) y SEGURIDAD_AUTH_BACKEND (recuperación).

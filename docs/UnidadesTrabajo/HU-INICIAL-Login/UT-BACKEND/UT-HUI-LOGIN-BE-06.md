@@ -7,6 +7,16 @@
 | **Historia** | HU-INICIAL-Login-BE |
 | **Depende de** | UT-HUI-LOGIN-BE-01, UT-HUI-LOGIN-BE-02 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/security/JwtAuthenticationFilter.java` → `projects/backend/src/main/java/com/example/backend/security/jwt/JwtAuthenticationFilter.java`
+> - `projects/backend/src/main/java/com/example/backend/security/CurrentUserId.java` → `projects/backend/src/main/java/com/example/backend/security/annotation/CurrentUserId.java`
+> - `projects/backend/src/main/java/com/example/backend/security/CurrentUserIdArgumentResolver.java` → `projects/backend/src/main/java/com/example/backend/security/resolver/CurrentUserIdArgumentResolver.java`
+> - `projects/backend/src/main/java/com/example/backend/security/SesionRevocadaRegistry.java` → `projects/backend/src/main/java/com/example/backend/security/jwt/SesionRevocadaRegistry.java`
+> - `projects/backend/src/main/java/com/example/backend/security/CurrentSessionId.java` → `projects/backend/src/main/java/com/example/backend/security/annotation/CurrentSessionId.java`
+> - `projects/backend/src/main/java/com/example/backend/security/CurrentSessionIdArgumentResolver.java` → `projects/backend/src/main/java/com/example/backend/security/resolver/CurrentSessionIdArgumentResolver.java`
+
 ## Antes de implementar
 
 Leer `backend/SEGURIDAD_AUTH_BACKEND.md`, `SEGURIDAD_OWASP.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

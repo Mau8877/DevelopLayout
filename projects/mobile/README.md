@@ -15,7 +15,7 @@ flutter analyze      # análisis estático
 ## Configuración
 
 `pubspec.yaml` declara `.env` como asset y el archivo real no se commitea.
-Antes de correr o analizar, creá el tuyo:
+Antes de correr o analizar, crea el tuyo:
 
 ```bash
 cp .env.example .env

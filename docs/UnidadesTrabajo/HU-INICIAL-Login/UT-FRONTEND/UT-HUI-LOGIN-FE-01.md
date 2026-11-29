@@ -7,6 +7,13 @@
 | **Historia** | HU-INICIAL-Login-FE |
 | **Depende de** | — |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/store/createBaseApi.ts` → `projects/frontend/src/store/http/createBaseApi.ts`
+> - `projects/frontend/src/store/apiClient.ts` → `projects/frontend/src/store/http/apiClient.ts`
+> - `projects/frontend/src/store/apiClient.test.ts` → `projects/frontend/src/store/http/apiClient.test.ts`
+
 ## Antes de implementar
 
 Leer `frontend/ERRORES_LOGGING_FRONTEND.md`, `frontend/TANSTACK_QUERY_FRONTEND.md`, `backend/SEGURIDAD_AUTH_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

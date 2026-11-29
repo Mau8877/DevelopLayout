@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Refresh-FE |
 | **Depende de** | UT-HUI-REFRESH-FE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/store/apiClient.refresh.test.ts` → `projects/frontend/src/store/http/apiClient.refresh.test.ts`
+
 ## Antes de implementar
 
 Leer `frontend/TESTING_FRONTEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

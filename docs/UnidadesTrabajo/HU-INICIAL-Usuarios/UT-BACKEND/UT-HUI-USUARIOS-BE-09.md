@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Usuarios-BE |
 | **Depende de** | 08 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/test/java/com/example/backend/features/auth/RecuperacionInvitacionTest.java` → no se creó como archivo aparte; sus casos están en `projects/backend/src/test/java/com/example/backend/features/usuarios/AceptarInvitacionControllerTest.java`
+
 ## Antes de implementar
 
 SEGURIDAD_AUTH_BACKEND (recuperación).

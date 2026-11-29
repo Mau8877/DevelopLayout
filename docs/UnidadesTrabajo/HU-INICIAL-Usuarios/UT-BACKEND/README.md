@@ -4,6 +4,16 @@
 **Fuente HU:** [`HU-INICIAL-Usuarios.md`](../../../HistoriasDeUsuario/HU-INICIAL-Usuarios.md)
 **Recurso HTTP / contrato:** `/api/v1/usuarios/**` y `POST /api/v1/auth/invitation/accept`
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `/api/v1/usuarios` → `/api/v1/users`
+> - `/api/v1/usuarios/**` → `/api/v1/users/**`
+> - `/api/v1/usuarios/buscar` → `/api/v1/users/search`
+> - `/api/v1/usuarios/{codigo}/reenviar-invitacion` → `/api/v1/users/{codigo}/resend-invitation`
+> - `/api/v1/usuarios/{codigo}/desactivar` → `/api/v1/users/{codigo}/deactivate`
+> - `/api/v1/usuarios/{codigo}/reactivar` → `/api/v1/users/{codigo}/reactivate`
+
 ## Antes de implementar cualquier UT
 
 Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD_OWASP.md`](../../../../.claude/rules/SEGURIDAD_OWASP.md). Estas fichas **no** sustituyen esas reglas: si hay conflicto, ganan las rules del proyecto.

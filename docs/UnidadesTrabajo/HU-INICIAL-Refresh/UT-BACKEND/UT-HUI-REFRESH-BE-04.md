@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Refresh-BE |
 | **Depende de** | UT-HUI-REFRESH-BE-03 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/setup-env.mjs` → `scripts/proyecto/setup-env.mjs`
+
 ## Antes de implementar
 
 `backend/SEGURIDAD_AUTH_BACKEND.md`, `backend/BASE_DE_DATOS_PRIVADA_RLS.md`, `backend/SCHEMAS_BD_BACKEND.md`.

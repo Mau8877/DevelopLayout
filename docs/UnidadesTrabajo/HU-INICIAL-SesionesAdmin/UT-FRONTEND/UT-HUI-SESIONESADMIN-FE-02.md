@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-SesionesAdmin-FE |
 | **Depende de** | UT-HUI-SESIONESADMIN-FE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `routes/_authenticated/_admin/sesiones-usuarios.tsx` → `projects/frontend/src/routes/_authenticated/_admin/user-sessions.tsx`
+> - `projects/frontend/src/routes/_authenticated/_admin/sesiones-usuarios.tsx` → `projects/frontend/src/routes/_authenticated/_admin/user-sessions.tsx`
+
 ## Antes de implementar
 
 Leer `frontend/RUTAS_NAVEGACION_FRONTEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

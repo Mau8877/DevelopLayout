@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Base-BE |
 | **Depende de** | UT-HUI-BASE-BE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/usuarios/RolNombres.java` → `projects/backend/src/main/java/com/example/backend/features/usuarios/constant/RolNombres.java`
+> - `projects/backend/src/main/java/com/example/backend/common/bitacora/ResultadoBitacora.java` → `projects/backend/src/main/java/com/example/backend/common/bitacora/enums/ResultadoBitacora.java`
+
 ## Antes de implementar
 
 Leer `backend/CONVENCIONES_JAVA_BACKEND.md`, `backend/PERSISTENCIA_BD_BACKEND.md` (patrón BaseModel), `ARQUITECTURA_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

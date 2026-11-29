@@ -4,7 +4,7 @@ Esta carpeta documenta, para humanos (soporte, quien consume la API desde
 el frontend/mobile, o el propio equipo de backend meses después), qué
 significa cada código de error (`ERR_{MODULO}_{NUMERO}`) que la API puede
 devolver. El código en sí (la constante Java, `XxxErrorCodes`) le sirve al
-`service` que lo lanza; esto de acá le sirve a la persona que lo recibe y
+`service` que lo lanza; esto de aquí le sirve a la persona que lo recibe y
 no quiere ponerse a leer código fuente para entender qué pasó.
 
 El **proceso** de cuándo y cómo se documenta un código nuevo (obligatorio
@@ -14,8 +14,8 @@ Este `README.md` es solo el índice — no repite esas reglas.
 
 ## Cómo está organizada
 
-Una carpeta por feature/módulo (`system/`, y a futuro `usuarios/`,
-`pedidos/`, etc. — se crean recién cuando ese módulo tiene su primer
+Una carpeta por feature/módulo (`system/`, `auth/`, `usuarios/`,
+`bitacora/`, etc. — se crean recién cuando ese módulo tiene su primer
 error real, no antes), y dentro un único archivo `ERRORES_{MODULO}.md` con
 todos los códigos de ese módulo, cada uno en su propia sección para poder
 enlazarlo directo:
@@ -26,7 +26,7 @@ docs/errors/
 ├── system/
 │   └── ERRORES_SISTEMA.md
 ├── usuarios/
-│   └── ERRORES_USUARIOS.md            (cuando exista el primer error de usuarios)
+│   └── ERRORES_USUARIOS.md
 └── pedidos/
     └── ERRORES_PEDIDOS.md             (cuando exista el primer error de pedidos)
 ```
@@ -67,14 +67,14 @@ docs/errors/
 - [`ERR_US_01`](usuarios/ERRORES_USUARIOS.md#err_us_01) — El usuario no existe (404)
 - [`ERR_US_02`](usuarios/ERRORES_USUARIOS.md#err_us_02) — Ya existe una cuenta con ese correo (409)
 - [`ERR_US_03`](usuarios/ERRORES_USUARIOS.md#err_us_03) — Rol inexistente (400)
-- [`ERR_US_04`](usuarios/ERRORES_USUARIOS.md#err_us_04) — No podés desactivar tu propia cuenta (409)
+- [`ERR_US_04`](usuarios/ERRORES_USUARIOS.md#err_us_04) — No puedes desactivar tu propia cuenta (409)
 - [`ERR_US_05`](usuarios/ERRORES_USUARIOS.md#err_us_05) — No corresponde reenviar la invitación (409)
 - [`ERR_US_06`](usuarios/ERRORES_USUARIOS.md#err_us_06) — Demasiados reenvíos (409)
-- [`ERR_US_07`](usuarios/ERRORES_USUARIOS.md#err_us_07) — No podés quitarte tu rol de administrador (409)
+- [`ERR_US_07`](usuarios/ERRORES_USUARIOS.md#err_us_07) — No puedes quitarte tu propio rol de administrador (409)
 
 <!--
   A medida que se agregan módulos de negocio (usuarios, pedidos...),
-  cada uno suma acá su propia sección "### Nombre (PREFIJO)" con la lista
+  cada uno suma aquí su propia sección "### Nombre (PREFIJO)" con la lista
   de sus códigos, igual que la sección de Sistema de arriba — ver
   GUIA_ERRORES_BACKEND.md para el detalle exacto de qué hacer al agregar
   un código nuevo.

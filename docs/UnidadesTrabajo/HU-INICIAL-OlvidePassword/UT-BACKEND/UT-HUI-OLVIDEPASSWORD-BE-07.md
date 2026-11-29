@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-OlvidePassword-BE |
 | **Depende de** | UT-HUI-OLVIDEPASSWORD-BE-05 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/prod-smoke.mjs` → `scripts/produccion/prod-smoke.mjs`
+
 ## Antes de implementar
 
 Leer `.claude/rules/CI_CD.md` (Prueba de producción), `docs/INFRAESTRUCTURA.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

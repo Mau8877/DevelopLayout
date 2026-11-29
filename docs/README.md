@@ -19,9 +19,9 @@ checklist de puesta en marcha y mantenimiento.
 
 Este repo es un esqueleto de arquitectura (Spring Boot + React/Vite + Flutter + Docker) con nombres genéricos (`app`, `com.example`, `mobile`). Un script los cambia todos por los de tu proyecto.
 
-### 1. Copiá la plantilla y elegí los nombres
+### 1. Copia la plantilla y elige los nombres
 
-Partí de una copia recién clonada, **sin cambios sin commitear** (en GitHub: «Use this template»; o cloná y reemplazá el historial con `rm -rf .git && git init`, y hacé el primer commit).
+Parte de una copia recién clonada, **sin cambios sin commitear** (en GitHub: «Use this template»; o clona y reemplaza el historial con `rm -rf .git && git init`, y haz el primer commit).
 
 | Dato | Ejemplo | Dónde se usa |
 | --- | --- | --- |
@@ -32,14 +32,14 @@ Partí de una copia recién clonada, **sin cambios sin commitear** (en GitHub: �
 
 El paquete es tu dominio al revés, en minúsculas y **sin guiones ni guiones bajos** (iOS y Android no admiten lo mismo).
 
-### 2. Ejecutá el inicializador
+### 2. Ejecuta el inicializador
 
 ```bash
 pnpm project:init --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --titular "Acme S.R.L." --dry-run  # solo muestra los cambios
 pnpm project:init --nombre "Acme Tienda" --slug acme-tienda --paquete com.acme --titular "Acme S.R.L."
 ```
 
-No necesita `pnpm install` (alcanza con Node y git: también sirve `node scripts/proyecto/init-project.mjs`). Edita los archivos, mueve las carpetas de Java y de Kotlin y renombra la clase principal. Se usa **una sola vez**: se niega si ya se ejecutó o si hay cambios sin commitear. Revisá el resultado con `git status` y `git diff`; para deshacerlo, `git checkout -- . && git clean -fd`.
+No necesita `pnpm install` (alcanza con Node y git: también sirve `node scripts/proyecto/init-project.mjs`). Edita los archivos, mueve las carpetas de Java y de Kotlin y renombra la clase principal. Se usa **una sola vez**: se niega si ya se ejecutó o si hay cambios sin commitear. Revisa el resultado con `git status` y `git diff`; para deshacerlo, `git checkout -- . && git clean -fd`.
 
 **No se hereda** (el inicializador lo cambia o lo quita): las excepciones de
 `gitleaks`, la presentación del README y de `CLAUDE.md` (queda un texto para que
@@ -52,21 +52,21 @@ CI. La auditoría OWASP queda marcada como evidencia heredada.
 - El rol de base `app_runtime` ni las propiedades `app.*`: son nombres internos, y el rol está en migraciones.
 - Las historias de usuario y sus tareas (`docs/HistoriasDeUsuario/`, `docs/UnidadesTrabajo/`), ni esta guía ni el [tutorial](TUTORIAL.md): describen la plantilla y cómo se construyó.
 
-> Si en la misma máquina corrés varios proyectos de esta plantilla, usá un slug distinto en cada uno: los volúmenes llevan ese prefijo, y dos proyectos con el mismo comparten base de datos.
+> Si en la misma máquina corres varios proyectos de esta plantilla, usa un slug distinto en cada uno: los volúmenes llevan ese prefijo, y dos proyectos con el mismo comparten base de datos.
 
 ### 3. Preparar y levantar
 
 ```bash
 pnpm install
 pnpm setup:env   # crea los .env con secretos aleatorios (ver scripts/README.md)
-# Cambiá INITIAL_ADMIN_EMAIL en .env y en projects/backend/.env por un correo real.
+# Cambia INITIAL_ADMIN_EMAIL en .env y en projects/backend/.env por un correo real.
 docker compose up
 ```
 
 La web queda en http://localhost:5173 y el correo de prueba (invitaciones,
 recuperación y avisos) en http://localhost:8025.
 
-`MINIO_ROOT_USER` necesita al menos 3 caracteres y `MINIO_ROOT_PASSWORD`, 8 (los generados ya cumplen). Si ya tenés un Postgres en el puerto 5432, descomentá `POSTGRES_HOST_PORT`. Confirmá el backend con:
+`MINIO_ROOT_USER` necesita al menos 3 caracteres y `MINIO_ROOT_PASSWORD`, 8 (los generados ya cumplen). Si ya tienes un Postgres en el puerto 5432, descomenta `POSTGRES_HOST_PORT`. Confirma el backend con:
 
 ```bash
 curl http://localhost:8080/health        # "status":"UP"
@@ -81,10 +81,10 @@ curl http://localhost:8080/prometheus | head   # métricas en texto plano
 - [ ] Solo si vas a publicar la app de escritorio: el nombre del ejecutable (`BINARY_NAME` en `linux/` y `windows/CMakeLists.txt`, `PRODUCT_NAME` en `macos/Runner/Configs/AppInfo.xcconfig` y los textos de `windows/runner/Runner.rc`).
 - [ ] **Seguridad:** revisa los [pendientes de la auditoría](seguridad/AUDITORIA_OWASP.md#pendientes) y decide cuáles resolver antes de publicar. El informe describe la plantilla: tu proyecto actualiza el suyo cuando cambie un control.
 - [ ] Colores de marca (`projects/frontend/src/index.css` y `projects/mobile/lib/core/theme/app_theme.dart`).
-- [ ] Reemplazá las pantallas de ejemplo por las tuyas: `routes/index.tsx` y `_authenticated/dashboard.tsx` en la web (sin dejar `_authenticated/` sin ninguna ruta hija: el build falla) y `lib/features/health/` en mobile. En la app, los shells por rol traen secciones de ejemplo (por ejemplo «Pedidos»): cámbialas por las tuyas.
-- [ ] Borrá la migración de ejemplo (`V1__init_schema.sql`) **antes** de crear tu primera base, si no la querés.
+- [ ] Reemplaza las pantallas de ejemplo por las tuyas: `routes/index.tsx` y `_authenticated/dashboard.tsx` en la web (sin dejar `_authenticated/` sin ninguna ruta hija: el build falla) y `lib/features/health/` en mobile. En la app, los shells por rol traen secciones de ejemplo (por ejemplo «Pedidos»): cámbialas por las tuyas.
+- [ ] Si no quieres la migración de ejemplo (`V1__init_schema.sql`), bórrala **antes** de crear tu primera base y quita su tabla `system_metadata` de [`BASE_DE_DATOS.mermaid`](BASE_DE_DATOS.mermaid) y de [`RLS_EXCEPCIONES.md`](seguridad/RLS_EXCEPCIONES.md).
 
-Después de renombrar el identificador de la app, corré `flutter pub get` y reabrí el proyecto en Android Studio o Xcode para que regeneren sus archivos.
+Después de renombrar el identificador de la app, corre `flutter pub get` y reabre el proyecto en Android Studio o Xcode para que regeneren sus archivos.
 
 El scaffold ya trae configurado, sin nada más que hacer:
 - **Health check** en `GET /health` (Actuator, base-path movido a la raíz — no es `/actuator/health`).
@@ -97,20 +97,20 @@ El scaffold ya trae configurado, sin nada más que hacer:
 - **Español e inglés** en web, app y respuestas y correos del backend.
 - **Pruebas** de backend, web, mobile, scripts, navegador (`pnpm test:e2e`) y producción (`pnpm test:prod`).
 
-Si más adelante exponés otros endpoints de Actuator (`/metrics`, `/env`, `/beans`, etc.), agregalos a `management.endpoints.web.exposure.include` y decidí con cuidado si van en `permitAll()` en `SecurityConfig` — quedarían públicos sin autenticación si los dejás ahí sin querer.
+Si más adelante expones otros endpoints de Actuator (`/metrics`, `/env`, `/beans`, etc.), agrégalos a `management.endpoints.web.exposure.include` y decide con cuidado si van en `permitAll()` en `SecurityConfig` — quedarían públicos sin autenticación si los dejas ahí sin querer.
 
 ## Actualizando versiones (Spring Boot, React, Flutter, Docker)
 
-Importante: la plantilla (`DevelopLayout`) y un proyecto ya generado a partir de ella (ej. renombrado a `Acme`) **no están enlazados**. Una vez que copiás/renombrás el template quedan como repos independientes — actualizar `DevelopLayout` después no le llega solo a un proyecto ya creado. Hay que aplicar el mismo cambio a mano (o vía diff/cherry-pick) en cada proyecto que lo necesite.
+Importante: la plantilla (`DevelopLayout`) y un proyecto ya generado a partir de ella (ej. renombrado a `Acme`) **no están enlazados**. Una vez que copias/renombras el template quedan como repos independientes — actualizar `DevelopLayout` después no le llega solo a un proyecto ya creado. Hay que aplicar el mismo cambio a mano (o vía diff/cherry-pick) en cada proyecto que lo necesite.
 
 ### Actualizar un major de framework (poco frecuente)
 
 | Stack | Dónde está pineado | Cómo se actualiza |
 |---|---|---|
-| Spring Boot | `projects/backend/pom.xml`: `spring-boot-starter-parent` y `java.version` | Subís el `<version>` del parent (y `java.version` si el major lo pide), corrés `mvn dependency:resolve`, y revisás el changelog de Spring Boot por breaking changes. Si subís `java.version`, subí también las imágenes `maven:3.9-eclipse-temurin-21-alpine` (en `docker-compose.yml` y en `projects/backend/Dockerfile`) y `eclipse-temurin:21-jre-alpine` (runtime del `Dockerfile`) para que coincidan. JasperReports se versiona con la property `jasperreports.version` del `pom.xml` y se mantiene en la última disponible. |
-| React/Vite | `projects/frontend/package.json`, lockfile en [pnpm-lock.yaml](../pnpm-lock.yaml) (raíz, workspace pnpm) | `pnpm up -r` (dentro de rango semver) o `pnpm up -r --latest` para saltar de major; después corré lint, tests y build, porque un major puede romper (ej. TanStack Table v9 cambió su API). Como el lockfile vive en la raíz del monorepo, corré los comandos ahí, no dentro de `projects/frontend`. TypeScript se mantiene en 6.x hasta que `typescript-eslint` soporte la 7. Las dependencias transitivas vulnerables se fuerzan con `overrides` en `pnpm-workspace.yaml`. |
-| Flutter | `sdk: ^3.12.2` en `projects/mobile/pubspec.yaml` | Cambiás el SDK (con `fvm` o el instalador de Flutter) y corrés `flutter pub upgrade --major-versions`. `pubspec.lock` sí se commitea, así que el build es reproducible entre máquinas; tras actualizar, commiteá el lock nuevo. |
-| Infra Docker | Tags de imagen en `docker-compose.yml` (`postgres:18-alpine`, `redis:8-alpine`, `node:22-alpine`, etc.) | Cambiás el tag en `docker-compose.yml` **y en `docker-compose.prod.yml`** y corrés `docker compose pull && docker compose up`. Todas las imágenes llevan tag fijo (`prometheus:v3.14.0`, `grafana:13.3.0`, etc.); la excepción es MinIO, que usa `latest` en desarrollo y exige un tag o digest fijo en producción (`MINIO_IMAGE`). |
+| Spring Boot | `projects/backend/pom.xml`: `spring-boot-starter-parent` y `java.version` | Subes el `<version>` del parent (y `java.version` si el major lo pide), corres `mvn dependency:resolve`, y revisas el changelog de Spring Boot por breaking changes. Si subes `java.version`, sube también las imágenes `maven:3.9-eclipse-temurin-21-alpine` (en `docker-compose.yml` y en `projects/backend/Dockerfile`) y `eclipse-temurin:21-jre-alpine` (runtime del `Dockerfile`) para que coincidan. JasperReports se versiona con la property `jasperreports.version` del `pom.xml` y se mantiene en la última disponible. |
+| React/Vite | `projects/frontend/package.json`, lockfile en [pnpm-lock.yaml](../pnpm-lock.yaml) (raíz, workspace pnpm) | `pnpm up -r` (dentro de rango semver) o `pnpm up -r --latest` para saltar de major; después corre lint, tests y build, porque un major puede romper (ej. TanStack Table v9 cambió su API). Como el lockfile vive en la raíz del monorepo, corre los comandos ahí, no dentro de `projects/frontend`. TypeScript se mantiene en 6.x hasta que `typescript-eslint` soporte la 7. Las dependencias transitivas vulnerables se fuerzan con `overrides` en `pnpm-workspace.yaml`. |
+| Flutter | `sdk: ^3.12.2` en `projects/mobile/pubspec.yaml` | Cambias el SDK (con `fvm` o el instalador de Flutter) y corres `flutter pub upgrade --major-versions`. `pubspec.lock` sí se commitea, así que el build es reproducible entre máquinas; tras actualizar, commitea el lock nuevo. |
+| Infra Docker | Tags de imagen en `docker-compose.yml` (`postgres:18-alpine`, `redis:8-alpine`, `node:22-alpine`, etc.) | Cambias el tag en `docker-compose.yml` **y en `docker-compose.prod.yml`** y corres `docker compose pull && docker compose up`. Todas las imágenes llevan tag fijo (`prometheus:v3.14.0`, `grafana:13.3.0`, etc.); la excepción es MinIO, que usa `latest` en desarrollo y exige un tag o digest fijo en producción (`MINIO_IMAGE`). |
 
 ### Actualizar librerías de rutina (parches/minor) en un proyecto ya generado
 

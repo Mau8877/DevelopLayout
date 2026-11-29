@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Base-BE |
 | **Depende de** | UT-HUI-BASE-BE-03 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/common/bitacora/BitacoraService.java` → `projects/backend/src/main/java/com/example/backend/common/bitacora/service/BitacoraService.java`
+
 ## Antes de implementar
 
 Leer `backend/BITACORA_BACKEND.md`, `backend/LOGGING_BACKEND.md`, `backend/CONVENCIONES_JAVA_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

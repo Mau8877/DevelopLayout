@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-OlvidePassword-FE |
 | **Depende de** | UT-HUI-OLVIDEPASSWORD-FE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/utils/primerError.ts` → `projects/frontend/src/utils/formularios/primerError.ts`
+> - `projects/frontend/src/utils/validarAlSalir.ts` → `projects/frontend/src/utils/formularios/validarAlSalir.ts`
+
 ## Antes de implementar
 
 Leer `frontend/RUTAS_NAVEGACION_FRONTEND.md`, `frontend/FORMULARIOS_ZOD_TANSTACK_FRONTEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

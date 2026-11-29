@@ -7,6 +7,13 @@
 | **Historia** | HU-INICIAL-Idiomas-FE |
 | **Depende de** | 01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/init-project.mjs` → `scripts/proyecto/init-project.mjs`
+> - `projects/frontend/src/store/apiClient.ts` → `projects/frontend/src/store/http/apiClient.ts`
+> - `scripts/init-project.test.mjs` → `scripts/proyecto/init-project.test.mjs`
+
 ## Antes de implementar
 
 IDIOMAS.md, IDIOMAS_FRONTEND y la guía de `project:init` en `scripts/README.md`.

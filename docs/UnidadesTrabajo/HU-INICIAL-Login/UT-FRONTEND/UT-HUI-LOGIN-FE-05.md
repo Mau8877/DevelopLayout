@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Login-FE |
 | **Depende de** | UT-HUI-LOGIN-FE-03, UT-HUI-LOGIN-FE-04 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/routes/_authenticated/panel.tsx` → `projects/frontend/src/routes/_authenticated/dashboard.tsx`
+
 ## Antes de implementar
 
 Leer `frontend/COMPONENTIZACION_FRONTEND.md`, `frontend/ERRORES_LOGGING_FRONTEND.md`, `frontend/RUTAS_NAVEGACION_FRONTEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

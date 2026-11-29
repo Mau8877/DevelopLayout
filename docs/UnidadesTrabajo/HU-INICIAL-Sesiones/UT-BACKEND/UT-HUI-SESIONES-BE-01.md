@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Sesiones-BE |
 | **Depende de** | — |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `/api/v1/auth/sesiones` → `/api/v1/auth/sessions`
+
 ## Antes de implementar
 
 Leer `backend/ENDPOINTS_BACKEND.md` (paginación), `backend/RESPONSES_BACKEND.md` y `backend/BASE_DE_DATOS_PRIVADA_RLS.md`.

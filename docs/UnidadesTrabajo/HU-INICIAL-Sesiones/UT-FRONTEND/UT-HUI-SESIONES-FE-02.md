@@ -7,6 +7,13 @@
 | **Historia** | HU-INICIAL-Sesiones-FE |
 | **Depende de** | UT-HUI-SESIONES-FE-01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `routes/_authenticated/mis-sesiones.tsx` → `projects/frontend/src/routes/_authenticated/my-sessions.tsx`
+> - `projects/frontend/src/routes/_authenticated/mis-sesiones.tsx` → `projects/frontend/src/routes/_authenticated/my-sessions.tsx`
+> - `projects/frontend/src/routes/_authenticated/panel.tsx` → `projects/frontend/src/routes/_authenticated/dashboard.tsx`
+
 ## Antes de implementar
 
 Leer `frontend/COMPONENTIZACION_FRONTEND.md`, `frontend/RUTAS_NAVEGACION_FRONTEND.md` y `frontend/TAILWIND_STYLES_FRONTEND.md`.

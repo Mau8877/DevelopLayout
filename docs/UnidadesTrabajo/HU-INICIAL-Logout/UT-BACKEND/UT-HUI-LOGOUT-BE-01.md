@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Logout-BE |
 | **Depende de** | Refresh: SesionService.revocar (HU-INICIAL-Refresh) |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthAcciones.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthAcciones.java`
+
 ## Antes de implementar
 
 Leer `backend/SEGURIDAD_AUTH_BACKEND.md`, `backend/ENDPOINTS_BACKEND.md`, `backend/BITACORA_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-OlvidePassword-BE |
 | **Depende de** | UT-HUI-OLVIDEPASSWORD-BE-03, UT-HUI-OLVIDEPASSWORD-BE-04 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthErrorCodes.java`
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthAcciones.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthAcciones.java`
+
 ## Antes de implementar
 
 Leer `backend/SEGURIDAD_AUTH_BACKEND.md`, `backend/BASE_DE_DATOS_PRIVADA_RLS.md`, `backend/GUIA_ERRORES_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

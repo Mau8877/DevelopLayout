@@ -6,6 +6,12 @@
 
 > **Validación:** en local (tres corridas seguidas y en un proyecto creado con `project:init`) y en el job `e2e` de GitHub. La limpieza al interrumpir (CA01) se prueba en Linux con señales reales sobre `scripts/e2e.mjs`, con sustitutos de Docker, Java y el navegador (`scripts/e2e-interrupcion.test.mjs`).
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/e2e.mjs` → `scripts/e2e/e2e.mjs`
+> - `scripts/e2e-interrupcion.test.mjs` → `scripts/e2e/e2e-interrupcion.test.mjs`
+
 **Como:** persona que mantiene un proyecto hecho con la plantilla
 **Quiero:** comprobar automáticamente los flujos clave en un navegador real
 **Para:** detectar antes de publicar los fallos que las pruebas por separado no ven

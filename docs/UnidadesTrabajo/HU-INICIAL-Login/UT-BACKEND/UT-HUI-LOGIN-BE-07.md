@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Login-BE |
 | **Depende de** | UT-HUI-LOGIN-BE-02, UT-HUI-LOGIN-BE-03, UT-HUI-LOGIN-BE-04, UT-HUI-LOGIN-BE-05, UT-HUI-LOGIN-BE-05, HU-INICIAL-Base: BitacoraService (UT-HUI-BASE-BE-06) |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthErrorCodes.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthErrorCodes.java`
+> - `projects/backend/src/main/java/com/example/backend/features/auth/AuthAcciones.java` → `projects/backend/src/main/java/com/example/backend/features/auth/constant/AuthAcciones.java`
+
 ## Antes de implementar
 
 Leer `backend/SEGURIDAD_AUTH_BACKEND.md`, `backend/LOGGING_BACKEND.md`, `backend/EXCEPCIONES_BACKEND.md`, `backend/GUIA_ERRORES_BACKEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.

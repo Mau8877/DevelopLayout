@@ -7,6 +7,11 @@
 | **Historia** | HU-INICIAL-Idiomas-FE |
 | **Depende de** | 03 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/utils/primerError.ts` → `projects/frontend/src/utils/formularios/primerError.ts`
+
 ## Antes de implementar
 
 IDIOMAS_FRONTEND y FORMULARIOS_ZOD_TANSTACK_FRONTEND.

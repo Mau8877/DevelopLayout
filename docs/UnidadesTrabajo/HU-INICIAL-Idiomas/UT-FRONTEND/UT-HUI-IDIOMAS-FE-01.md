@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Idiomas-FE |
 | **Depende de** | — (el servidor de la UT BE-01 ayuda a probar) |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/store/apiClient.ts` → `projects/frontend/src/store/http/apiClient.ts`
+> - `projects/frontend/src/shared/language/paridad.test.ts` → no se creó como archivo aparte; sus casos están en `projects/frontend/src/shared/language/archivos.test.ts`
+
 ## Antes de implementar
 
 IDIOMAS_FRONTEND, ESTADO_GLOBAL_FRONTEND y TANSTACK_QUERY_FRONTEND.

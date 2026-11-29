@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Idiomas-MOB |
 | **Depende de** | 01 |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `scripts/init-project.mjs` → `scripts/proyecto/init-project.mjs`
+> - `scripts/init-project.test.mjs` → `scripts/proyecto/init-project.test.mjs`
+
 ## Antes de implementar
 
 IDIOMAS_MOBILE y COMPONENTIZACION_MOBILE.

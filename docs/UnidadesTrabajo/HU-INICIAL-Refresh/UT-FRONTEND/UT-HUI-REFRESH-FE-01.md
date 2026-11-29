@@ -7,6 +7,12 @@
 | **Historia** | HU-INICIAL-Refresh-FE |
 | **Depende de** | — |
 
+> **Nombres que cambiaron.** El texto conserva los de cuando se escribió. A la
+> derecha, lo que corresponde hoy:
+>
+> - `projects/frontend/src/store/apiClient.ts` → `projects/frontend/src/store/http/apiClient.ts`
+> - `projects/frontend/src/store/candadoSesion.ts` → `projects/frontend/src/store/http/candadoSesion.ts`
+
 ## Antes de implementar
 
 Leer `frontend/TANSTACK_QUERY_FRONTEND.md` y `.claude/rules/SEGURIDAD_OWASP.md`.
