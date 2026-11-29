@@ -26,7 +26,7 @@ PowerShell; donde cambian en Linux o macOS, se indica.
 | Español e inglés en web, app, respuestas y correos | Despliegue automático (no hay CD) |
 | Base de datos privada con seguridad por fila (RLS) | |
 | Pruebas, CI y `docker-compose` de producción | |
-| [Auditoría OWASP](seguridad/AUDITORIA_OWASP.md), con sus pendientes anotados | Doble factor (todavía no hay) |
+| [Auditoría OWASP](seguridad/AUDITORIA_OWASP.md), con sus pendientes anotados | Doble factor (no se incluye) |
 
 La administración de usuarios, las sesiones de otras personas y la bitácora están
 **en la web**. La app mobile tiene sesión, recuperación, cambio de contraseña,

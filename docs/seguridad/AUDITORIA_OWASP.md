@@ -17,8 +17,9 @@
 | API Security Top 10:2023 (10) | 8 | 0 | 0 | 2 |
 | MASVS 2.1.0 (8) | 7 (STORAGE y PLATFORM, solo en Android) | 0 | 0 | 1 |
 
-**Lo que impide decir que cumple todo:** en A07 no hay doble factor (P-01). Se
-hará como historia propia.
+**Lo que impide decir que cumple todo:** en A07 no hay doble factor (P-01). El
+2026-11-28 se decidió no incluirlo en la plantilla; cada proyecto debe evaluar si
+lo necesita antes de producción.
 
 **Riesgo aceptado (iOS).** iOS no se compiló ni se probó, porque no hay una Mac
 ni un dispositivo. **Mau8877 acepta ese riesgo el 2026-11-28.** STORAGE y
@@ -51,12 +52,15 @@ plantilla: un proyecto que vaya a publicar en iOS tiene que comprobarlo (P-06).
 | Web: `pnpm test`, `pnpm lint`, `pnpm build` | 294 pruebas; lint y compilación sin errores |
 | `pnpm test:e2e` (Chromium) | 31 pruebas |
 | `flutter test`, `flutter analyze` | 108 pruebas; sin avisos |
-| `pnpm test:scripts` | 181 pruebas |
+| `pnpm test:scripts` | 189 pruebas en Windows; 197 en Linux (Node 22), sin omitidas |
 | `pnpm test:prod` (stack de producción desechable) | 57 comprobaciones |
 | `promtool test rules` | Las 6 reglas con sus casos |
 | Alerta real (Prometheus, Alertmanager y Mailpit desechables) | El correo de `BackendSinResponder` llegó al destino |
 | Trivy 0.76.2: `.jar` del backend, `pnpm-lock.yaml`, `pubspec.lock` | 0 vulnerabilidades |
 | Trivy: imágenes de producción (backend, web, proxy) | 0 altas o críticas con arreglo disponible |
+| `pnpm audit:build`: APK (54 librerías) y dependencias del backend, con las de pruebas (240) | 0 hallazgos |
+| `pnpm audit:build`: plugins de Maven (542 librerías) | Sin hallazgos en los 7 plugins que se ejecutan, tras corregir H-21; quedan hallazgos en plugins que nunca se ejecutan |
+| `pnpm audit:build`: herramientas de Android (118 librerías) | 11 hallazgos, 7 altos o críticos, [sin corregir](#sin-corregir-en-las-herramientas-de-compilación) |
 | Trivy: Dockerfile | 1 aviso bajo en cada uno (sin `HEALTHCHECK`), aceptado |
 | `pnpm audit` | Sin vulnerabilidades conocidas |
 | gitleaks 8.30.1: archivos actuales e historial (209 commits) | Sin hallazgos tras corregir H-13 |
@@ -92,6 +96,7 @@ La gravedad es una valoración propia, no un cálculo CVSS.
 | H-18 | Baja | La web no declaraba su aislamiento entre orígenes | COOP, COEP y CORP en el proxy. `pnpm test:prod` y ZAP |
 | H-19 | Baja | Sin `APP_VERSION`, las imágenes de producción quedaban como `latest` | Es obligatoria. `compose-seguridad.test.mjs` |
 | H-20 | Media | Nadie recibía aviso de un ataque ni de una caída | Reglas de alerta y correo. `alerts.test.yml`, `alertas.test.mjs`, `MetricasDeSeguridadTest` |
+| H-21 | Media | Los plugins de Maven que compilan, prueban y empaquetan traían librerías con vulnerabilidades altas; nada las analizaba | Versiones corregidas en el `pom.xml` y `pnpm audit:build`. `dependencias-build.test.mjs` |
 
 Sobre H-06: el límite de intentos por correo e IP y el límite de nginx en el
 borde (20 por segundo, que compara la ruta ya normalizada) seguían activos. Lo
@@ -105,7 +110,7 @@ recuperaciones. Esa protección de nginx no se probó con rutas codificadas.
 | --- | --- | --- | --- |
 | A01 | Control de acceso (incluye SSRF) | Cumple | `MatrizDeAccesoTest` recorre **todas** las rutas registradas (falla si aparece una sin declarar): 401 sin sesión o con token inventado, 403 con rol de usuario y 403 sin token CSRF; ningún endpoint de gestión del framework expuesto. Datos ajenos: `Rls*Test`, `MisSesionesControllerTest`. Sin peticiones salientes: `codigo-seguro.test.mjs` |
 | A02 | Configuración insegura | Cumple | `ControlesDeSeguridadTest` con la configuración base (sin Swagger, `/health` sin detalle, errores sin trazas, cabeceras); `pnpm test:prod` (solo publica el proxy, rutas internas ocultas, cabeceras); `compose-seguridad.test.mjs`; ZAP. En desarrollo MinIO usa `latest` (excepción documentada) |
-| A03 | Cadena de suministro | Cumple | Lockfiles y `--frozen-lockfile`; acciones por SHA (`ci-seguridad.test.mjs`); huella de Maven; Trivy y `pnpm audit` sin hallazgos; Dependabot. **Límite:** no se analizan las dependencias de Gradle de Android ni los plugins de Maven (P-09) |
+| A03 | Cadena de suministro | Cumple | Lockfiles y `--frozen-lockfile`; acciones por SHA (`ci-seguridad.test.mjs`); huella de Maven; Trivy y `pnpm audit` sin hallazgos; `pnpm audit:build` sin hallazgos altos o críticos en lo que se entrega ni en los plugins de Maven que se ejecutan; Dependabot. **Límites:** quedan hallazgos en herramientas de Android y en plugins de Maven que no se ejecutan (P-11); `pnpm audit:build` no corre en el CI |
 | A04 | Fallos criptográficos | Cumple | BCrypt y cookies `HttpOnly`, `Secure`, `SameSite=Strict` (`ControlesDeSeguridadTest`); claves cortas, repetidas o de ejemplo impiden arrancar (`JwtServiceTest`, `RefreshTokensTest`); sin azar predecible ni algoritmos débiles (`codigo-seguro.test.mjs`); HTTPS, redirección y HSTS (`pnpm test:prod`, con un certificado de prueba). TLS 1.2/1.3 y STARTTLS se revisaron en la configuración, sin un certificado ni un SMTP reales |
 | A05 | Inyección | Cumple | Textos hostiles en las búsquedas no cambian la consulta (`ControlesDeSeguridadTest`); sin SQL armado con variables, HTML insertado ni ejecución de texto (`codigo-seguro.test.mjs`); ZAP activo sin fallos. Todavía no hay reportes |
 | A06 | Diseño inseguro | Cumple | Cada historia tiene su sección de Seguridad y cada historia nueva cierra con una [UT de seguridad](../../.claude/rules/UNIDADES_DE_TRABAJO.md#toda-hu-termina-con-una-ut-de-seguridad) (`ut-seguridad.test.mjs`). Las iniciales anteriores a esa regla las cubre este informe |
@@ -143,7 +148,7 @@ recuperaciones. Esa protección de nginx no se probó con rutas codificadas.
 | AUTH | Cumple | La sesión la decide el servidor (`auth_provider_test.dart`, `refresh_interceptor_test.dart`); sin biometría que la reemplace |
 | NETWORK | Cumple | El release exige HTTPS y no admite tráfico en claro (`network_security_config.xml`, `codigo-seguro.test.mjs`). El *certificate pinning* no se evaluó: se decide en proyectos con datos sensibles |
 | PLATFORM | Cumple (Android) | Solo pide internet, solo exporta la pantalla principal y no abre enlaces profundos (`codigo-seguro.test.mjs` y el APK); en Android, ventana protegida (probado en el teléfono). **iOS sin verificar**, riesgo aceptado (P-06) |
-| CODE | Cumple | `flutter analyze`; firma propia obligatoria y release ofuscado comprobados compilando; `pubspec.lock` sin vulnerabilidades. **Límite:** Gradle sin analizar (P-09) |
+| CODE | Cumple | `flutter analyze`; firma propia obligatoria y release ofuscado comprobados compilando; `pubspec.lock` sin vulnerabilidades. Dependencias del APK sin hallazgos (`pnpm audit:build`). **Límite:** herramientas de compilación (P-11) |
 | RESILIENCE | No aplica | La regla del proyecto lo exige solo si el análisis de riesgo lo pide |
 | PRIVACY | Cumple | Sin analítica, publicidad ni identificadores (`codigo-seguro.test.mjs`); solo permiso de internet; los logs solo salen en debug |
 
@@ -161,20 +166,31 @@ El escaneo activo parte del contrato: no descubre rutas que no estén en él (es
 lo cubre `MatrizDeAccesoTest`) ni sigue flujos de varios pasos. Para que no lo
 frenaran, se hizo con el límite de peticiones muy alto.
 
+## Sin corregir en las herramientas de compilación
+
+Ninguna de estas librerías viaja en el APK ni en el `.jar`. Corren en el equipo
+que compila y en el CI.
+
+| Dónde | Qué hay | Por qué no se corrige |
+| --- | --- | --- |
+| Herramientas de Android | 7 altos o críticos: `bouncycastle` (4, dos críticos), `guava`, `jose4j` y `jdom2` | Las fija Android Gradle Plugin y `bouncycastle` interviene en la firma: forzar versiones puede romperla. Se anotan una por una en `scripts/seguridad/dependencias-aceptadas.json`; un hallazgo nuevo hace fallar la revisión |
+| Plugins de Maven que no se ejecutan (`site`, `release` y otros que declara Spring Boot) | Hallazgos de todas las gravedades | No corren. Si un proyecto empieza a usar uno, lo agrega a `PLUGINS_EJECUTADOS` y lo corrige |
+
 ## Pendientes
 
 Un identificador no se reutiliza.
 
 | Id | Pendiente | Cuándo hace falta |
 | --- | --- | --- |
-| P-01 | Doble factor, al menos para `SUPER_ADMIN` | Decidido: historia propia después de esta auditoría |
+| P-01 | Doble factor, al menos para `SUPER_ADMIN`. El 2026-11-28 se decidió no incluirlo en la plantilla | Cada proyecto, antes de producción con datos sensibles |
 | P-06 | Compilar iOS en una Mac y comprobar que su contenido no queda en el selector de apps. Riesgo aceptado por Mau8877 el 2026-11-28 | Antes de publicar en iOS |
-| P-09 | Analizar las dependencias de Gradle (Android) y los plugins de Maven | Antes de publicar |
 | P-10 | Vigilancia externa al servidor y aviso de los 429 de nginx | Al definir el despliegue |
+| P-11 | Actualizar las herramientas de compilación de Android con hallazgos | Al subir Flutter o Android Gradle Plugin |
 
 Cerrados en esta auditoría: P-02 (alertas), P-03 (huella de Maven), P-04 (Trivy
 cubre también `pubspec.lock`), P-05 (firma de Android), P-07 (release ofuscado) y
-P-08 (versión de las imágenes).
+P-08 (versión de las imágenes). Después se cerró P-09 (análisis de Gradle y de los
+plugins de Maven).
 
 ## Otras limitaciones conocidas
 
@@ -196,6 +212,7 @@ pnpm test:scripts                      # código, compose, CI, alertas y rutas
 pnpm test:e2e                          # navegador
 pnpm test:prod --zap                   # producción desechable y escaneo dinámico
 pnpm audit --audit-level moderate
+pnpm audit:build                       # Gradle y Maven, también las herramientas
 cd projects/mobile && flutter test && flutter analyze
 ```
 

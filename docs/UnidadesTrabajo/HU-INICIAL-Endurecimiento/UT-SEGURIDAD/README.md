@@ -29,7 +29,7 @@ Sin cambios de rutas ni de campos. Una consulta mal formada responde 400 con
 
 | CA (HU-INICIAL-Endurecimiento) | Descripción | UTs |
 |-------------|-------------|-----|
-| CA01 a CA08 | Verificación de todos | SEG-01 |
+| CA01 a CA09 | Verificación de todos | SEG-01 |
 
 ## Follow-ups (no se implementan en estas UT)
 

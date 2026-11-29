@@ -42,6 +42,7 @@ El sistema avisa por correo cuando el backend deja de responder, cuando se acumu
 - **CA06:** Dado que el `.env` del backend usa el superusuario o el dueño de la base, la comprobación de entorno debe fallar.
 - **CA07:** Dado que falta la versión de las imágenes o el destino de las alertas, el compose de producción debe fallar.
 - **CA08:** Dado que se compila el release ofuscado, el binario no debe contener los nombres de las clases de la app.
+- **CA09:** Dado que se revisan las dependencias de compilación y aparece una vulnerabilidad alta o crítica en lo que se entrega, en una herramienta que se ejecuta o una no anotada en Android, la revisión debe fallar; también si el análisis no detecta su caso de control.
 
 ## Desarrollador
 

@@ -32,8 +32,9 @@ sigue sin publicarse por el proxy.
 | Código | Nombre | Depende de |
 |--------|--------|------------|
 | [UT-HUI-ENDURECIMIENTO-BE-01](./UT-HUI-ENDURECIMIENTO-BE-01.md) | Alertas, descarga verificada y rechazos de configuración | — |
+| [UT-HUI-ENDURECIMIENTO-BE-02](./UT-HUI-ENDURECIMIENTO-BE-02.md) | Análisis de las dependencias de compilación | — |
 
-**Cadena:** 01 → [seguridad](../UT-SEGURIDAD/README.md).
+**Cadena:** 01, 02 → [seguridad](../UT-SEGURIDAD/README.md).
 
 ## Criterios de aceptación cubiertos
 
@@ -44,6 +45,7 @@ sigue sin publicarse por el proxy.
 | CA03 | Huella de Maven | BE-01 |
 | CA06 | Backend con superusuario | BE-01 |
 | CA07 | Producción sin versión o sin destino | BE-01 |
+| CA09 | Dependencias de compilación | BE-02 |
 
 ## Follow-ups (no se implementan en estas UT)
 

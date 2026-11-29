@@ -5,7 +5,7 @@
 | **Código** | `UT-HUI-ENDURECIMIENTO-SEG-01` |
 | **Nombre** | Verificación de seguridad |
 | **Historia** | HU-INICIAL-Endurecimiento-SEG |
-| **Depende de** | `UT-HUI-ENDURECIMIENTO-BE-01`, `UT-HUI-ENDURECIMIENTO-MOB-01` |
+| **Depende de** | `UT-HUI-ENDURECIMIENTO-BE-01`, `-BE-02`, `UT-HUI-ENDURECIMIENTO-MOB-01` |
 
 ## Antes de implementar
 
@@ -54,7 +54,7 @@ indica lo que toca esta historia.
 | --- | --- | --- |
 | A01 | Cumple | `MatrizDeAccesoTest`: 401, 403 por rol y 403 sin CSRF en todas las rutas |
 | A02 | Cumple | `pnpm test:prod` (57 comprobaciones), `compose-seguridad.test.mjs`, `setup-env.test.mjs` |
-| A03 | Cumple | Huella de Maven alterada: `mvnw` y `mvnw.cmd` fallan. `ci-seguridad.test.mjs`. Trivy y `pnpm audit` sin hallazgos |
+| A03 | Cumple | Huella de Maven alterada: `mvnw` y `mvnw.cmd` fallan. `ci-seguridad.test.mjs`. Trivy y `pnpm audit` sin hallazgos. `pnpm audit:build` (CA09): pasa, y falla al quitar una anotación; lo pendiente en herramientas de compilación es P-11 |
 | A04 | Cumple | `AuthCsrfCookieTest` y `pnpm test:prod` (cookie CSRF). `alertas.test.mjs`: STARTTLS por defecto |
 | A05 | Cumple | `alertas.test.mjs`: un valor con comillas o saltos de línea no agrega claves. ZAP activo sin fallos |
 | A06 | Cumple | Sección de Seguridad de la historia, con sus abusos cubiertos por CA02, CA03 y CA04 |
