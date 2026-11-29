@@ -17,6 +17,12 @@ Leer las rules de [`mobile/`](../../../../.claude/rules/mobile/) y [`SEGURIDAD_O
 - Solo se pide el correo; la app no recibe ni maneja el token.
 - Mensaje uniforme y sin datos personales en logs (MASVS-PRIVACY). Sin deep links (MASVS-PLATFORM).
 
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `POST /api/v1/auth/password/forgot`
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

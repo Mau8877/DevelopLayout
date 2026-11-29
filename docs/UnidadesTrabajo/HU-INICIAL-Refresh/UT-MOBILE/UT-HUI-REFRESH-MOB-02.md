@@ -27,6 +27,10 @@ Tests del interceptor.
 
 - `projects/mobile/test/core/network/refresh_interceptor_test.dart`
 
+## Seguridad
+
+Cubre CA01, CA02 y CA04.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Pasan.
 ## Validación
 
 1. `flutter test` en verde.
-
-## Seguridad
-
-Cubre CA01, CA02 y CA04.

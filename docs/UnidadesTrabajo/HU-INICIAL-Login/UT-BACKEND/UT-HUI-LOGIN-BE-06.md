@@ -39,6 +39,10 @@ Un filtro lee el access token y puebla el `SecurityContext`.
 - `projects/backend/src/main/java/com/example/backend/security/CurrentSessionId.java`
 - `projects/backend/src/main/java/com/example/backend/security/CurrentSessionIdArgumentResolver.java`
 
+## Seguridad
+
+A01/A07: sin mezclar canales de credencial, fallo cerrado ante token inválido.
+
 ## Fuera de alcance (no tocar)
 
 - Emitir tokens (UT-HUI-LOGIN-BE-02/07).
@@ -55,7 +59,3 @@ Con un access token válido la request llega autenticada; sin token recibe 401.
 1. `MockMvc`: cookie válida autentica; Bearer con header mobile autentica; cookie con header mobile NO autentica; token manipulado → 401.
 2. `@CurrentUserId` inyecta el `UUID` correcto.
 3. Con la clave `auth:revoked:{sid}` puesta a mano en Redis, un token válido de esa sesión recibe 401; con Redis detenido, 401.
-
-## Seguridad
-
-A01/A07: sin mezclar canales de credencial, fallo cerrado ante token inválido.

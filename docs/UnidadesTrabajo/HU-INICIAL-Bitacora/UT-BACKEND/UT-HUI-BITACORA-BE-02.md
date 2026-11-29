@@ -35,6 +35,10 @@ Una tarea diaria elimina los eventos anteriores al período de retención.
 - `projects/backend/src/main/resources/db/migration/V20261126090100__purga_bitacora_dueno_sin_superusuario.sql`
 - `docs/seguridad/RLS_EXCEPCIONES.md`
 
+## Seguridad
+
+A09: retención controlada sin dar `DELETE` a la aplicación.
+
 ## Fuera de alcance (no tocar)
 
 - Cambiar la función SQL (UT-HUI-BASE-BE-01).
@@ -47,7 +51,3 @@ La purga borra solo lo anterior al período de retención.
 ## Validación
 
 1. Test de integración: filas de hace 13 y 2 meses; tras la purga con 12 queda solo la reciente; el rol `app_runtime` no puede hacer `DELETE` directo ni leer activando `app.purga`. La purga se prueba además con un dueño **sin** superusuario.
-
-## Seguridad
-
-A09: retención controlada sin dar `DELETE` a la aplicación.

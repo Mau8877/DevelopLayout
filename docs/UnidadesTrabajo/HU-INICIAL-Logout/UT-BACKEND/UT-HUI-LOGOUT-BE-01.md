@@ -35,6 +35,10 @@ Existe `POST /api/v1/auth/logout` que revoca la sesión y borra las cookies.
 - `projects/backend/src/main/java/com/example/backend/config/SecurityConfig.java`
 - `docs/api/openapi.json` y `projects/frontend/src/shared/api/schema.d.ts` (contrato)
 
+## Seguridad
+
+A07: invalidación del lado servidor e inmediata; CSRF activo.
+
 ## Fuera de alcance (no tocar)
 
 - Cerrar otras sesiones del mismo usuario (HU futura, pospuesta).
@@ -49,7 +53,3 @@ Tras logout la sesión queda `REVOCADA`, su access token se rechaza al instante 
 1. `curl` logout → 200 con `Set-Cookie` de `Max-Age=0`; luego `/me` con el access token anterior → 401 inmediato y `/refresh` con el token anterior → 401; logout repetido → 200.
 2. Sin `X-XSRF-TOKEN` → 403.
 3. Fila de `sesion` en `REVOCADA` con motivo `LOGOUT` y evento `AUTH_LOGOUT`.
-
-## Seguridad
-
-A07: invalidación del lado servidor e inmediata; CSRF activo.

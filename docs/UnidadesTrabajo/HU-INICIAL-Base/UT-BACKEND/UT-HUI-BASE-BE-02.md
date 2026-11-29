@@ -36,6 +36,10 @@ La aplicación corre con el rol `app_runtime`, sin `SUPERUSER` ni `BYPASSRLS`, y
 - `projects/backend/.env.example`
 - `projects/backend/src/main/resources/application.properties`
 
+## Seguridad
+
+A02/A04: contraseña solo por variable de entorno; mínimo privilegio para el usuario de runtime.
+
 ## Fuera de alcance (no tocar)
 
 - Crear las tablas (UT-HUI-BASE-BE-01).
@@ -53,7 +57,3 @@ Con el stack arriba, `SELECT current_user` desde la app devuelve `app_runtime` y
 3. `SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname='app_runtime'` devuelve `f, f`.
 4. `psql -U app_runtime -c "DELETE FROM bitacora"` y `"UPDATE bitacora SET accion='x'"` fallan.
 5. `psql -U app_runtime -c "CREATE TABLE authentication.x(id int)"` falla por permisos.
-
-## Seguridad
-
-A02/A04: contraseña solo por variable de entorno; mínimo privilegio para el usuario de runtime.

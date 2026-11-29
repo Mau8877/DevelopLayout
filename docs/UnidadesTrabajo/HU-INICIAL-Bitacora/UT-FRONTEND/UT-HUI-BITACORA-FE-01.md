@@ -33,6 +33,10 @@ Existen `useBitacora` y el schema de filtros.
 - `projects/frontend/src/features/bitacora/types/bitacora.ts`
 - `projects/frontend/src/features/bitacora/index.ts`
 
+## Seguridad
+
+A05: validación de filtros.
+
 ## Fuera de alcance (no tocar)
 
 - Pantalla.
@@ -44,7 +48,3 @@ El hook consulta con filtros.
 ## Validación
 
 1. `pnpm test`: schema y hook con `apiClient` mockeado.
-
-## Seguridad
-
-A05: validación de filtros.

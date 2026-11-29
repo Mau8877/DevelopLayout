@@ -40,6 +40,10 @@ Existe `LoginScreen` en la ruta pública `/login`.
 - `projects/frontend/src/components/ui/form-field.test.tsx`
 - `projects/frontend/src/components/layout/CenteredCardLayout.tsx`
 
+## Seguridad
+
+A05/A07: sin `dangerouslySetInnerHTML`, sin detalles internos, sin guardar la contraseña.
+
 ## Fuera de alcance (no tocar)
 
 - Guard de rutas privadas (UT-HUI-LOGIN-FE-05).
@@ -54,7 +58,3 @@ El usuario inicia sesión desde `/login` y llega a su pantalla.
 
 1. Login correcto redirige; contraseña mala muestra el error genérico; vacíos muestran errores bajo el campo.
 2. `pnpm lint` y `pnpm build` sin errores.
-
-## Seguridad
-
-A05/A07: sin `dangerouslySetInnerHTML`, sin detalles internos, sin guardar la contraseña.

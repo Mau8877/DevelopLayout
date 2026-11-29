@@ -31,6 +31,10 @@ Existe un servicio que cuenta intentos fallidos por correo y bloquea 15 minutos 
 - `projects/backend/src/main/java/com/example/backend/features/auth/service/LoginAttemptService.java`
 - `projects/backend/src/main/resources/application.properties`
 
+## Seguridad
+
+A07/API6: límite propio del flujo sensible; privacidad del correo en la clave.
+
 ## Fuera de alcance (no tocar)
 
 - Verificar contraseñas (UT-HUI-LOGIN-BE-07).
@@ -46,7 +50,3 @@ Tras 5 fallos `estaBloqueado` devuelve `true` durante 15 min; `reiniciar` lo lim
 1. Test con Redis de Testcontainers: 4 fallos no bloquean, el 5.º sí.
 2. Test: `reiniciar` libera; con TTL corto de test se libera solo.
 3. `redis-cli KEYS "auth:login:*"` no muestra el correo.
-
-## Seguridad
-
-A07/API6: límite propio del flujo sensible; privacidad del correo en la clave.

@@ -12,6 +12,19 @@ Leer las rules de [`frontend/`](../../../../.claude/rules/frontend/) y [`SEGURID
 
 El layout `_admin` y el menú con `Link` ya existen (HU-INICIAL-SesionesAdmin).
 
+## Seguridad
+
+- La pantalla es de administrador; el guard es solo experiencia de uso y autoriza el backend.
+- El detalle de un evento se muestra como texto.
+
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `GET /api/v1/audit-log`
+
+Rutas actuales; la línea «Recurso» de arriba es la de cuando se escribió la unidad, antes de [HU-INICIAL-Convenciones](../../../HistoriasDeUsuario/HU-INICIAL-Convenciones.md).
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

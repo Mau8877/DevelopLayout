@@ -4,6 +4,8 @@
 | --- | --- | --- | --- | --- |
 | HU-INICIAL-ROLES | Asignar roles | Alta |  | Hecha |
 
+> **Validación:** `CambiarRolesControllerTest` y `RlsAdminRolesTest`; en el navegador, `e2e/administracion.spec.ts`. Nota agregada el 2026-11-28: cita las pruebas que existen y pasan a esa fecha.
+
 **Como:** administrador
 **Quiero:** cambiar los roles de un usuario
 **Para:** darle o quitarle permisos según lo que le corresponda hacer

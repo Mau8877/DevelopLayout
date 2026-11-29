@@ -32,6 +32,10 @@ Existen `useLogin` (mutation) y `useSession` (query a `/auth/me`).
 - `projects/frontend/src/features/auth/api/useSession.ts`
 - `projects/frontend/src/features/auth/api/useLogin.ts`
 
+## Seguridad
+
+A07: la sesión la decide siempre el backend.
+
 ## Fuera de alcance (no tocar)
 
 - Pantalla de login y guard.
@@ -44,7 +48,3 @@ Los hooks consultan y actualizan la sesión con `apiClient`.
 ## Validación
 
 1. `pnpm test`: `useSession` y `useLogin` con `apiClient` mockeado (éxito y 401).
-
-## Seguridad
-
-A07: la sesión la decide siempre el backend.

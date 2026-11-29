@@ -60,5 +60,8 @@ comprobado de lo pendiente.
 La tabla por control, con su estado y evidencia, y la lista de hallazgos están en
 el [informe](../../../seguridad/AUDITORIA_OWASP.md).
 
+> Esta ficha describe la primera auditoría. Lo que quedó sin verificar entonces
+> se amplió después: el estado vigente es el del [informe](../../../seguridad/AUDITORIA_OWASP.md).
+
 **Sin verificar:** dispositivo y servidor reales, escaneo dinámico, auditoría
 local de dependencias Java y Flutter y `gitleaks` en local.

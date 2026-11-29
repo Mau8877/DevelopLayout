@@ -50,6 +50,10 @@ Existen los Models `Usuario`, `Rol` y `UsuarioRol` extendiendo `BaseModel`, con 
 - `projects/backend/src/main/java/com/example/backend/common/bitacora/ResultadoBitacora.java`
 - `projects/backend/src/main/java/com/example/backend/common/bitacora/repository/BitacoraRepository.java`
 
+## Seguridad
+
+A01: ningún Model expone `password_hash` por `toString`; setters solo donde hacen falta (A04).
+
 ## Fuera de alcance (no tocar)
 
 - Controllers, services y DTOs de usuarios (no hay endpoints de usuarios en esta versión).
@@ -65,7 +69,3 @@ El proyecto compila con los tres Models mapeados a las tablas de la migración.
 
 1. `./mvnw clean package` compila y `spring.jpa.hibernate.ddl-auto=validate` (o equivalente en el test) valida el mapeo contra la migración.
 2. `./mvnw checkstyle:check` sin errores.
-
-## Seguridad
-
-A01: ningún Model expone `password_hash` por `toString`; setters solo donde hacen falta (A04).

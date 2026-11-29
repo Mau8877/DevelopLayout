@@ -29,6 +29,10 @@ Debe haber una forma visible de salir.
 - `projects/mobile/lib/layouts/usuario/usuario_shell.dart`
 - `projects/mobile/test/widget_test.dart`
 
+## Seguridad
+
+MASVS-AUTH.
+
 ## Fuera de alcance (no tocar)
 
 - Otras opciones de menú.
@@ -40,7 +44,3 @@ Al pulsar se vuelve a `/login`.
 ## Validación
 
 1. Manual en emulador; `flutter analyze` limpio.
-
-## Seguridad
-
-MASVS-AUTH.

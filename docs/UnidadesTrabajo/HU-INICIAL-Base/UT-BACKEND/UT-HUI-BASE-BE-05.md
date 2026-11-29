@@ -32,6 +32,10 @@ Hay un test que prueba el aislamiento por usuario y el fallo cerrado conectándo
 
 - `projects/backend/src/test/java/com/example/backend/features/usuarios/RlsAutenticacionTest.java`
 
+## Seguridad
+
+A01: evidencia automatizada de que RLS falla cerrado.
+
 ## Fuera de alcance (no tocar)
 
 - Cambiar políticas o migraciones (si el test falla, se corrige en la UT que corresponde).
@@ -45,7 +49,3 @@ El test pasa en verde con Docker, o queda `SKIPPED` sin Docker.
 
 1. `./mvnw test` ejecuta `RlsAutenticacionTest`: todos los casos pasan.
 2. Quitar a propósito `FORCE ROW LEVEL SECURITY` en una prueba local: el test falla (comprobación de que el test detecta el problema).
-
-## Seguridad
-
-A01: evidencia automatizada de que RLS falla cerrado.

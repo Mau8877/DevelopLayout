@@ -32,6 +32,10 @@ Quedan definidos `models/` por feature y `core/storage/` con almacenamiento segu
 - `projects/mobile/lib/core/storage/secure_token_storage.dart`
 - `projects/mobile/pubspec.yaml`
 
+## Seguridad
+
+MASVS-STORAGE: tokens solo en almacenamiento seguro del sistema.
+
 ## Fuera de alcance (no tocar)
 
 - Interceptors de red (UT 02).
@@ -45,7 +49,3 @@ Existe `SecureTokenStorage` y las reglas reflejan la convención.
 
 1. `flutter analyze` sin errores.
 2. Test con un backend de storage falso: guardar, leer, borrar.
-
-## Seguridad
-
-MASVS-STORAGE: tokens solo en almacenamiento seguro del sistema.

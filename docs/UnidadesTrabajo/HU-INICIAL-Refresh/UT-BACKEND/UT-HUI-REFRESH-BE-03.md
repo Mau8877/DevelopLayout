@@ -27,6 +27,10 @@ Tests que cubren CA01–CA07 de la HU.
 
 - `projects/backend/src/test/java/com/example/backend/features/auth/AuthRefreshTest.java`
 
+## Seguridad
+
+Evidencia de A07/A10.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Todos pasan.
 ## Validación
 
 1. `./mvnw test` en verde.
-
-## Seguridad
-
-Evidencia de A07/A10.

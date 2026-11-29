@@ -33,6 +33,10 @@ El backend reconoce al cliente mobile por header y lo autentica por `Authorizati
 - `projects/mobile/lib/core/network/api_client.dart`
 - `projects/mobile/lib/core/network/error_message.dart`
 
+## Seguridad
+
+MASVS-NETWORK: HTTPS en producción.
+
 ## Fuera de alcance (no tocar)
 
 - Renovación automática en 401 (HU-INICIAL-Refresh).
@@ -45,7 +49,3 @@ Las requests salen con el header y el Bearer cuando hay token.
 
 1. Test con adaptador falso de Dio: headers con y sin token, y errores sin sobre (`CLIENT_NETWORK`, `CLIENT_TIMEOUT`) y `mensajeDeError`.
 2. `flutter analyze` limpio.
-
-## Seguridad
-
-MASVS-NETWORK: HTTPS en producción.

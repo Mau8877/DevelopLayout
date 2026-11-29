@@ -39,6 +39,10 @@ Es la lógica de entrar al sistema, con las defensas anti-enumeración y de fuer
 - `docs/errors/README.md`
 - `projects/backend/src/main/java/com/example/backend/features/auth/AuthAcciones.java`
 
+## Seguridad
+
+A07/A09/API2/API3: anti-enumeración por mensaje y tiempo, lockout, DTO sin campos sensibles.
+
 ## Fuera de alcance (no tocar)
 
 - Cookies, `ResponseEntity` y rutas (UT-HUI-LOGIN-BE-08).
@@ -55,7 +59,3 @@ Credenciales correctas devuelven tokens; incorrectas, bloqueo e inactivo produce
 2. Test de tiempo: la diferencia entre correo inexistente y contraseña mala está dentro de un margen razonable (ambos ejecutan BCrypt).
 3. Logs capturados: sin contraseña ni token.
 4. Tras un login exitoso hay una fila en `sesion` (`ACTIVA`) y un evento `AUTH_LOGIN_OK`; tras uno fallido, un evento `AUTH_LOGIN_FALLO` sin contraseña, aunque la operación haya hecho rollback.
-
-## Seguridad
-
-A07/A09/API2/API3: anti-enumeración por mensaje y tiempo, lockout, DTO sin campos sensibles.

@@ -31,6 +31,10 @@ Existe un servicio que crea la fila de `sesion` y genera un refresh token opaco 
 - `projects/backend/src/main/java/com/example/backend/features/auth/service/SesionService.java`
 - `projects/backend/src/main/resources/application.properties`
 
+## Seguridad
+
+A07/A04: 256 bits de entropía, solo el hash se persiste, RLS por usuario.
+
 ## Fuera de alcance (no tocar)
 
 - Rotar o validar el token (UT de HU-INICIAL-Refresh).
@@ -47,7 +51,3 @@ Existe un servicio que crea la fila de `sesion` y genera un refresh token opaco 
 1. Test de integración (Testcontainers, rol `app_runtime`): tras `crear`, existe la fila con `estado = ACTIVA` y `refresh_hash = sha256(token)`; el token en claro no está en la base.
 2. Dos llamadas devuelven tokens distintos.
 3. `SELECT refresh_hash FROM authentication.sesion` no contiene el token en claro.
-
-## Seguridad
-
-A07/A04: 256 bits de entropía, solo el hash se persiste, RLS por usuario.

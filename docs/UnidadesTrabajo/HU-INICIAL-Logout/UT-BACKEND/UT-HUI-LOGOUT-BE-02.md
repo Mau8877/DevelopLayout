@@ -28,6 +28,10 @@ Tests que cubren CA01, CA02, CA05 y CA06.
 
 - `projects/backend/src/test/java/com/example/backend/features/auth/AuthLogoutTest.java`
 
+## Seguridad
+
+Evidencia de A07.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -39,7 +43,3 @@ Pasan.
 ## Validación
 
 1. `./mvnw test` en verde.
-
-## Seguridad
-
-Evidencia de A07.

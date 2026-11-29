@@ -35,6 +35,10 @@ Existe el `GoRouter` central con `redirect` según `authProvider` y `main.dart` 
 - `projects/mobile/lib/core/logging/app_logger.dart`
 - `.claude/rules/ARQUITECTURA_MOBILE.md`
 
+## Seguridad
+
+MASVS-AUTH: el estado de sesión viene del backend.
+
 ## Fuera de alcance (no tocar)
 
 - Rutas de otras features.
@@ -48,7 +52,3 @@ Sin sesión la app muestra login; con sesión muestra su pantalla.
 
 1. Sin token → login; tras login → home; reiniciar la app mantiene la sesión.
 2. `flutter analyze` limpio.
-
-## Seguridad
-
-MASVS-AUTH: el estado de sesión viene del backend.

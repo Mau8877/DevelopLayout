@@ -4,6 +4,8 @@
 | --- | --- | --- | --- | --- |
 | HU-INICIAL-BASE | Base de autenticación | Alta |  | Hecha |
 
+> **Validación:** `AdminInicialInitializerTest`, `RlsAutenticacionTest`, `BitacoraServiceTest` y `PasswordComunTest`; en el navegador, `e2e/arranque.spec.ts`. CA15, con `ParametrosMalFormadosHttpTest`; CA16, con `pnpm test:prod`. Nota agregada el 2026-11-28: cita las pruebas que existen y pasan a esa fecha.
+
 **Como:** equipo de desarrollo del proyecto
 **Quiero:** que el sistema tenga usuarios, roles y un administrador inicial desde el primer arranque
 **Para:** que el resto de las HU de autenticación (iniciar, renovar, cerrar sesión y recuperar contraseña) tengan sobre qué funcionar
@@ -56,9 +58,14 @@ Es prerequisito de [HU-INICIAL-Login](HU-INICIAL-Login.md), [HU-INICIAL-Refresh]
 - **CA12:** Dado que una petición se rechaza por falta de permiso (403) o por superar un límite (429), el sistema debe registrarlo sin datos personales.
 - **CA13:** Dado que alguien escribe una ruta de otra forma (codificada) o agrega una cabecera de otro tipo de cliente, ningún límite ni la protección CSRF deben dejar de aplicarse.
 - **CA14:** Dado que la base de datos o Redis no responden a tiempo, el sistema no debe esperar de forma indefinida.
+- **CA15:** Dado una petición cuya consulta no se puede leer, el sistema debe responder 400 con error catalogado, sin registrarlo como un error propio.
+- **CA16:** Dado que se sirve la web en producción, el sistema debe declarar que la web solo carga contenido propio y que otro origen no puede incrustarla ni compartir su ventana.
 
 ## Seguridad
 
+- **Datos sensibles:** correos, hashes de contraseña, la contraseña del administrador inicial, y las sesiones y la bitácora que se guardan.
+- **Quién puede hacerlo:** nadie por la API: el administrador inicial se crea al arrancar, con los datos del entorno. La aplicación usa un rol de base de datos sin privilegios de superusuario (CA07) (OWASP A01).
+- **Abuso previsible:** adivinar la contraseña del administrador (CA04, CA10), saltarse el aislamiento por filas (CA06, CA07), borrar o alterar la bitácora (CA08), sacar secretos o datos personales de los logs (CA11), evadir un límite o la protección CSRF (CA13) agotar el sistema con esperas sin límite (CA14), provocar errores del servidor con consultas mal formadas (CA15) y aprovechar la web desde otro origen (CA16).
 - Comprobar que ningún log ni respuesta contiene la contraseña del administrador (OWASP A09).
 - RLS activo y verificado con un test de integración que corre como `app_runtime`.
 

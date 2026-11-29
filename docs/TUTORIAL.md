@@ -421,7 +421,9 @@ Guíate por `features/usuarios/`.
 
 ### 7.5 Web
 
-En `projects/frontend/src/features/notas/`: `api/`, `components/`, `language/`,
+Antes de nada, escribe la historia y sus unidades, **incluida la de seguridad**,
+y al crear las carpetas registra el módulo en [MODULOS.md](MODULOS.md):
+`pnpm test:scripts` falla si falta. En `projects/frontend/src/features/notas/`: `api/`, `components/`, `language/`,
 `schemas/`, `screens/`, `tests/`, `types/` y un `index.ts` en cada carpeta de
 código (menos `tests/` y `language/`). Después:
 

@@ -31,6 +31,10 @@ Existen `loginSchema` y los tipos de sesión.
 - `projects/frontend/src/features/auth/types/auth.ts`
 - `projects/frontend/src/features/auth/index.ts`
 
+## Seguridad
+
+A05: validación también en cliente (no reemplaza la del backend).
+
 ## Fuera de alcance (no tocar)
 
 - Hooks, pantallas, rutas.
@@ -43,7 +47,3 @@ El schema acepta credenciales válidas y rechaza vacías, correo inválido y con
 ## Validación
 
 1. `pnpm test`: `tests/loginSchema.test.ts` cubre los casos.
-
-## Seguridad
-
-A05: validación también en cliente (no reemplaza la del backend).

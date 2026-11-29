@@ -50,7 +50,7 @@ Depende de [HU-INICIAL-Login](HU-INICIAL-Login.md), [HU-INICIAL-Refresh](HU-INIC
 - **CA03:** Dado un `codigo` de sesión de otro usuario o inexistente, el sistema debe responder 404 y no revelar si existe.
 - **CA04:** Dado "cerrar todas las demás", el sistema debe revocar todas las sesiones activas del usuario excepto la actual, que debe seguir funcionando.
 - **CA05:** Dado el `codigo` de la sesión actual, el sistema debe responder 400 con un error catalogado indicando que use cerrar sesión.
-- **CA06:** Dado un request sin sesión válida responde 401, y un `DELETE` web sin `X-XSRF-TOKEN` válido responde 403.
+- **CA06:** Dado un request sin sesión válida, o un `DELETE` web sin `X-XSRF-TOKEN` válido, el sistema debe responder 401 en el primer caso y 403 en el segundo.
 - **CA07:** Dado el listado, la respuesta no debe incluir el hash del refresh token ni el `id` interno.
 - **CA08:** Dado que la sesión que pide un cierre ya no está activa al momento de ejecutarlo, el sistema debe responder 401 sin cerrar ninguna sesión.
 - **CA09:** Dadas dos sesiones del mismo usuario que intentan cerrarse una a otra al mismo tiempo, exactamente una debe quedar activa.

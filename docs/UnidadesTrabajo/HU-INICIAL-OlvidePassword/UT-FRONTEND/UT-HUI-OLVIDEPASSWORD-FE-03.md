@@ -37,6 +37,10 @@ Existe `ResetPasswordScreen` que lee el token, lo quita de la URL y restablece.
 - `infrastructure/nginx/nginx.conf`
 - `scripts/prod-smoke.mjs`
 
+## Seguridad
+
+A07/A02: token fuera de URL, historial y Referer.
+
 ## Fuera de alcance (no tocar)
 
 - Pedir el enlace (UT 02).
@@ -50,7 +54,3 @@ Abrir el enlace muestra el formulario y la URL ya no contiene el token.
 1. Abrir `/reset-password#token=abc`: la barra queda en `/reset-password` y el botón «atrás» no recupera el token.
 2. Con un token válido, elegir la contraseña actual (error bajo el campo) y luego otra: redirige a login.
 3. `pnpm test:prod`: cabeceras de `/reset-password` y de `/` correctas.
-
-## Seguridad
-
-A07/A02: token fuera de URL, historial y Referer.

@@ -33,6 +33,10 @@ El `AppShell` tiene la acción "Cerrar sesión" para todos los roles.
 - `projects/frontend/src/layouts/admin/AdminLayout.tsx`
 - `projects/frontend/src/layouts/usuario/UsuarioLayout.tsx`
 
+## Seguridad
+
+A01: el cierre depende del backend, no solo de ocultar UI.
+
 ## Fuera de alcance (no tocar)
 
 - Menú de perfil u otras opciones.
@@ -45,7 +49,3 @@ Pulsar "Cerrar sesión" lleva a `/login`.
 
 1. Manual con el stack: al salir `/panel` ya no abre.
 2. `pnpm lint` y `pnpm build` en verde.
-
-## Seguridad
-
-A01: el cierre depende del backend, no solo de ocultar UI.

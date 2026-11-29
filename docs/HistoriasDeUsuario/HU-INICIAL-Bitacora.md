@@ -4,6 +4,8 @@
 | --- | --- | --- | --- | --- |
 | HU-INICIAL-BITACORA | Consultar la bitácora | Media |  | Hecha |
 
+> **Validación:** `BitacoraControllerTest` y `PurgaDuenoSinSuperusuarioTest`; en el navegador, `e2e/administracion.spec.ts`. Nota agregada el 2026-11-28: cita las pruebas que existen y pasan a esa fecha.
+
 **Como:** administrador
 **Quiero:** consultar la bitácora de eventos del sistema con filtros
 **Para:** auditar quién hizo qué y detectar actividad sospechosa
@@ -42,6 +44,9 @@ Depende de [HU-INICIAL-Base](HU-INICIAL-Base.md) (tabla y servicio de registro).
 
 ## Seguridad
 
+- **Datos sensibles:** quién hizo cada acción, su dirección IP y su navegador.
+- **Quién puede hacerlo:** solo `SUPER_ADMIN`, comprobado en el servidor y en la base de datos (CA04) (OWASP A01, API5).
+- **Abuso previsible:** leerla sin permiso (CA04), pedir resultados sin límite (CA01, siempre paginados y con máximo) (API4), enviar filtros mal formados (CA03) y encontrar secretos en el detalle de un evento (CA05) (A09).
 - A09/API4: paginación con máximo, filtros validados, sin exponer datos sensibles. Acceso solo para `SUPER_ADMIN`.
 
 ## Desarrollador

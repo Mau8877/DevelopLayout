@@ -39,6 +39,10 @@ Existen `GET /api/v1/auth/csrf`, `POST /api/v1/auth/login` y `GET /api/v1/auth/m
 - `projects/backend/src/main/java/com/example/backend/security/RateLimitFilter.java`
 - `projects/backend/src/main/resources/application.properties`
 
+## Seguridad
+
+A01/A07/API6: `permitAll` mínimo y justificado, cookies seguras, CSRF activo, rate limit específico.
+
 ## Fuera de alcance (no tocar)
 
 - `/refresh`, `/logout`, `/password/*` (otras HU).
@@ -54,7 +58,3 @@ Con `curl` se obtiene el CSRF, se inicia sesión (cookies seteadas) y se consult
 2. Login con `X-XSRF-TOKEN` → 200 y `Set-Cookie` con `HttpOnly`/`SameSite=Strict`.
 3. `/me` con cookies → 200; sin cookies → 401.
 4. Login con header mobile devuelve tokens en el body y ninguna cookie.
-
-## Seguridad
-
-A01/A07/API6: `permitAll` mínimo y justificado, cookies seguras, CSRF activo, rate limit específico.

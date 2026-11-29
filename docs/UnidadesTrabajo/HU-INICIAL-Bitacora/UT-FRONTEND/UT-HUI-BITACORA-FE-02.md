@@ -30,6 +30,10 @@ Existe la pantalla con tabla filtrable y paginada.
 - `projects/frontend/src/routes/_authenticated/_admin/bitacora.tsx`
 - `projects/frontend/src/layouts/admin/adminNavItems.ts`
 
+## Seguridad
+
+A05: el detalle se muestra como texto.
+
 ## Fuera de alcance (no tocar)
 
 - Mobile (el panel de administración es web).
@@ -42,7 +46,3 @@ El admin filtra y pagina la bitácora sin recargar.
 ## Validación
 
 1. Manual con admin; `pnpm lint` y `pnpm build` en verde.
-
-## Seguridad
-
-A05: el detalle se muestra como texto.

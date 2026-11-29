@@ -48,11 +48,11 @@ plantilla: un proyecto que vaya a publicar en iOS tiene que comprobarlo (P-06).
 
 | Qué | Resultado |
 | --- | --- |
-| `./mvnw test` (con Postgres y Redis reales) | 469 pruebas, 0 fallos, 0 omitidas |
+| `./mvnw test` (con Postgres y Redis reales) | 473 pruebas, 0 fallos, 0 omitidas |
 | Web: `pnpm test`, `pnpm lint`, `pnpm build` | 294 pruebas; lint y compilación sin errores |
 | `pnpm test:e2e` (Chromium) | 31 pruebas |
 | `flutter test`, `flutter analyze` | 108 pruebas; sin avisos |
-| `pnpm test:scripts` | 189 pruebas en Windows; 197 en Linux (Node 22), sin omitidas |
+| `pnpm test:scripts` | 208 pruebas en Windows; 216 en Linux (Node 22), sin omitidas |
 | `pnpm test:prod` (stack de producción desechable) | 57 comprobaciones |
 | `promtool test rules` | Las 6 reglas con sus casos |
 | Alerta real (Prometheus, Alertmanager y Mailpit desechables) | El correo de `BackendSinResponder` llegó al destino |
@@ -108,12 +108,12 @@ recuperaciones. Esa protección de nginx no se probó con rutas codificadas.
 
 | Id | Categoría | Estado | Evidencia y límites |
 | --- | --- | --- | --- |
-| A01 | Control de acceso (incluye SSRF) | Cumple | `MatrizDeAccesoTest` recorre **todas** las rutas registradas (falla si aparece una sin declarar): 401 sin sesión o con token inventado, 403 con rol de usuario y 403 sin token CSRF; ningún endpoint de gestión del framework expuesto. Datos ajenos: `Rls*Test`, `MisSesionesControllerTest`. Sin peticiones salientes: `codigo-seguro.test.mjs` |
+| A01 | Control de acceso (incluye SSRF) | Cumple | `MatrizDeAccesoTest` recorre **todas** las rutas registradas (falla si aparece una sin declarar): 401 sin sesión o con token inventado, 403 con rol de usuario y 403 sin token CSRF; ningún endpoint de gestión del framework expuesto. Toda tabla, también las que se agreguen, con RLS forzado y políticas (`SeguridadDelEsquemaTest`). Datos ajenos: `Rls*Test`, `MisSesionesControllerTest`. Sin peticiones salientes: `codigo-seguro.test.mjs` |
 | A02 | Configuración insegura | Cumple | `ControlesDeSeguridadTest` con la configuración base (sin Swagger, `/health` sin detalle, errores sin trazas, cabeceras); `pnpm test:prod` (solo publica el proxy, rutas internas ocultas, cabeceras); `compose-seguridad.test.mjs`; ZAP. En desarrollo MinIO usa `latest` (excepción documentada) |
 | A03 | Cadena de suministro | Cumple | Lockfiles y `--frozen-lockfile`; acciones por SHA (`ci-seguridad.test.mjs`); huella de Maven; Trivy y `pnpm audit` sin hallazgos; `pnpm audit:build` sin hallazgos altos o críticos en lo que se entrega ni en los plugins de Maven que se ejecutan; Dependabot. **Límites:** quedan hallazgos en herramientas de Android y en plugins de Maven que no se ejecutan (P-11); `pnpm audit:build` no corre en el CI |
 | A04 | Fallos criptográficos | Cumple | BCrypt y cookies `HttpOnly`, `Secure`, `SameSite=Strict` (`ControlesDeSeguridadTest`); claves cortas, repetidas o de ejemplo impiden arrancar (`JwtServiceTest`, `RefreshTokensTest`); sin azar predecible ni algoritmos débiles (`codigo-seguro.test.mjs`); HTTPS, redirección y HSTS (`pnpm test:prod`, con un certificado de prueba). TLS 1.2/1.3 y STARTTLS se revisaron en la configuración, sin un certificado ni un SMTP reales |
 | A05 | Inyección | Cumple | Textos hostiles en las búsquedas no cambian la consulta (`ControlesDeSeguridadTest`); sin SQL armado con variables, HTML insertado ni ejecución de texto (`codigo-seguro.test.mjs`); ZAP activo sin fallos. Todavía no hay reportes |
-| A06 | Diseño inseguro | Cumple | Cada historia tiene su sección de Seguridad y cada historia nueva cierra con una [UT de seguridad](../../.claude/rules/UNIDADES_DE_TRABAJO.md#toda-hu-termina-con-una-ut-de-seguridad) (`ut-seguridad.test.mjs`). Las iniciales anteriores a esa regla las cubre este informe |
+| A06 | Diseño inseguro | Cumple | Cada historia tiene su sección de Seguridad y cada historia nueva cierra con una [UT de seguridad](../../.claude/rules/UNIDADES_DE_TRABAJO.md#toda-hu-termina-con-una-ut-de-seguridad) (`ut-seguridad.test.mjs`). Las iniciales anteriores a esa regla, una lista cerrada, las cubre este informe. Una historia en marcha sin su unidad de seguridad, un módulo sin historia o una evidencia que cita una prueba inexistente hacen fallar las pruebas (`cobertura.test.mjs`, `redaccion.test.mjs`); que la evidencia compruebe lo que dice se revisa a mano |
 | A07 | Autenticación | **Parcial** | Límites de intentos (`LoginAttemptServiceTest`, `AuthAbusoTest`), rotación y reutilización (`AuthRefreshTest`), cierre inmediato (`AuthLogoutTest`, `pnpm test:prod`), contraseñas comunes (`PasswordComunTest`), recuperación sin enumeración (`AuthPasswordResetTest`). **Falta:** doble factor (P-01) |
 | A08 | Integridad de software y datos | Cumple | Sin deserialización no confiable ni scripts de terceros (`codigo-seguro.test.mjs`); CI en cada Pull Request; descargas fijadas (A03) |
 | A09 | Registro y alertas | Cumple | Bitácora de solo inserción (`BitacoraControllerTest`, `Rls*Test`); eventos sin secretos ni datos personales (`SecretosEnLogsTest`, `EventosDeSeguridadEnLogsTest`); alertas por correo (ver la ejecución de la evidencia). **Límites:** sin vigilancia externa al servidor y sin contar los 429 de nginx (P-10) |

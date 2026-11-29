@@ -27,6 +27,10 @@ Tests de `logout`.
 
 - `projects/mobile/test/features/auth/logout_test.dart`
 
+## Seguridad
+
+Cubre CA03 y CA04.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Pasan.
 ## Validación
 
 1. `flutter test` en verde.
-
-## Seguridad
-
-Cubre CA03 y CA04.

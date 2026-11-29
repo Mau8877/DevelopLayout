@@ -17,6 +17,20 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 - `RlsContext.usarAdmin()` ya existe (lo crea HU-INICIAL-SesionesAdmin, que va antes).
 - Instancia única: la tarea programada no usa bloqueo distribuido.
 
+## Seguridad
+
+- Solo `SUPER_ADMIN`, con `@PreAuthorize` y una política de lectura en la base.
+- Siempre paginada, con máximo 100; los filtros se validan.
+- La purga no le da a la aplicación permiso de borrado.
+
+## Contrato de datos / recurso HTTP
+
+| Método | Ruta | Respuesta |
+| --- | --- | --- |
+| `GET` | `/api/v1/audit-log` | Lista paginada de eventos |
+
+Rutas actuales; la línea «Recurso» de arriba es la de cuando se escribió la unidad, antes de [HU-INICIAL-Convenciones](../../../HistoriasDeUsuario/HU-INICIAL-Convenciones.md).
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

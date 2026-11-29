@@ -29,6 +29,9 @@ Depende de [HU-INICIAL-Login](HU-INICIAL-Login.md).
 
 ## Seguridad
 
+- **Datos sensibles:** los tokens de la sesión que se cierra.
+- **Quién puede hacerlo:** quien presenta el token de renovación de esa sesión; en la web, además, con la protección CSRF (CA06).
+- **Abuso previsible:** seguir usando una sesión cerrada (CA05, CA07), cerrar la sesión de otra persona desde otro sitio (CA06) y quedarse con la sesión local abierta si el servidor no responde (CA04).
 - El access token de una sesión revocada se rechaza al instante gracias a la lista de revocadas en Redis (si Redis falla, se deniega).
 
 ## Desarrollador

@@ -14,6 +14,13 @@ Leer las rules de [`frontend/`](../../../../.claude/rules/frontend/) y [`SEGURID
 - El token vive solo en memoria: se quita de la URL y no entra en cachés, almacenamiento ni logs.
 - Mensajes uniformes: la web nunca dice si el correo existe.
 
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `POST /api/v1/auth/password/forgot`
+- `POST /api/v1/auth/password/reset`
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

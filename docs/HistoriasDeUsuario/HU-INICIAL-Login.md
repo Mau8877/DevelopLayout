@@ -4,6 +4,8 @@
 | --- | --- | --- | --- | --- |
 | HU-INICIAL-LOGIN | Iniciar sesión | Alta |  | Hecha |
 
+> **Validación:** `AuthControllerTest` y `LoginAttemptServiceTest`; en el navegador, `e2e/sesiones.spec.ts`; en la app, sus pruebas automáticas y la prueba manual en un teléfono Android. CA16, con `AuthCsrfCookieTest` y `pnpm test:prod`. Nota agregada el 2026-11-28: cita las pruebas que existen y pasan a esa fecha.
+
 **Como:** usuario registrado (web o mobile)
 **Quiero:** iniciar sesión con mi correo y contraseña
 **Para:** acceder a las funciones del sistema según mis roles
@@ -62,9 +64,13 @@ Depende de [HU-INICIAL-Base](HU-INICIAL-Base.md).
 - **CA13:** Dado que llegan muchos intentos simultáneos contra una cuenta desde un origen, el sistema debe evaluar como máximo 5 contraseñas.
 - **CA14:** Dado que la cuenta alcanza el tope de fallos sumando todos los orígenes, el sistema debe responder 423 a cualquier origen y registrar el bloqueo con alcance `cuenta`.
 - **CA15:** Dado que llegan más logins simultáneos que conexiones tiene el pool, el sistema debe responderlos sin errores 500.
+- **CA16:** Dado que el sistema entrega la cookie de protección CSRF, debe marcarla para que no viaje desde otro sitio y, en producción, que solo viaje cifrada.
 
 ## Seguridad
 
+- **Datos sensibles:** correo, contraseña y los tokens de la sesión.
+- **Quién puede hacerlo:** cualquiera puede intentarlo, sin sesión; solo entra quien conoce la contraseña de una cuenta activa (CA01, CA04).
+- **Abuso previsible:** probar contraseñas, también en paralelo o desde muchas direcciones (CA03, CA13, CA14); averiguar qué cuentas existen (CA02, CA10) (A07); robar un token desde la página (CA06); forzar el inicio desde otro sitio (CA09, CA16), y agotar las conexiones (CA15).
 - No se registran contraseñas ni tokens (OWASP A09). Respuesta uniforme anti-enumeración (A07). Contraseñas comparadas con BCrypt.
 
 ## Desarrollador

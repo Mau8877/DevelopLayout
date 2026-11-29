@@ -37,6 +37,10 @@ Hoy Spring crea sesiones y responde 403 vacío; la API necesita responder siempr
 - `docs/errors/auth/ERRORES_AUTH.md`
 - `docs/errors/README.md`
 
+## Seguridad
+
+A01/A02/A10: falla cerrada, sin sesiones de servidor, sin detalles internos en el error.
+
 ## Fuera de alcance (no tocar)
 
 - Filtro JWT (UT-HUI-LOGIN-BE-06).
@@ -52,7 +56,3 @@ Una request sin credenciales a un endpoint privado responde 401 con sobre JSON, 
 1. `curl -i http://localhost:8080/api/v1/x` devuelve 401 con `status:"failed"` y `error:"ERR_AUTH_07"`, sin `Set-Cookie: JSESSIONID`.
 2. Un `POST` web sin `X-XSRF-TOKEN` a un endpoint privado devuelve 403 con `ERR_AUTH_08`.
 3. `./mvnw test` pasa.
-
-## Seguridad
-
-A01/A02/A10: falla cerrada, sin sesiones de servidor, sin detalles internos en el error.

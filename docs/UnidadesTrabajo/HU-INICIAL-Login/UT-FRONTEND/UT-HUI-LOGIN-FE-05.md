@@ -36,6 +36,10 @@ Las rutas privadas no deben mostrarse sin sesión; la autorización real es del 
 - `projects/frontend/src/components/ui/error-state.tsx`
 - `projects/frontend/src/main.tsx`
 
+## Seguridad
+
+A01: el guard es de UX; el backend autoriza cada request.
+
 ## Fuera de alcance (no tocar)
 
 - Ocultar botones como control de seguridad.
@@ -49,7 +53,3 @@ Una ruta privada sin sesión lleva a `/login`; con sesión carga.
 
 1. Sin cookies, `/panel` redirige a `/login`; tras login abre `/panel`; recargar mantiene la sesión.
 2. `pnpm test`: guard con sesión mockeada.
-
-## Seguridad
-
-A01: el guard es de UX; el backend autoriza cada request.

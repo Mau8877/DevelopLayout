@@ -27,6 +27,10 @@ Tests.
 
 - `projects/frontend/src/features/auth/tests/SesionesAdminScreen.test.tsx`
 
+## Seguridad
+
+Cubre CA01 y CA03.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Pasan.
 ## Validación
 
 1. `pnpm test` en verde.
-
-## Seguridad
-
-Cubre CA01 y CA03.

@@ -45,6 +45,10 @@ Un administrador debe poder cortar el acceso de una cuenta comprometida.
 - `projects/backend/src/main/java/com/example/backend/features/auth/repository/SesionRepository.java`
 - `docs/seguridad/RLS_EXCEPCIONES.md`
 
+## Seguridad
+
+A01/API5: BFLA por rol en el service, RLS con contexto de admin controlado.
+
 ## Fuera de alcance (no tocar)
 
 - Endpoints (UT 02).
@@ -57,7 +61,3 @@ Un admin lista y cierra sesiones ajenas; un usuario sin rol recibe acceso denega
 ## Validación
 
 1. Test: con rol `USUARIO` lanza `AccessDeniedException`; con `SUPER_ADMIN` revoca y la clave `auth:revoked:{sid}` aparece; el evento guarda actor y afectado.
-
-## Seguridad
-
-A01/API5: BFLA por rol en el service, RLS con contexto de admin controlado.

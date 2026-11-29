@@ -37,6 +37,10 @@ Existe `GET /api/v1/bitacora` paginado y filtrable, solo para `SUPER_ADMIN`.
 - `docs/errors/bitacora/ERRORES_BITACORA.md`
 - `docs/errors/README.md`
 
+## Seguridad
+
+A09/API4/API5: solo `SUPER_ADMIN`, paginación acotada, filtros validados.
+
 ## Fuera de alcance (no tocar)
 
 - Purga (UT 02).
@@ -50,7 +54,3 @@ Un admin consulta eventos con filtros; un usuario normal recibe 403.
 
 1. `curl` con admin: lista paginada descendente; filtros por acción y fechas; `desde > hasta` → 400 `ERR_BIT_01`; con usuario normal → 403.
 2. La respuesta no incluye `id`.
-
-## Seguridad
-
-A09/API4/API5: solo `SUPER_ADMIN`, paginación acotada, filtros validados.

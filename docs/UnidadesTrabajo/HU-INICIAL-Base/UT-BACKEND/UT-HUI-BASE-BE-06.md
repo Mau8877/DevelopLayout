@@ -30,6 +30,10 @@ Existe `BitacoraService` que inserta eventos sanitizados con actor, IP y user ag
 
 - `projects/backend/src/main/java/com/example/backend/common/bitacora/BitacoraService.java`
 
+## Seguridad
+
+A09: auditoría sin secretos, de solo inserción, sin perder eventos de fallo.
+
 ## Fuera de alcance (no tocar)
 
 - Acciones concretas de auth (las define cada HU).
@@ -45,7 +49,3 @@ Un servicio llama a `registrar` y queda una fila en `bitacora` con los datos cor
 1. Test de integración (Testcontainers, rol `app_runtime`): `registrar` inserta una fila con actor, IP y user agent.
 2. Test: `detalle` con la clave `password` lanza excepción y no inserta.
 3. Test: operación que hace rollback tras `registrarEnTransaccionPropia` conserva el evento y tras `registrar` no.
-
-## Seguridad
-
-A09: auditoría sin secretos, de solo inserción, sin perder eventos de fallo.

@@ -29,6 +29,10 @@ Hay tests de `LoginScreen` y del guard.
 - `projects/frontend/src/features/auth/tests/LoginScreen.test.tsx`
 - `projects/frontend/src/features/auth/tests/authGuard.test.ts`
 
+## Seguridad
+
+Cubre CA05, CA07 y CA08 del lado cliente.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -40,7 +44,3 @@ Todos los tests pasan.
 ## Validación
 
 1. `pnpm test` y `pnpm lint` en verde.
-
-## Seguridad
-
-Cubre CA05, CA07 y CA08 del lado cliente.

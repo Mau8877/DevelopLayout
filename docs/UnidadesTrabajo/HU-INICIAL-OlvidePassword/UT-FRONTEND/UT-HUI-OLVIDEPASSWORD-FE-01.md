@@ -35,6 +35,10 @@ Existen los schemas y los hooks `useForgotPassword` y `useResetPassword`.
 - `projects/frontend/src/features/auth/api/useResetPassword.ts`
 - `projects/frontend/src/shared/api/schema.d.ts` (generado)
 
+## Seguridad
+
+A05: validación en cliente; token solo por body.
+
 ## Fuera de alcance (no tocar)
 
 - Pantallas y rutas.
@@ -47,7 +51,3 @@ Los schemas validan y los hooks llaman a los endpoints.
 
 1. `pnpm test`: schemas (7 caracteres y más de 72 bytes fallan, sin otras reglas) y hooks con `apiClient` simulado, incluido que la sesión queda en `null` tras restablecer.
 2. `pnpm lint` y `pnpm build` en verde.
-
-## Seguridad
-
-A05: validación en cliente; token solo por body.

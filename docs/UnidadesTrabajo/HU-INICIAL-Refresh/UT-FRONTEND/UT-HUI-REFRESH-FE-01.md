@@ -36,6 +36,10 @@ Si varias peticiones fallan a la vez por token vencido, solo debe haber un refre
 - `projects/frontend/src/features/auth/index.ts`
 - `projects/frontend/src/main.tsx`
 
+## Seguridad
+
+A07: no hay bucles de reintento.
+
 ## Fuera de alcance (no tocar)
 
 - Pantallas o hooks de auth.
@@ -49,7 +53,3 @@ Varios 401 simultáneos producen un solo `POST /auth/refresh`.
 
 1. Test: 3 requests en paralelo con 401 → 1 refresh y 3 reintentos.
 2. Test: refresh 401 → sesión limpia y redirect a `/login`; fallo de red o 500 → sesión intacta.
-
-## Seguridad
-
-A07: no hay bucles de reintento.

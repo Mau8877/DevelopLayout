@@ -16,6 +16,16 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 - Tablas en singular y en español (`usuario`, `rol`, `usuario_rol`, `sesion`, `bitacora`); schemas en inglés. Las FK entre schemas se hacen por `codigo` (UUID), nunca por `id`; dentro de `authentication` las FK usan `id` (`usuario_id`, `rol_id`). Ver [PERSISTENCIA_BD_BACKEND.md](../../../../.claude/rules/backend/PERSISTENCIA_BD_BACKEND.md).
 - `sesion` guarda `usuario_id` y `usuario_codigo` (este último solo para que RLS compare con `app.current_user` sin subconsulta); la FK compuesta `(usuario_id, usuario_codigo)` hacia `usuario` garantiza que coincidan.
 
+## Seguridad
+
+- Sin endpoints. La aplicación corre como `app_runtime`, sin superusuario y con RLS forzado.
+- El administrador inicial sale del entorno; su contraseña no se registra.
+- La bitácora es de solo inserción para la aplicación.
+
+## Contrato de datos / recurso HTTP
+
+Sin contrato HTTP. El esquema `authentication` está en [BASE_DE_DATOS.mermaid](../../../BASE_DE_DATOS.mermaid).
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |
@@ -26,6 +36,8 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 | [UT-HUI-BASE-BE-04](./UT-HUI-BASE-BE-04.md) | Administrador inicial en el primer arranque | UT-HUI-BASE-BE-03 |
 | [UT-HUI-BASE-BE-06](./UT-HUI-BASE-BE-06.md) | BitacoraService: punto único para registrar eventos | UT-HUI-BASE-BE-03 |
 | [UT-HUI-BASE-BE-05](./UT-HUI-BASE-BE-05.md) | Test de integración de RLS como app_runtime | UT-HUI-BASE-BE-02, UT-HUI-BASE-BE-04, UT-HUI-BASE-BE-06 |
+| [UT-HUI-BASE-BE-07](./UT-HUI-BASE-BE-07.md) | Una consulta mal formada responde 400 | — |
+| [UT-HUI-BASE-BE-08](./UT-HUI-BASE-BE-08.md) | La web declara su aislamiento entre orígenes | — |
 
 **Cadena:** 01 → 02, 03 → 04, 06 → 05 (el test de RLS 05 se ejecuta al final, después de 02, 04 y 06).
 
@@ -42,6 +54,8 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 | CA07 | Conexión con app_runtime | 02 |
 | CA08 | `bitacora` de solo inserción | 01, 02, 05 |
 | CA09 | `BitacoraService.registrar` | 06 |
+| CA15 | Consulta mal formada | 07 |
+| CA16 | Aislamiento de la web | 08 |
 
 ## Follow-ups (no se implementan en estas UT)
 
