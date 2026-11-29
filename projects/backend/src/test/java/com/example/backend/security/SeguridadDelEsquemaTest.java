@@ -47,7 +47,8 @@ class SeguridadDelEsquemaTest extends PostgresRuntimeIntegrationTest {
     @Test
     void ningunaTablaDeNegocioViveEnPublic() {
         assertThat(dueno().queryForList(TABLAS + "AND n.nspname = 'public'", String.class))
-                .containsOnly("public.flyway_schema_history", "public.system_metadata");
+                // La de ejemplo puede no estar: un proyecto nuevo puede borrar su migración.
+                .isSubsetOf("public.flyway_schema_history", "public.system_metadata");
     }
 
     @Test
