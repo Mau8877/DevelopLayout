@@ -88,6 +88,13 @@ export function hallazgos(informe) {
 
 export const clave = (h) => `${h.paquete} ${h.id}`;
 
+/** Sin el hallazgo de la librería de control, un «sin hallazgos» no valdría nada. */
+export function exigirControl(lista) {
+  if (!lista.some((h) => GRAVES.includes(h.severidad))) {
+    throw new Error('el control no apareció: el análisis no está funcionando');
+  }
+}
+
 /**
  * Separa lo que hace fallar de lo que solo se informa.
  * `grupos`: { app, deps, android, maven } con hallazgos; `arbol`: el de `plugins()`.
@@ -167,9 +174,7 @@ function main(argumentos) {
   try {
     const { grupos, arbol } = recoger(raiz, trabajo, conAndroid);
     console.log('· Trivy');
-    if (!analizar(trabajo, 'control', [CONTROL]).some((h) => GRAVES.includes(h.severidad))) {
-      throw new Error('el control no apareció: el análisis no está funcionando');
-    }
+    exigirControl(analizar(trabajo, 'control', [CONTROL]));
     const resultados = {};
     for (const [nombre, lista] of Object.entries(grupos)) {
       resultados[nombre] = lista.length ? analizar(trabajo, nombre, lista) : [];

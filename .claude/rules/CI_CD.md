@@ -213,7 +213,9 @@ el workflow no se fusione sin haberse probado; `backend` también con `infrastru
 porque un test verifica `redis.conf`; `scripts` también con
 `docker-compose*.yml` y los `Dockerfile` de nginx, que
 `compose-seguridad.test.mjs` revisa; con `docs/UnidadesTrabajo/**`, por la prueba
-de la UT de seguridad; y con cualquier cambio en `projects/` o
+de la UT de seguridad; con `docs/HistoriasDeUsuario/**` y las unidades, por la prueba
+de redacción; y con cualquier cambio
+en `projects/` o
 `infrastructure/`, porque `init-project.test.mjs` recorre la plantilla entera).
 Esto es deliberado por dos razones:
 

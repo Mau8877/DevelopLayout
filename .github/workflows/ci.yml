@@ -59,6 +59,9 @@ jobs:
               - 'package.json'
               # Una prueba exige la UT de seguridad en cada historia.
               - 'docs/UnidadesTrabajo/**'
+              - 'docs/HistoriasDeUsuario/**'
+              - 'docs/MODULOS.md'
+              - 'docs/errors/**'
               # Una prueba recorre la plantilla entera (project:init).
               - 'projects/**'
               - 'infrastructure/**'

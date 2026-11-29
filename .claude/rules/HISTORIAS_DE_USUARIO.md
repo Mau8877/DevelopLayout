@@ -37,7 +37,7 @@ formato de esta rule aplica igual.
 
 Orden de implementación: `Base` → `Login` → `Refresh` → `Logout` →
 `OlvidePassword` → `SesionesAdmin` → `Bitacora` → `Sesiones` → `Usuarios` →
-`Roles` → `Convenciones` → `Idiomas` → `PruebasNavegador` → `CambiarPassword` → `Carga` → `Endurecimiento`. Cada una puede suponer ya implementadas las anteriores.
+`Roles` → `Convenciones` → `Idiomas` → `PruebasNavegador` → `CambiarPassword` → `Carga` → `Alertas` → `Suministro` → `Configuracion` → `PublicacionMovil` → `PantallaProtegida`. Cada una puede suponer ya implementadas las anteriores.
 
 ## Granularidad: una HU, un flujo
 
@@ -127,6 +127,12 @@ del archivo** — no se deja vacía "por si acaso".}
 ```
 
 ## Reglas de contenido
+
+- `scripts/documentacion/redaccion.test.mjs` comprueba el **formato** de las
+  historias, las unidades, sus índices y la tabla de cada verificación de
+  seguridad; corre con `pnpm test:scripts` y en el CI. No puede comprobar el
+  contenido: que haya **un solo flujo**, que no se cuelen detalles técnicos y que
+  la evidencia sea cierta se revisa a mano.
 
 - **`Como/Quiero/Para`** es obligatorio y siempre en esa forma exacta —
   no se reemplaza por prosa libre.

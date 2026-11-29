@@ -73,7 +73,9 @@ docs/UnidadesTrabajo/HU{NN} - {Nombre corto}/UT-SEGURIDAD/
   Lo que no corresponda se marca `No aplica` con su motivo.
 - `scripts/seguridad/ut-seguridad.test.mjs` falla si una carpeta
   `HU{NN} - ...` no la tiene.
-- Las `HU-INICIAL-*` son anteriores a esta regla: su verificación es
+- Las `HU-INICIAL-*` anteriores a esta regla son una **lista cerrada** (en
+  `cobertura.test.mjs`); toda historia posterior, también una inicial, la lleva.
+  La verificación de las anteriores es
   [docs/seguridad/AUDITORIA_OWASP.md](../../docs/seguridad/AUDITORIA_OWASP.md).
   Una UT nueva que cambie una de ellas incluye su propia comprobación.
 
@@ -284,6 +286,41 @@ que no. Ver la regla estricta de abajo.}
    con su resultado esperado.}
 2. ...
 ```
+
+## Control automático del formato
+
+`scripts/documentacion/redaccion.test.mjs` falla si una unidad no tiene sus
+secciones en este orden, si a un índice le falta una sección o una unidad, o si
+una verificación de seguridad deja cerrar una historia con un `No cumple`, o con
+un `No verificado` sin riesgo aceptado con nombre y fecha («Riesgo aceptado por
+{nombre} el {AAAA-MM-DD}»).
+
+## Qué se comprueba solo y qué no
+
+| Regla | Lo hace fallar |
+| --- | --- |
+| Historia en marcha o hecha sin UT de seguridad | `scripts/documentacion/cobertura.test.mjs` |
+| Módulo `features/` sin historia en `docs/MODULOS.md` | `cobertura.test.mjs` |
+| Tabla de seguridad sin las filas de API Security (con backend) o de MASVS (con mobile), o un `Cumple` que no cita nada | `cobertura.test.mjs` |
+| Evidencia que cita una prueba inexistente o una clase sin pruebas | `redaccion.test.mjs` |
+| Código de error sin documentar | `cobertura.test.mjs` |
+| Endpoint sin declarar quién puede usarlo, o que no responde 401, 403 y CSRF como se declaró | `MatrizDeAccesoTest` |
+| Tabla sin RLS forzado y con políticas, tabla de negocio en `public`, o `app_runtime` con más poder | `SeguridadDelEsquemaTest` |
+| Peticiones salientes, deserialización, SQL armado con variables, HTML insertado, tokens en el navegador, permisos de la app | `codigo-seguro.test.mjs` |
+| `record` con secretos sin ocultar | `RecordsConDatosSensiblesTest` |
+| Textos fijos o sin traducir | Las pruebas de idiomas de cada capa y ESLint |
+| Contrato de la API desactualizado | `OpenApiContractTest` y el CI |
+
+**Esto se revisa a mano**, y ninguna prueba en verde lo da por bueno:
+
+- Que la historia tenga **un solo flujo** y se haya escrito antes que el código.
+- Que cada evidencia **compruebe de verdad** lo que dice, y que se haya corrido.
+- La propiedad de los datos de un endpoint nuevo: el 404 o 403 sobre algo ajeno
+  (`MatrizDeAccesoTest` no puede saber de quién es cada dato). Y que las políticas
+  de RLS aíslen de verdad: existir no basta.
+- Los límites de un flujo sensible nuevo y qué se registra en logs y bitácora.
+- La contraseña nueva en un flujo nuevo (`@PasswordNoComun`).
+- Mobile en un dispositivo.
 
 ## Reglas estrictas
 

@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { clave, dependenciasDeMaven, evaluar, hallazgos, plugins, sbom } from './dependencias-build.mjs';
+import { clave, dependenciasDeMaven, evaluar, exigirControl, hallazgos, plugins, sbom } from './dependencias-build.mjs';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -69,6 +69,12 @@ describe('qué hace fallar la revisión', () => {
 
     assert.deepEqual(r.bloqueantes.map((h) => h.id), ['CVE-2']);
     assert.deepEqual(r.sobran, ['x:y:1 CVE-9']);
+  });
+
+  it('que el análisis no encuentre su caso de control', () => {
+    assert.throws(() => exigirControl([]), /el control no apareció/);
+    assert.throws(() => exigirControl([hallazgo('a:b:1', 'LOW')]), /el control no apareció/);
+    assert.doesNotThrow(() => exigirControl([hallazgo('a:b:1', 'CRITICAL')]));
   });
 
   it('lo medio y lo bajo no', () => {

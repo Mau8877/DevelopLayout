@@ -29,6 +29,7 @@ Por tema, con cada script junto a su prueba:
 | `api/` | `openapi-sync` |
 | `e2e/` | Pruebas de navegador, incluida la de interrupción |
 | `produccion/` | `prod-smoke` |
+| `documentacion/` | Formato de historias y unidades, evidencia citada, y que ningún módulo, historia o código de error quede sin su revisión |
 | `seguridad/` | Pruebas que vigilan el CI, los compose, las rutas de los scripts y la UT de seguridad de cada historia |
 | `dependencias/` | `update-deps` para Windows y para Linux/macOS |
 

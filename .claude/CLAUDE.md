@@ -105,17 +105,31 @@ la plantilla está en [docs/TUTORIAL.md](../docs/TUTORIAL.md).
 
 ## Cómo se agrega una función
 
+**Obligatorio y en este orden, para toda función o módulo nuevo, aunque quien lo
+pida no mencione la seguridad.** Antes de la primera línea de código se escriben
+la historia y sus unidades, **incluida la de seguridad**, con su tabla OWASP en
+`No verificado`. La documentación no se escribe después; si ya se programó sin
+ella, se dice y se anota en la ficha. Al terminar, cada fila de la tabla pasa a
+`Cumple` solo con una evidencia que se haya ejecutado de verdad: nunca se cita una
+prueba que no existe, que no se corrió o que no comprueba eso.
+
 1. Historia de Usuario con sus criterios
    ([HISTORIAS_DE_USUARIO.md](rules/HISTORIAS_DE_USUARIO.md)).
 2. Unidades de Trabajo por capa
    ([UNIDADES_DE_TRABAJO.md](rules/UNIDADES_DE_TRABAJO.md)).
 3. Código con sus pruebas, incluido el caso de acceso **denegado**.
 4. La **UT de seguridad** de la historia, siempre y al final: comprueba con
-   evidencia que todo lo implementado cumple los tres estándares OWASP.
+   evidencia que todo lo implementado cumple los tres estándares OWASP. Un módulo
+   nuevo se registra además en [docs/MODULOS.md](../docs/MODULOS.md).
 5. En el mismo cambio, lo que corresponda de la tabla de abajo.
+
+Antes de dar el trabajo por terminado se corre `pnpm test:scripts` y las pruebas
+de cada capa tocada. Qué falla solo y qué hay que revisar a mano está en
+[UNIDADES_DE_TRABAJO.md](rules/UNIDADES_DE_TRABAJO.md#qué-se-comprueba-solo-y-qué-no).
 
 | Si cambia... | Se actualiza también |
 | --- | --- |
+| Un módulo `features/` nuevo | `docs/MODULOS.md` |
 | Un endpoint o un DTO | `pnpm openapi:sync` y `pnpm openapi:types` |
 | La base (migración nueva, nunca una ya aplicada) | `docs/BASE_DE_DATOS.mermaid` |
 | Un código de error | `docs/errors/` |
