@@ -43,6 +43,10 @@ Existe `POST /api/v1/auth/refresh` que entrega nuevos tokens.
 - `projects/backend/src/test/java/com/example/backend/security/RateLimitFilterTest.java`
 - `docs/api/openapi.json` y `projects/frontend/src/shared/api/schema.d.ts` (contrato)
 
+## Seguridad
+
+A07/API6: `permitAll` justificado, CSRF activo, límite propio.
+
 ## Fuera de alcance (no tocar)
 
 - Logout.
@@ -57,7 +61,3 @@ Con la cookie de refresh y el CSRF, `POST /refresh` devuelve nuevas cookies; con
 1. `curl -b jar -H "X-XSRF-TOKEN: ..." -X POST /api/v1/auth/refresh` → 200 y nuevas cookies; repetir con la cookie anterior → 401.
 2. Sin `X-XSRF-TOKEN` → 403.
 3. Con header mobile y body válido → tokens en el body.
-
-## Seguridad
-
-A07/API6: `permitAll` justificado, CSRF activo, límite propio.

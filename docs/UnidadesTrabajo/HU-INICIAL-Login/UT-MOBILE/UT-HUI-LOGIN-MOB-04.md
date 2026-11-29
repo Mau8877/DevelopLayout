@@ -28,6 +28,10 @@ Existe `authProvider` (`AsyncNotifier`) con el usuario de la sesión.
 
 - `projects/mobile/lib/features/auth/providers/auth_provider.dart`
 
+## Seguridad
+
+MASVS-AUTH: la sesión se valida contra el backend.
+
 ## Fuera de alcance (no tocar)
 
 - Pantallas, router, logout.
@@ -39,7 +43,3 @@ El estado refleja sesión activa o ausente.
 ## Validación
 
 1. Test con `ProviderContainer` y service falso: login exitoso y fallido, arranque con y sin token.
-
-## Seguridad
-
-MASVS-AUTH: la sesión se valida contra el backend.

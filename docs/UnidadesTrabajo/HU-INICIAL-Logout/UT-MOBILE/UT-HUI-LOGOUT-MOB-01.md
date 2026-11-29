@@ -28,6 +28,10 @@ Al salir hay que borrar los tokens del dispositivo.
 - `projects/mobile/lib/features/auth/services/auth_service.dart`
 - `projects/mobile/lib/features/auth/providers/auth_provider.dart`
 
+## Seguridad
+
+MASVS-STORAGE: borrado seguro de credenciales.
+
 ## Fuera de alcance (no tocar)
 
 - Botón en la interfaz (UT 02).
@@ -39,7 +43,3 @@ Tras `logout()` no quedan tokens guardados.
 ## Validación
 
 1. Test con Dio falso: logout con y sin red deja el storage vacío.
-
-## Seguridad
-
-MASVS-STORAGE: borrado seguro de credenciales.

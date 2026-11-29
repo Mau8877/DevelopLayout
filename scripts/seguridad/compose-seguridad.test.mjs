@@ -54,6 +54,14 @@ describe('endurecimiento de MinIO', () => {
   });
 });
 
+describe('imágenes propias de producción', () => {
+  for (const nombre of ['proxy', 'frontend', 'backend']) {
+    it(`${nombre}: exige una versión, sin caer en \`latest\``, () => {
+      assert.match(servicio('docker-compose.prod.yml', nombre), /^ {4}image: [\w-]+:\$\{APP_VERSION:\?[^}]+\}$/m);
+    });
+  }
+});
+
 describe('imágenes de nginx en producción', () => {
   const minimo = (ruta) => /'nginx>=([\d.]+)'/.exec(readFileSync(join(raiz, ruta), 'utf8'))?.[1];
 

@@ -27,6 +27,10 @@ Tests del interceptor.
 
 - `projects/frontend/src/store/apiClient.refresh.test.ts`
 
+## Seguridad
+
+Cubre CA02 y CA04 del lado cliente.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Todos pasan.
 ## Validación
 
 1. `pnpm test` en verde.
-
-## Seguridad
-
-Cubre CA02 y CA04 del lado cliente.

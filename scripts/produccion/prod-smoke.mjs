@@ -3,6 +3,7 @@
 // incluida la recuperación de un respaldo en un servidor vacío.
 //
 //   pnpm test:prod        (necesita Docker y openssl; la corre el job `docker` de CI)
+//   pnpm test:prod --zap  además escanea el stack con OWASP ZAP (no corre en el CI)
 //
 // ! BORRA volúmenes: solo los suyos. Antes de levantar o borrar nada comprueba sobre la
 // ! configuración final de Compose que todos los volúmenes y redes llevan su prefijo y que no
@@ -20,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { crearDocker, hacerBackup, restaurarBackup, verificarBackup } from '../base-datos/db-backup.mjs';
 import { generarSecreto } from '../proyecto/setup-env.mjs';
+import { escanearConZap } from '../seguridad/zap.mjs';
 
 export const PROYECTO = 'e2eprod-ci';
 const PUERTOS = { http: 18080, https: 18443 };
@@ -140,6 +142,7 @@ function crearEntorno(carpetaCertificados) {
     MAIL_FROM: 'no-reply@e2e.test',
     APP_FRONTEND_BASE_URL: 'https://localhost',
     APP_VERSION: process.env.APP_VERSION || 'e2e-prod',
+    ALERT_EMAIL_TO: 'alertas@e2e.test',
   };
 }
 
@@ -243,6 +246,14 @@ async function comprobarEntrada(pedir) {
       /default-src 'self'/.test(h['content-security-policy'] ?? ''),
     'la web responde con HSTS, nosniff, X-Frame-Options y CSP',
   );
+  comprobar(
+    h['cross-origin-opener-policy'] === 'same-origin' && h['cross-origin-embedder-policy'] === 'require-corp' &&
+      h['cross-origin-resource-policy'] === 'same-origin',
+    'la web queda aislada de otros orígenes (COOP, COEP y CORP)',
+  );
+  const xsrf = (await pedir('/api/v1/auth/csrf')).cookies.find((c) => c.startsWith('XSRF-TOKEN=')) ?? '';
+  comprobar(/;\s*Secure/i.test(xsrf) && /SameSite=Strict/i.test(xsrf), 'la cookie CSRF va con Secure y SameSite=Strict',
+    xsrf.replace(/=[^;]*/, '=…'));
   const normal = h['referrer-policy'];
   // Las dos páginas que reciben un token en el enlace de un correo.
   for (const ruta of ['/reset-password', '/accept-invitation']) {
@@ -383,7 +394,25 @@ function comprobarBucket(compose) {
   comprobar(/is `private`/.test(r.salida), 'el bucket de MinIO existe y es privado', r.salida.trim());
 }
 
+/** Prometheus cargó las reglas y encontró a quién enviarle las alertas. */
+async function comprobarAlertas(segundos = 90) {
+  const consultar = (ruta) => JSON.parse(docker('exec', 'app-prometheus', 'wget', '-qO-', `http://localhost:9090${ruta}`)).data;
+  const reglas = consultar('/api/v1/rules').groups.flatMap((g) => g.rules);
+  comprobar(reglas.length === 6 && reglas.every((r) => r.health !== 'err'), 'las 6 reglas de alerta están cargadas',
+    reglas.map((r) => `${r.name}:${r.health}`).join(', '));
+  const limite = Date.now() + segundos * 1000;
+  let activos = [];
+  while (Date.now() < limite && activos.length === 0) {
+    activos = consultar('/api/v1/alertmanagers').activeAlertmanagers;
+    if (activos.length === 0) await esperar(3000);
+  }
+  comprobar(activos.length === 1, 'Prometheus tiene un Alertmanager activo');
+  const listo = docker('exec', 'app-alertmanager', 'wget', '-qO-', 'http://localhost:9093/-/ready');
+  comprobar(listo === 'OK', 'Alertmanager arrancó con la configuración generada', listo);
+}
+
 async function main() {
+  const conZap = process.argv.includes('--zap');
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
   const carpeta = mkdtempSync(join(tmpdir(), `${PROYECTO}-`));
   let compose;
@@ -408,6 +437,8 @@ async function main() {
     chmodSync(carpeta, 0o755);
     const ca = crearCertificado(certificados);
     const entorno = crearEntorno(certificados);
+    // * El escaneo envía miles de peticiones: con el límite normal solo vería 429.
+    if (conZap) Object.assign(entorno, { RATE_LIMIT_CAPACITY: '1000000', RATE_LIMIT_REFILL_PER_MINUTE: '1000000' });
     const base = readFileSync(join(root, 'docker-compose.prod.yml'), 'utf8').replaceAll('\r\n', '\n');
     const claves = (seccion) =>
       [...(new RegExp(`^${seccion}:\\n((?:[ #].*\\n|\\n)+)`, 'm').exec(base)?.[1] ?? '').matchAll(/^ {2}([\w-]+):/gm)].map((m) => m[1]);
@@ -443,8 +474,19 @@ async function main() {
     console.log('5. Alta de usuarios con el correo caído');
     await comprobarUsuarios(pedir, entorno, compose);
 
-    console.log('6. Almacenamiento');
+    console.log('6. Almacenamiento y alertas');
     comprobarBucket(compose);
+    await comprobarAlertas();
+
+    if (conZap) {
+      console.log('6b. Escaneo dinámico (OWASP ZAP)');
+      const acceso = await login(pedir, entorno, comoMobile);
+      comprobar(acceso.status === 200, 'sesión de administrador para el escaneo', `status ${acceso.status}`);
+      escanearConZap({
+        red: `${PROYECTO}-network`, token: acceso.json.data.accessToken, raiz: root,
+        trabajo: join(carpeta, 'zap'), informes: process.env.ZAP_INFORMES || join(root, 'backups', 'zap'),
+      });
+    }
 
     console.log('7. Respaldo');
     const db = crearDocker({ root, prod: true });

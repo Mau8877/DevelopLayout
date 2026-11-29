@@ -14,6 +14,20 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 - CSRF double-submit solo para web; mobile queda exento porque el header propio obliga a preflight CORS y no usa cookies.
 - `RlsContext` se crea aquí por ser el primer consumidor; las HU siguientes lo reutilizan.
 
+## Seguridad
+
+- Login público con límite por origen y por cuenta, y sin revelar qué cuentas existen.
+- Cookies `HttpOnly` en web y CSRF; `/me` exige sesión.
+- Intentos en la bitácora, sin contraseñas ni correos en claro.
+
+## Contrato de datos / recurso HTTP
+
+| Método | Ruta | Respuesta |
+| --- | --- | --- |
+| `GET` | `/api/v1/auth/csrf` | 204 y la cookie CSRF |
+| `POST` | `/api/v1/auth/login` | Usuario y roles; tokens en cookies o, en mobile, en el cuerpo |
+| `GET` | `/api/v1/auth/me` | Usuario y roles de la sesión |
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |
@@ -28,6 +42,7 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 | [UT-HUI-LOGIN-BE-08](./UT-HUI-LOGIN-BE-08.md) | AuthController: csrf, login y me, cookies y permisos | UT-HUI-LOGIN-BE-06, UT-HUI-LOGIN-BE-07 |
 | [UT-HUI-LOGIN-BE-09](./UT-HUI-LOGIN-BE-09.md) | Tests de autenticación (login, lockout, autorización) | UT-HUI-LOGIN-BE-08 |
 | [UT-HUI-LOGIN-BE-10](./UT-HUI-LOGIN-BE-10.md) | Límite de intentos atómico, sin agotar conexiones | UT-HUI-LOGIN-BE-09 |
+| [UT-HUI-LOGIN-BE-11](./UT-HUI-LOGIN-BE-11.md) | Atributos de la cookie CSRF | — |
 
 **Cadena:** 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09
 
@@ -47,6 +62,7 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 | CA10 | Tiempo equivalente | 07, 09 |
 | CA11 | Sesión creada en `sesion` y evento OK | 05, 07, 09 |
 | CA12 | Eventos de fallo y bloqueo | 07, 09 |
+| CA16 | Cookie CSRF | 11 |
 
 ## Follow-ups (no se implementan en estas UT)
 

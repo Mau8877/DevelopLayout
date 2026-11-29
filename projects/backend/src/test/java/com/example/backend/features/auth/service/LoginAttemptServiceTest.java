@@ -15,6 +15,8 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import com.example.backend.features.auth.service.LoginAttemptService.Reserva;
 import com.example.backend.support.PostgresRuntimeIntegrationTest;
 
+import io.micrometer.core.instrument.MeterRegistry;
+
 @SpringBootTest
 class LoginAttemptServiceTest extends PostgresRuntimeIntegrationTest {
 
@@ -25,6 +27,9 @@ class LoginAttemptServiceTest extends PostgresRuntimeIntegrationTest {
 
     @Autowired
     private StringRedisTemplate redis;
+
+    @Autowired
+    private MeterRegistry metricas;
 
     private String correo() {
         return UUID.randomUUID() + "@test.local";
@@ -104,8 +109,22 @@ class LoginAttemptServiceTest extends PostgresRuntimeIntegrationTest {
     }
 
     @Test
+    void elTopePorCuenta_seCuentaParaLaAlerta_sinEtiquetas() {
+        String email = correo();
+        for (int i = 0; i < 100; i++) {
+            assertThat(service.reservar(email, "203.0.113." + (i / 5))).isEqualTo(Reserva.PERMITIDO);
+        }
+        double antes = metricas.get("auth.login.account.limit").counter().count();
+
+        assertThat(service.reservar(email, "203.0.113.250")).isEqualTo(Reserva.BLOQUEADO_CUENTA);
+
+        assertThat(metricas.get("auth.login.account.limit").counter().count()).isEqualTo(antes + 1);
+        assertThat(metricas.get("auth.login.account.limit").counter().getId().getTags()).isEmpty();
+    }
+
+    @Test
     void topePorCuentaMenorQueElDeOrigen_noArranca() {
-        assertThatThrownBy(() -> new LoginAttemptService(redis, 5, 4, Duration.ofMinutes(15)))
+        assertThatThrownBy(() -> new LoginAttemptService(redis, metricas, 5, 4, Duration.ofMinutes(15)))
                 .isInstanceOf(IllegalStateException.class);
     }
 }

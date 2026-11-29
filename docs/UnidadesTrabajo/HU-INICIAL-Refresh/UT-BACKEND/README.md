@@ -13,6 +13,18 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 - `refresh_hash_anterior` en la misma fila de `sesion` permite distinguir un token reutilizado de uno inexistente, sin guardar nada en Redis.
 - Redis solo guarda la lista de sesiones revocadas (TTL = vida del access token).
 
+## Seguridad
+
+- La credencial es el token de renovación, rotado en cada uso; reutilizarlo revoca la sesión.
+- Se guarda solo su hash. Si la base o Redis fallan, no se emiten tokens.
+- En web exige CSRF.
+
+## Contrato de datos / recurso HTTP
+
+| Método | Ruta | Respuesta |
+| --- | --- | --- |
+| `POST` | `/api/v1/auth/refresh` | Tokens nuevos; en web, en cookies |
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

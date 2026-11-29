@@ -34,7 +34,7 @@ import jakarta.servlet.http.Cookie;
 @AutoConfigureMockMvc
 class AuthControllerTest extends PostgresRuntimeIntegrationTest {
 
-    private static final String PASSWORD = "ClaveSegura123";
+    private static final String PASSWORD = "ClaveSegura123"; // gitleaks:allow
 
     @Autowired
     private MockMvc mvc;

@@ -32,6 +32,10 @@ Existe `ForgotPasswordScreen` con enlace desde el login y ruta en el router.
 - `projects/mobile/lib/core/routing/app_router.dart`
 - `projects/mobile/lib/shared/widgets/error_snack_bar.dart` (aviso de error compartido con el login)
 
+## Seguridad
+
+MASVS-PLATFORM: sin deep links que ejecuten acciones.
+
 ## Fuera de alcance (no tocar)
 
 - Pantalla de restablecer (es web).
@@ -44,7 +48,3 @@ El usuario pide el enlace desde la app.
 ## Validación
 
 1. Manual con Mailpit; `flutter analyze` limpio.
-
-## Seguridad
-
-MASVS-PLATFORM: sin deep links que ejecuten acciones.

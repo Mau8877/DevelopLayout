@@ -282,11 +282,36 @@ services:
     container_name: app-prometheus
     volumes:
       - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
       # * La imagen declara /prometheus: sin nombre, cada recreación dejaba un volumen
       # * anónimo suelto y se perdía el historial.
       - prometheus_data:/prometheus
     ports:
       - '127.0.0.1:9090:9090'
+    networks:
+      - app-network
+
+  # * Envía por correo las alertas de Prometheus. En desarrollo caen en Mailpit.
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    container_name: app-alertmanager
+    user: '65534:65534'
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    entrypoint: ['/bin/sh', '/iniciar.sh']
+    environment:
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:-alertas@localhost.test}
+      MAIL_FROM: alertas@localhost
+      SMTP_HOST: app-mailpit
+      SMTP_PORT: 1025
+      SMTP_STARTTLS: 'false'
+    volumes:
+      - ./infrastructure/alertmanager/iniciar.sh:/iniciar.sh:ro
+      - alertmanager_data:/alertmanager
+    ports:
+      - '127.0.0.1:9093:9093'
     networks:
       - app-network
 
@@ -319,6 +344,8 @@ networks:
 volumes:
   prometheus_data:
     name: app-prometheus_data
+  alertmanager_data:
+    name: app-alertmanager_data
   postgres_data:
     name: app-postgres_data
   redis_data:

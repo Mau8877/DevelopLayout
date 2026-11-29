@@ -14,6 +14,20 @@ Leer en especial `COMPONENTIZACION_FRONTEND.md` y `ERRORES_LOGGING_FRONTEND.md`,
 - Los componentes genéricos (`FormField`, `Label`, `Alert`, `ErrorState`, `CenteredCardLayout`) se crean en `components/` y no dentro del feature `auth`.
 - Los fallos sin sobre se normalizan a `ApiError` (`CLIENT_*`) en `apiClient`.
 
+## Seguridad
+
+- La web no guarda tokens: solo cookies `HttpOnly`.
+- El guard de rutas es experiencia de uso; autoriza el backend.
+- Los mensajes del servidor se muestran tal cual.
+
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `GET /api/v1/auth/csrf`
+- `GET /api/v1/auth/me`
+- `POST /api/v1/auth/login`
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

@@ -30,6 +30,10 @@ El sistema carga un usuario con sus roles activos y existe un único componente 
 - `projects/backend/src/main/java/com/example/backend/security/RlsContext.java`
 - `projects/backend/src/main/java/com/example/backend/security/UserDetailsServiceImpl.java`
 
+## Seguridad
+
+A01: `is_local=true` para no filtrar contexto entre requests del pool; falla cerrado sin contexto.
+
 ## Fuera de alcance (no tocar)
 
 - Verificar contraseñas o lockout (UT-HUI-LOGIN-BE-07).
@@ -45,7 +49,3 @@ El sistema carga un usuario con sus roles activos y existe un único componente 
 1. Test de integración (Testcontainers, rol `app_runtime`): carga el admin sembrado con `ROLE_ADMIN`.
 2. Test: rol con `Rol.isActive=false` no aparece; usuario `INACTIVO` da `enabled=false`.
 3. Test: `RlsContext` sin transacción lanza excepción.
-
-## Seguridad
-
-A01: `is_local=true` para no filtrar contexto entre requests del pool; falla cerrado sin contexto.

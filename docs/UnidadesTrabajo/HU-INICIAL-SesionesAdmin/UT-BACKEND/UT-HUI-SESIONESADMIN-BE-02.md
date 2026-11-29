@@ -30,6 +30,10 @@ Existen `POST /api/v1/admin/sesiones/buscar` (body `email`, `page`, `pageSize`),
 - `projects/backend/src/main/java/com/example/backend/common/util/Paginacion.java`
 - `docs/api/openapi.json` y `projects/frontend/src/shared/api/schema.d.ts` (contrato)
 
+## Seguridad
+
+A01/API5.
+
 ## Fuera de alcance (no tocar)
 
 - Lógica de negocio.
@@ -41,7 +45,3 @@ Un admin usa los endpoints con cookies y CSRF.
 ## Validación
 
 1. `curl` con admin: lista, cierra una, cierra todas; con usuario normal → 403.
-
-## Seguridad
-
-A01/API5.

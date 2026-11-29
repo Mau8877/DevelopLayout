@@ -4,6 +4,8 @@
 | --- | --- | --- | --- | --- |
 | HU-INICIAL-SESIONESADMIN | Administrar sesiones de usuarios | Media |  | Hecha |
 
+> **Validación:** `SesionAdminControllerTest`; en el navegador, `e2e/sesiones.spec.ts`. Nota agregada el 2026-11-28: cita las pruebas que existen y pasan a esa fecha.
+
 **Como:** administrador
 **Quiero:** ver y cerrar las sesiones de cualquier usuario
 **Para:** cortar el acceso de una cuenta comprometida o dada de baja sin esperar a que el usuario actúe
@@ -43,6 +45,9 @@ Depende de [HU-INICIAL-Refresh](HU-INICIAL-Refresh.md) (reutiliza la revocación
 
 ## Seguridad
 
+- **Datos sensibles:** el correo de cualquier usuario y la IP, el navegador y las fechas de sus sesiones.
+- **Quién puede hacerlo:** solo `SUPER_ADMIN`, comprobado en el servidor (CA05) y con permisos limitados en la base de datos (CA09) (OWASP A01, API5).
+- **Abuso previsible:** usar la función sin el rol (CA05), averiguar qué cuentas existen (CA02), obtener datos internos o el hash del token (CA08), cerrar sesiones desde otro sitio (CA07) y actuar sin dejar rastro (CA06).
 - BFLA (API5): autorización por función en el service; test de acceso denegado con rol `USUARIO`.
 
 ## Desarrollador

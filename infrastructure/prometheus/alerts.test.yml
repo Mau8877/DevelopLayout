@@ -1,0 +1,93 @@
+# Pruebas de las reglas de alerta. Cómo correrlas: ver docs/INFRAESTRUCTURA.md.
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: el backend caído avisa a los 2 minutos, y no antes
+    interval: 1m
+    input_series:
+      - series: 'up{job="app-backend"}'
+        values: '1 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: BackendSinResponder
+        exp_alerts: []
+      - eval_time: 4m
+        alertname: BackendSinResponder
+        exp_alerts:
+          - exp_labels: { severidad: critica, job: app-backend }
+            exp_annotations:
+              summary: 'El backend no responde desde hace 2 minutos'
+              description: 'Prometheus no consigue leer sus métricas. Revisa el contenedor y sus logs.'
+
+  - name: una ráfaga de 401 avisa y el tráfico normal no
+    interval: 1m
+    input_series:
+      # 40 por minuto desde el minuto 0: en 5 minutos son 200.
+      - series: 'http_server_requests_seconds_count{job="app-backend",status="401",uri="a"}'
+        values: '0+40x10'
+      # Un error de permiso suelto cada minuto no llega al umbral.
+      - series: 'http_server_requests_seconds_count{job="app-backend",status="403",uri="b"}'
+        values: '0+1x10'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: MuchasPeticionesSinAutenticar
+        exp_alerts:
+          - exp_labels: { severidad: advertencia }
+            exp_annotations:
+              summary: 'Más de 50 respuestas 401 en 5 minutos'
+              description: 'Puede ser alguien probando contraseñas o tokens.'
+      - eval_time: 8m
+        alertname: MuchosAccesosDenegados
+        exp_alerts: []
+
+  - name: los errores que aparecen de golpe en una serie nueva también avisan
+    interval: 1m
+    input_series:
+      # La serie no existía: nace ya con 9. `increase` solo daría 0.
+      - series: 'http_server_requests_seconds_count{job="app-backend",status="500",uri="c"}'
+        values: '_ _ _ 9 9 9'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: ErroresDelServidor
+        exp_alerts:
+          - exp_labels: { severidad: critica }
+            exp_annotations:
+              summary: 'Más de 5 respuestas de error del servidor en 5 minutos'
+              description: 'Busca en los logs las entradas ERROR de ese intervalo.'
+
+  - name: los errores viejos dejan de avisar
+    interval: 1m
+    input_series:
+      - series: 'http_server_requests_seconds_count{job="app-backend",status="429",uri="d"}'
+        values: '0 200+0x20'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: MuchasPeticionesLimitadas
+        exp_alerts:
+          - exp_labels: { severidad: advertencia }
+            exp_annotations:
+              summary: 'Más de 50 respuestas 429 en 5 minutos'
+              description: 'Alguien está superando los límites de la aplicación.'
+      - eval_time: 15m
+        alertname: MuchasPeticionesLimitadas
+        exp_alerts: []
+
+  - name: el tope por cuenta avisa con un solo caso
+    interval: 1m
+    input_series:
+      - series: 'auth_login_account_limit_total{job="app-backend"}'
+        values: '0 0 1 1 1'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: TopeDeIntentosPorCuenta
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: TopeDeIntentosPorCuenta
+        exp_alerts:
+          - exp_labels: { severidad: critica }
+            exp_annotations:
+              summary: 'Una cuenta alcanzó su tope de intentos de inicio de sesión sumando todas las IP'
+              description: 'Indica un ataque repartido contra una cuenta. La bitácora tiene el evento con alcance "cuenta".'

@@ -15,6 +15,19 @@ Leer en especial `COMPONENTIZACION_MOBILE.md` y `ERRORES_LOGGING_MOBILE.md`, y e
 - Los widgets genéricos (`AppTextField`, `AppButton`) viven en `lib/shared/widgets/` desde el primer uso.
 - Los fallos sin sobre llegan como `ApiException` (`CLIENT_*`) y la UI usa `mensajeDeError`.
 
+## Seguridad
+
+- Tokens solo en el almacenamiento seguro del sistema.
+- Sin tokens ni datos personales en logs; en release, solo HTTPS.
+- El redirect es experiencia de uso; autoriza el backend.
+
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `GET /api/v1/auth/me`
+- `POST /api/v1/auth/login`
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

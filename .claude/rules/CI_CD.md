@@ -28,7 +28,8 @@ proyecto).
   filesystem (dependencias vulnerables de `pom.xml`, `pnpm-lock.yaml` y
   `pubspec.lock`, más misconfiguraciones de los `Dockerfile`), con
   `HIGH,CRITICAL` y `ignore-unfixed`.
-- **Job `docker`**: construye las imágenes de producción (backend, web y proxy),
+- **Job `docker`**: prueba las reglas de alerta con `promtool`, construye las
+  imágenes de producción (backend, web y proxy),
   las escanea con Trivy, valida `docker-compose.prod.yml` y **levanta el stack
   completo** (`scripts/produccion/prod-smoke.mjs`, `pnpm test:prod` en local). Corre si
   cambian el backend, el frontend, `infrastructure/`, el compose de producción,
@@ -48,6 +49,24 @@ proyecto).
 > acciones, falsos positivos de Trivy). Un falso positivo se documenta y se
 > agrega a un `.trivyignore`, no se baja la severidad del escaneo.
 > `scripts/dependencias/update-deps.*` hace la misma auditoría en local.
+
+## Herramientas de compilación
+
+`pnpm audit:build` (`scripts/seguridad/dependencias-build.mjs`) analiza lo que
+Trivy sobre el repositorio no ve: las dependencias del APK y de Gradle, y las
+dependencias y plugins de Maven. **No corre en el CI:** se ejecuta a mano al
+cambiar de Flutter, Android Gradle Plugin, Spring Boot o un plugin, y antes de
+publicar.
+
+- Falla ante algo alto o crítico en lo que se entrega, en los plugins de Maven
+  que se ejecutan (`PLUGINS_EJECUTADOS`) o en las herramientas de Android que no
+  estén en `dependencias-aceptadas.json`.
+- Una excepción se anota hallazgo por hallazgo, con su motivo. No se anota nada
+  que viaje en el APK o en el `.jar`.
+- Las versiones forzadas de librerías de plugins están en el `pom.xml`
+  (propiedades `plexus-utils-*` y `plugins.commons-lang3.version`, y las de
+  checkstyle). Se quitan cuando el plugin ya traiga una igual o mayor.
+- Incluye un control con una librería vulnerable conocida: si no aparece, falla.
 
 ## Inicialización de la plantilla
 
@@ -95,6 +114,11 @@ actualizar un despliegue que ya tiene datos de una versión anterior.
 
 ## Descarga de Maven
 
+`maven-wrapper.properties` fija `distributionSha256Sum`, comprobada contra la
+SHA-512 que publica Apache. **Dependabot no la actualiza:** al subir de Maven se
+cambia la huella en el mismo cambio, verificándola igual. Si no coincide, el
+paso «Preparar Maven» falla y no usa otro Maven.
+
 `mvnw` baja Maven de Maven Central y esa descarga puede fallar en el runner. En
 el job `backend`, `setup-java` (`cache: maven`) guarda `~/.m2/wrapper/dists`; el
 paso «Preparar Maven» reintenta mostrando el error y, si no hay caso, usa el
@@ -133,6 +157,13 @@ commit ya hecho, su fingerprint en `.gitleaksignore` con el motivo. Nunca se
 desactiva una regla ni se excluye una carpeta. gitleaks revisa cada commit del
 PR, así que rebasear cambia los hashes anotados. **Un secreto real no se ignora:
 se rota.**
+
+**El CI solo revisa los commits de cada Pull Request.** Para revisar todo el
+historial y los archivos actuales (lo que hereda un proyecto nuevo) se corre
+gitleaks a mano; los comandos están en la
+[auditoría](../../docs/seguridad/AUDITORIA_OWASP.md#cómo-repetir-las-comprobaciones).
+Antes de usar una versión nueva de un escáner, se revisan sus avisos de
+seguridad: en marzo de 2026 se publicaron binarios e imágenes maliciosos de Trivy.
 
 ## Acciones fijadas por SHA
 
@@ -182,7 +213,9 @@ el workflow no se fusione sin haberse probado; `backend` también con `infrastru
 porque un test verifica `redis.conf`; `scripts` también con
 `docker-compose*.yml` y los `Dockerfile` de nginx, que
 `compose-seguridad.test.mjs` revisa; con `docs/UnidadesTrabajo/**`, por la prueba
-de la UT de seguridad; y con cualquier cambio en `projects/` o
+de la UT de seguridad; con `docs/HistoriasDeUsuario/**` y las unidades, por la prueba
+de redacción; y con cualquier cambio
+en `projects/` o
 `infrastructure/`, porque `init-project.test.mjs` recorre la plantilla entera).
 Esto es deliberado por dos razones:
 

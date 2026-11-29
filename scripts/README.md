@@ -13,6 +13,8 @@ el Java de `JAVA_HOME`.
 | `scripts/dependencias/update-deps.*` | Actualizar dependencias |
 | `pnpm test:prod` | Probar producción de punta a punta |
 | `pnpm test:e2e` | Pruebas de navegador |
+| `pnpm test:prod --zap` | La prueba de producción más un escaneo con OWASP ZAP ([cómo](../docs/INFRAESTRUCTURA.md#7f-escaneo-dinámico-owasp-zap)) |
+| `pnpm audit:build` | Vulnerabilidades en lo que compila: Gradle y los plugins de Maven ([cuándo](../.claude/rules/CI_CD.md#herramientas-de-compilación)). Necesita Docker, JDK 21, Android SDK y red; `--sin-android` para solo Maven |
 | `pnpm test:scripts` | Pruebas de estos scripts |
 | `pnpm test:init` | Comprobar que de la plantilla sale un proyecto que funciona (solo en la plantilla) |
 
@@ -27,6 +29,7 @@ Por tema, con cada script junto a su prueba:
 | `api/` | `openapi-sync` |
 | `e2e/` | Pruebas de navegador, incluida la de interrupción |
 | `produccion/` | `prod-smoke` |
+| `documentacion/` | Formato de historias y unidades, evidencia citada, y que ningún módulo, historia o código de error quede sin su revisión |
 | `seguridad/` | Pruebas que vigilan el CI, los compose, las rutas de los scripts y la UT de seguridad de cada historia |
 | `dependencias/` | `update-deps` para Windows y para Linux/macOS |
 

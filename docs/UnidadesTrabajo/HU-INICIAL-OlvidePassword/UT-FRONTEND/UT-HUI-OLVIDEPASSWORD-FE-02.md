@@ -36,6 +36,10 @@ Existe `ForgotPasswordScreen` y el enlace desde `LoginScreen`.
 - `projects/frontend/src/utils/validarAlSalir.ts` (errores al salir de un campo sin bloquear el envío con Enter; ver la regla de formularios)
 - `projects/frontend/src/features/bitacora/screens/BitacoraScreen.tsx` (usa `primerError`)
 
+## Seguridad
+
+A07: mensaje uniforme.
+
 ## Fuera de alcance (no tocar)
 
 - Pantalla de restablecer (UT 03).
@@ -48,7 +52,3 @@ El usuario pide el enlace y ve el mensaje uniforme.
 
 1. Manual con Mailpit: llega el correo; correo inexistente muestra el mismo mensaje.
 2. `pnpm lint` y `pnpm build` en verde.
-
-## Seguridad
-
-A07: mensaje uniforme.

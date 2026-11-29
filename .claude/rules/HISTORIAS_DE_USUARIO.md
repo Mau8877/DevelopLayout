@@ -37,7 +37,7 @@ formato de esta rule aplica igual.
 
 Orden de implementación: `Base` → `Login` → `Refresh` → `Logout` →
 `OlvidePassword` → `SesionesAdmin` → `Bitacora` → `Sesiones` → `Usuarios` →
-`Roles` → `Convenciones` → `Idiomas` → `PruebasNavegador` → `CambiarPassword` → `Carga`. Cada una puede suponer ya implementadas las anteriores.
+`Roles` → `Convenciones` → `Idiomas` → `PruebasNavegador` → `CambiarPassword` → `Carga` → `Alertas` → `Suministro` → `Configuracion` → `PublicacionMovil` → `PantallaProtegida`. Cada una puede suponer ya implementadas las anteriores.
 
 ## Granularidad: una HU, un flujo
 
@@ -128,6 +128,12 @@ del archivo** — no se deja vacía "por si acaso".}
 
 ## Reglas de contenido
 
+- `scripts/documentacion/redaccion.test.mjs` comprueba el **formato** de las
+  historias, las unidades, sus índices y la tabla de cada verificación de
+  seguridad; corre con `pnpm test:scripts` y en el CI. No puede comprobar el
+  contenido: que haya **un solo flujo**, que no se cuelen detalles técnicos y que
+  la evidencia sea cierta se revisa a mano.
+
 - **`Como/Quiero/Para`** es obligatorio y siempre en esa forma exacta —
   no se reemplaza por prosa libre.
 - **`Descripción`** es obligatoria; debe cubrir tanto el camino feliz como
@@ -153,7 +159,10 @@ del archivo** — no se deja vacía "por si acaso".}
 - Mientras no esté `Hecha`, puede llevar bajo la tabla una nota
   `> **Avance:**` que diga qué falta. Al cerrarla se reemplaza por
   `> **Validación:**` con cómo se comprobó. Una historia solo pasa a `Hecha` con
-  todos sus criterios comprobados; lo que no se pudo probar se escribe.
+  todos sus criterios comprobados; lo que no se pudo probar se escribe. Única
+  excepción: lo que no se puede verificar (un dispositivo o servidor que no hay)
+  y cuyo riesgo la persona responsable acepta por escrito, con su nombre y la
+  fecha. Nunca se anota como comprobado.
   Además, su [UT de seguridad](UNIDADES_DE_TRABAJO.md#toda-hu-termina-con-una-ut-de-seguridad)
   debe estar hecha, sin ningún `No cumple`.
 - Un cambio de comportamiento en una historia ya escrita agrega un criterio

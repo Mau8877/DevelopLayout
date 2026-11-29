@@ -48,6 +48,10 @@ Un refresh token robado no debe servir indefinidamente y una sesión revocada de
 - `docs/errors/auth/ERRORES_AUTH.md`
 - `docs/errors/README.md`
 
+## Seguridad
+
+A07: rotación obligatoria, respuesta ante robo, revocación inmediata y falla cerrada.
+
 ## Fuera de alcance (no tocar)
 
 - Cerrar sesión por el usuario (UT de HU-INICIAL-Logout).
@@ -64,7 +68,3 @@ Un token válido se canjea una vez; reusarlo revoca la sesión; una sesión revo
 1. Test de integración (Testcontainers, `app_runtime`, Redis): rotar cambia `refresh_hash` y guarda el anterior; reusar el anterior → `ERR_AUTH_04`, sesión `REVOCADA` con motivo `REUSO`, clave `auth:revoked:{sid}` presente y evento `AUTH_REFRESH_REUSO`.
 2. Sesión con más de 30 días → `EXPIRADA` y `ERR_AUTH_04`.
 3. Hash desconocido → `ERR_AUTH_04`.
-
-## Seguridad
-
-A07: rotación obligatoria, respuesta ante robo, revocación inmediata y falla cerrada.

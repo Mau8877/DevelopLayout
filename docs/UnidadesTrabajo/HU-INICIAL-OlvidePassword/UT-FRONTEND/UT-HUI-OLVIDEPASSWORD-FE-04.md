@@ -29,6 +29,10 @@ Tests de pantallas y schemas.
 - `projects/frontend/src/features/auth/tests/ResetPasswordScreen.test.tsx`
 - `projects/frontend/src/features/auth/tests/resetPasswordSchema.test.ts`
 
+## Seguridad
+
+Cubre CA04, CA05, CA08 y CA14.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -40,7 +44,3 @@ Pasan.
 ## Validación
 
 1. `pnpm test` y `pnpm lint` en verde.
-
-## Seguridad
-
-Cubre CA04, CA05, CA08 y CA14.

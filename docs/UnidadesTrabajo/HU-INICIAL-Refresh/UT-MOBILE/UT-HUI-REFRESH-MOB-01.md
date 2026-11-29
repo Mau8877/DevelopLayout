@@ -31,6 +31,10 @@ Ante 401 el cliente renueva con el refresh guardado y reintenta una vez.
 - `projects/mobile/lib/core/network/api_client.dart`
 - `projects/mobile/lib/features/auth/providers/auth_provider.dart`
 
+## Seguridad
+
+MASVS-STORAGE/AUTH: tokens rotados en almacenamiento seguro.
+
 ## Fuera de alcance (no tocar)
 
 - Pantallas.
@@ -43,7 +47,3 @@ Varios 401 seguidos producen un solo refresh y la sesión se renueva sin interve
 ## Validación
 
 1. Test con Dio falso: concurrencia, reintento, fallo que limpia el storage.
-
-## Seguridad
-
-MASVS-STORAGE/AUTH: tokens rotados en almacenamiento seguro.

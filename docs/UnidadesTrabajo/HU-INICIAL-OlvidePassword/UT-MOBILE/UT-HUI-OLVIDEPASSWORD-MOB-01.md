@@ -27,6 +27,10 @@ El service envía el correo al endpoint de recuperación.
 
 - `projects/mobile/lib/features/auth/services/auth_service.dart`
 
+## Seguridad
+
+MASVS-PRIVACY: sin PII en logs.
+
 ## Fuera de alcance (no tocar)
 
 - Pantalla y router (UT 02).
@@ -39,7 +43,3 @@ El service llama al endpoint y devuelve el mensaje genérico.
 ## Validación
 
 1. Test con Dio falso: éxito y 429.
-
-## Seguridad
-
-MASVS-PRIVACY: sin PII en logs.

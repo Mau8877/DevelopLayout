@@ -18,6 +18,22 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 - Primer listado paginado del proyecto: la validación de `page`/`pageSize` (máximo 100) va en `common/util`.
 - `RlsContext.usarAdmin()` solo se llama desde servicios con `@PreAuthorize` ya verificado.
 
+## Seguridad
+
+- Todo exige `SUPER_ADMIN` en el service; la base solo le da lectura de usuarios.
+- El correo se busca en el cuerpo, no en la dirección.
+- Las respuestas no llevan el hash del token ni ids internos.
+
+## Contrato de datos / recurso HTTP
+
+| Método | Ruta | Respuesta |
+| --- | --- | --- |
+| `POST` | `/api/v1/admin/sessions/search` | Sesiones activas del correo, paginadas |
+| `DELETE` | `/api/v1/admin/sessions/{codigo}` | Cierra una |
+| `POST` | `/api/v1/admin/users/{codigoUsuario}/sessions/revoke` | Cierra todas |
+
+Rutas actuales; la línea «Recurso» de arriba es la de cuando se escribió la unidad, antes de [HU-INICIAL-Convenciones](../../../HistoriasDeUsuario/HU-INICIAL-Convenciones.md).
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

@@ -36,6 +36,10 @@ Existe un servicio que emite y valida JWT firmados de 15 minutos.
 - `docker-compose.yml`
 - `docker-compose.prod.yml`
 
+## Seguridad
+
+A04/A07: clave fuera del repo, algoritmo fijo, TTL corto.
+
 ## Fuera de alcance (no tocar)
 
 - Cookies, filtros o controllers.
@@ -50,7 +54,3 @@ Un token emitido se valida de vuelta; uno vencido, alterado o firmado con otra c
 1. Test unitario: emitir→validar devuelve el mismo `sub` y roles.
 2. Test: token vencido, firma cambiada y `alg=none` lanzan `UnauthorizedException`.
 3. Arrancar sin `JWT_SECRET`: falla con mensaje claro.
-
-## Seguridad
-
-A04/A07: clave fuera del repo, algoritmo fijo, TTL corto.

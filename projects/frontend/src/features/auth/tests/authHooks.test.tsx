@@ -49,10 +49,10 @@ describe('useLogin', () => {
     const { queryClient, wrapper } = setup()
 
     const { result } = renderHook(() => useLogin(), { wrapper })
-    result.current.mutate({ email: 'a@b.co', password: 'ClaveSegura123' })
+    result.current.mutate({ email: 'a@b.co', password: 'ClaveSegura123' }) // gitleaks:allow
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(post).toHaveBeenCalledWith('/auth/login', { email: 'a@b.co', password: 'ClaveSegura123' })
+    expect(post).toHaveBeenCalledWith('/auth/login', { email: 'a@b.co', password: 'ClaveSegura123' }) // gitleaks:allow
     expect(queryClient.getQueryData(authKeys.session)).toEqual(usuario)
   })
 
@@ -61,7 +61,7 @@ describe('useLogin', () => {
     const { queryClient, wrapper } = setup()
 
     const { result } = renderHook(() => useLogin(), { wrapper })
-    result.current.mutate({ email: 'a@b.co', password: 'ClaveSegura123' })
+    result.current.mutate({ email: 'a@b.co', password: 'ClaveSegura123' }) // gitleaks:allow
 
     await waitFor(() => expect(result.current.isError).toBe(true))
     expect((result.current.error as ApiError).code).toBe('ERR_AUTH_01')

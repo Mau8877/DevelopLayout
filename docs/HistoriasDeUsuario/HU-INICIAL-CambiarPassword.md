@@ -2,9 +2,9 @@
 
 | Id | Nombre corto de HU | Prioridad | PHU | Estado |
 | --- | --- | --- | --- | --- |
-| HU-INICIAL-CAMBIARPASSWORD | Cambiar mi contraseña | Media |  | En progreso |
+| HU-INICIAL-CAMBIARPASSWORD | Cambiar mi contraseña | Media |  | Hecha |
 
-> **Avance:** implementada en backend, web y mobile con pruebas automáticas; el flujo web y el correo, también en un navegador real. Falta la validación mobile en emulador.
+> **Validación:** backend, web y mobile con pruebas automáticas; el flujo web y el correo, en un navegador real. Mobile, en un teléfono Android 16 real, con la versión de desarrollo contra el backend local (2026-11-28, prueba manual de la persona responsable): el cambio cierra las sesiones y la contraseña nueva funciona.
 
 **Como:** usuario con la sesión iniciada
 **Quiero:** cambiar mi contraseña indicando la actual

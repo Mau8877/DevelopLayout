@@ -4,6 +4,8 @@
 | --- | --- | --- | --- | --- |
 | HU-INICIAL-USUARIOS | Administrar usuarios | Alta |  | Hecha |
 
+> **Validación:** `UsuarioBusquedaControllerTest`, `CrearUsuarioControllerTest`, `ReenvioInvitacionControllerTest`, `AceptarInvitacionControllerTest`, `EstadoUsuarioControllerTest`, `GuardiaAdministradoresTest`, `AdministradoresConcurrenciaTest` y `RlsAdminUsuariosTest`; en el navegador, `e2e/cuentas.spec.ts` y `e2e/administracion.spec.ts`. Nota agregada el 2026-11-28: cita las pruebas que existen y pasan a esa fecha.
+
 **Como:** administrador
 **Quiero:** ver, invitar, desactivar y reactivar usuarios
 **Para:** decidir quién puede entrar al sistema sin conocer ni repartir contraseñas

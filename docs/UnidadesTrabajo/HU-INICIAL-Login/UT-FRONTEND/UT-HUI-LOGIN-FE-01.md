@@ -38,6 +38,10 @@ Con tokens solo en cookies, cada request debe enviarlas y adjuntar el token CSRF
 - `projects/frontend/eslint.config.js`
 - `projects/frontend/src/store/apiClient.test.ts`
 
+## Seguridad
+
+A01/A07: CSRF cubierto; sin tokens en storage.
+
 ## Fuera de alcance (no tocar)
 
 - Interceptor de refresh (HU-INICIAL-Refresh).
@@ -51,7 +55,3 @@ Toda request mutadora sale con `X-XSRF-TOKEN` y las cookies se envían a la API.
 
 1. `pnpm test` (con axios mockeado) comprueba las opciones y la normalización a `ApiError` (`CLIENT_NETWORK`, `CLIENT_TIMEOUT`, `CLIENT_UNKNOWN`).
 2. En Network, un `POST` lleva `X-XSRF-TOKEN` y `Cookie`.
-
-## Seguridad
-
-A01/A07: CSRF cubierto; sin tokens en storage.

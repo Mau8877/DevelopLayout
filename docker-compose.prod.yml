@@ -25,7 +25,7 @@ services:
     <<: *hardening
     build:
       context: infrastructure/nginx
-    image: app-proxy:${APP_VERSION:-latest}
+    image: app-proxy:${APP_VERSION:?Definí APP_VERSION en .env (versión de tus imágenes, ej. el commit)}
     container_name: app-proxy
     ports:
       - '80:8080'
@@ -49,7 +49,7 @@ services:
     build:
       context: .
       dockerfile: projects/frontend/Dockerfile
-    image: app-frontend:${APP_VERSION:-latest}
+    image: app-frontend:${APP_VERSION:?Definí APP_VERSION en .env (versión de tus imágenes, ej. el commit)}
     container_name: app-frontend
     read_only: true
     tmpfs:
@@ -61,7 +61,7 @@ services:
     <<: *hardening
     build:
       context: projects/backend
-    image: app-backend:${APP_VERSION:-latest}
+    image: app-backend:${APP_VERSION:?Definí APP_VERSION en .env (versión de tus imágenes, ej. el commit)}
     container_name: app-backend
     read_only: true
     tmpfs:
@@ -246,9 +246,34 @@ services:
     container_name: app-prometheus
     volumes:
       - ./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infrastructure/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
       # * La imagen declara /prometheus: sin nombre, cada recreación dejaba un volumen
       # * anónimo suelto y se perdía el historial.
       - prometheus_data:/prometheus
+    networks:
+      - app-network
+
+  # * Envía las alertas por correo con el mismo servidor SMTP que usa la aplicación.
+  alertmanager:
+    <<: *hardening
+    image: prom/alertmanager:v0.35.1
+    container_name: app-alertmanager
+    user: '65534:65534'
+    read_only: true
+    tmpfs:
+      - /tmp
+    entrypoint: ['/bin/sh', '/iniciar.sh']
+    environment:
+      ALERT_EMAIL_TO: ${ALERT_EMAIL_TO:?Definí ALERT_EMAIL_TO en .env (a quién avisan las alertas)}
+      MAIL_FROM: ${MAIL_FROM}
+      SMTP_HOST: ${SPRING_MAIL_HOST}
+      SMTP_PORT: ${SPRING_MAIL_PORT:-587}
+      SMTP_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SMTP_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      SMTP_STARTTLS: ${SPRING_MAIL_SMTP_STARTTLS:-true}
+    volumes:
+      - ./infrastructure/alertmanager/iniciar.sh:/iniciar.sh:ro
+      - alertmanager_data:/alertmanager
     networks:
       - app-network
 
@@ -276,6 +301,8 @@ networks:
 volumes:
   prometheus_data:
     name: app-prod-prometheus_data
+  alertmanager_data:
+    name: app-prod-alertmanager_data
   postgres_data:
     name: app-prod-postgres_data
   redis_data:

@@ -30,6 +30,10 @@ Hooks de búsqueda y cierre.
 - `projects/frontend/src/features/auth/api/useCerrarTodasAdmin.ts`
 - `projects/frontend/src/features/auth/api/keys.ts` y `index.ts`
 
+## Seguridad
+
+A01: sin lógica de permisos en el cliente.
+
 ## Fuera de alcance (no tocar)
 
 - Pantalla.
@@ -41,7 +45,3 @@ Los hooks llaman a los endpoints de admin.
 ## Validación
 
 1. `pnpm test` con `apiClient` mockeado.
-
-## Seguridad
-
-A01: sin lógica de permisos en el cliente.

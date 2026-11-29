@@ -29,6 +29,10 @@ Quedan tests de parsing, service, provider y redirect.
 
 - `projects/mobile/test/features/auth/app_router_redirect_test.dart`
 
+## Seguridad
+
+Cubre CA01, CA02 y CA06 del lado mobile.
+
 ## Fuera de alcance (no tocar)
 
 - Tests de widgets triviales (la rule no los exige).
@@ -40,7 +44,3 @@ Todos los tests pasan.
 ## Validación
 
 1. `flutter test` y `flutter analyze` en verde.
-
-## Seguridad
-
-Cubre CA01, CA02 y CA06 del lado mobile.

@@ -1,0 +1,29 @@
+// Escribe las dependencias resueltas: `app` (lo que viaja en el APK) y `plugin` (lo que compila).
+// Cada proyecto resuelve solo las suyas (Gradle 9 no permite hacerlo desde otro).
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
+def anotar = { Set lineas, String tipo, configuracion ->
+    if (configuracion == null) return
+    configuracion.incoming.resolutionResult.allComponents.each { c ->
+        if (c.id instanceof ModuleComponentIdentifier) {
+            lineas.add("${tipo} ${c.id.group}:${c.id.module}:${c.id.version}".toString())
+        }
+    }
+}
+
+settingsEvaluated { s ->
+    def lineas = new TreeSet<String>()
+    anotar(lineas, 'plugin', s.buildscript.configurations.findByName('classpath'))
+    new File(System.getProperty('salidaDependencias') + '.settings').text = lineas.join('\n') + '\n'
+}
+
+allprojects { proyecto ->
+    proyecto.tasks.register('volcarDependencias') {
+        doLast {
+            def lineas = new TreeSet<String>()
+            anotar(lineas, 'plugin', proyecto.buildscript.configurations.findByName('classpath'))
+            anotar(lineas, 'app', proyecto.configurations.findByName('releaseRuntimeClasspath'))
+            new File(System.getProperty('salidaDependencias') + '.' + proyecto.name).text = lineas.join('\n') + '\n'
+        }
+    }
+}

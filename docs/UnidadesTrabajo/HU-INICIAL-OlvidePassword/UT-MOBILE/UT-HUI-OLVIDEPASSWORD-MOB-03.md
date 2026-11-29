@@ -27,6 +27,10 @@ Tests del service, del validador y de la redirección.
 
 - `projects/mobile/test/features/auth/forgot_password_test.dart`
 
+## Seguridad
+
+Cubre CA01 y CA06 del lado mobile.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Pasan.
 ## Validación
 
 1. `flutter test` en verde.
-
-## Seguridad
-
-Cubre CA01 y CA06 del lado mobile.

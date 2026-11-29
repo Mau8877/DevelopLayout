@@ -27,6 +27,10 @@ Tests de CA01–CA06.
 
 - `projects/backend/src/test/java/com/example/backend/features/bitacora/BitacoraControllerTest.java`
 
+## Seguridad
+
+Evidencia de A09 y API5.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Pasan.
 ## Validación
 
 1. `./mvnw test` en verde.
-
-## Seguridad
-
-Evidencia de A09 y API5.

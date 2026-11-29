@@ -27,6 +27,10 @@ Tests del hook y del botón.
 
 - `projects/frontend/src/features/auth/tests/useLogout.test.ts`
 
+## Seguridad
+
+Cubre CA03 y CA04.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Pasan.
 ## Validación
 
 1. `pnpm test` en verde.
-
-## Seguridad
-
-Cubre CA03 y CA04.

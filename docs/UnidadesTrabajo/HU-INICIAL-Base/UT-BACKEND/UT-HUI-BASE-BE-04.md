@@ -37,6 +37,10 @@ Al arrancar sin administrador, se crea uno con las credenciales de entorno; con 
 - `docker-compose.prod.yml`
 - `docs/seguridad/RLS_EXCEPCIONES.md`
 
+## Seguridad
+
+A04/A09: BCrypt, contraseña nunca en logs; A02: sin credenciales por defecto.
+
 ## Fuera de alcance (no tocar)
 
 - Cualquier endpoint de alta de usuarios.
@@ -53,7 +57,3 @@ Primer arranque crea el admin; segundo arranque no cambia nada; sin variables fa
 2. Reiniciar: el recuento de usuarios no cambia.
 3. Arrancar sin `INITIAL_ADMIN_PASSWORD` con base vacía: la app falla con el mensaje esperado.
 4. Revisar logs: no aparece la contraseña.
-
-## Seguridad
-
-A04/A09: BCrypt, contraseña nunca en logs; A02: sin credenciales por defecto.

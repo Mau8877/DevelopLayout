@@ -1,8 +1,19 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// * Firma de release: la clave la pone cada equipo en `android/key.properties`
+// * (ignorado por git; ver key.properties.example). Nunca va en el repositorio.
+val archivoDeFirma = rootProject.file("key.properties")
+val firma = Properties().apply {
+    if (archivoDeFirma.exists()) archivoDeFirma.inputStream().use { load(it) }
+}
+val clavesDeFirma = listOf("storeFile", "storePassword", "keyAlias", "keyPassword")
+val hayFirma = clavesDeFirma.all { !firma.getProperty(it).isNullOrBlank() }
 
 android {
     namespace = "com.example.mobile"
@@ -25,12 +36,36 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hayFirma) {
+            create("release") {
+                storeFile = rootProject.file(firma.getProperty("storeFile"))
+                storePassword = firma.getProperty("storePassword")
+                keyAlias = firma.getProperty("keyAlias")
+                keyPassword = firma.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // ! Nunca la clave de debug: es pública y cualquiera podría firmar
+            // ! una actualización que el teléfono aceptaría como propia.
+            if (hayFirma) signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+// * Sin clave propia, el release se detiene con una explicación (debug no cambia).
+gradle.taskGraph.whenReady {
+    val pideRelease = allTasks.any {
+        it.project == project && Regex("^(assemble|bundle|package)Release.*").matches(it.name)
+    }
+    if (pideRelease && !hayFirma) {
+        throw GradleException(
+            "Falta la firma de release: crea android/key.properties a partir de " +
+                "android/key.properties.example (${clavesDeFirma.joinToString()})."
+        )
     }
 }
 

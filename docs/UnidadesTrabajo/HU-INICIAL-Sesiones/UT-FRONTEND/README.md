@@ -20,6 +20,16 @@ Leer las rules de [`frontend/`](../../../../.claude/rules/frontend/) y [`SEGURID
 - El user agent se muestra como texto.
 - Confirmación antes de cualquier cierre.
 
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `GET /api/v1/auth/sessions`
+- `DELETE /api/v1/auth/sessions/{codigo}`
+- `POST /api/v1/auth/sessions/revoke-others`
+
+Rutas actuales; la línea «Recurso» de arriba es la de cuando se escribió la unidad, antes de [HU-INICIAL-Convenciones](../../../HistoriasDeUsuario/HU-INICIAL-Convenciones.md).
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

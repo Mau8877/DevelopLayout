@@ -13,3 +13,15 @@
 # Contraseña inventada en el test de la pantalla de cambio, que simula la API. La
 # línea actual lleva `gitleaks:allow`; esto cubre el commit anterior.
 8930165841d2d3a65698cf36c74461383f7b27e7:projects/frontend/src/features/auth/tests/CambiarPasswordScreen.test.tsx:generic-api-key:72
+
+# Contraseñas inventadas de pruebas, en commits anteriores. Las encontró una revisión
+# del historial completo (el CI solo mira los commits de cada Pull Request). Ninguna
+# es un secreto real y las líneas actuales llevan `gitleaks:allow`.
+1574175f6aef40f283438344804d0036bdc46c81:scripts/setup-env.test.mjs:generic-api-key:244
+3acafea7ca6e9492183bba90e2f9224b94b8d263:projects/frontend/src/features/auth/tests/LoginScreen.test.tsx:generic-api-key:49
+3acafea7ca6e9492183bba90e2f9224b94b8d263:projects/frontend/src/features/auth/tests/authHooks.test.tsx:generic-api-key:52
+3acafea7ca6e9492183bba90e2f9224b94b8d263:projects/frontend/src/features/auth/tests/authHooks.test.tsx:generic-api-key:55
+3acafea7ca6e9492183bba90e2f9224b94b8d263:projects/frontend/src/features/auth/tests/authHooks.test.tsx:generic-api-key:64
+3acafea7ca6e9492183bba90e2f9224b94b8d263:projects/frontend/src/features/auth/tests/loginSchema.test.ts:generic-api-key:18
+3acafea7ca6e9492183bba90e2f9224b94b8d263:projects/frontend/src/features/auth/tests/loginSchema.test.ts:generic-api-key:6
+acb67ce7f5fa3db410456b4dc7c7f142d21edb1a:projects/backend/src/test/java/com/example/backend/features/auth/AuthControllerTest.java:generic-api-key:37

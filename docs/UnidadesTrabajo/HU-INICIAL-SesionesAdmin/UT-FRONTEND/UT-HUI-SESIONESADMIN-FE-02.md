@@ -34,6 +34,10 @@ Existe la ruta del grupo admin con búsqueda y acciones.
 - `projects/frontend/src/routes/_authenticated/_admin.tsx`
 - `projects/frontend/src/components/layout/AppSidebar.tsx`
 
+## Seguridad
+
+A01: ocultar no es seguridad; el backend autoriza.
+
 ## Fuera de alcance (no tocar)
 
 - Mobile (el panel de administración es web).
@@ -46,7 +50,3 @@ El admin busca y cierra sesiones.
 
 1. Manual con admin; un usuario normal no ve la entrada (y el backend igual lo rechaza).
 2. `pnpm lint` y `pnpm build` en verde.
-
-## Seguridad
-
-A01: ocultar no es seguridad; el backend autoriza.

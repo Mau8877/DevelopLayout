@@ -12,6 +12,17 @@ Leer las rules de [`backend/`](../../../../.claude/rules/backend/) y [`SEGURIDAD
 
 - `permitAll` en logout para que funcione con el access token vencido; el refresh token y el CSRF son la protección.
 
+## Seguridad
+
+- Sin access token válido a propósito: la credencial es el token de renovación, y en web además el CSRF.
+- La sesión cerrada se rechaza al instante; si Redis falla, se deniega.
+
+## Contrato de datos / recurso HTTP
+
+| Método | Ruta | Respuesta |
+| --- | --- | --- |
+| `POST` | `/api/v1/auth/logout` | 200 siempre (idempotente); en web borra las cookies |
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

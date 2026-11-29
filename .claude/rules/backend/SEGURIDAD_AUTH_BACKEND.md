@@ -9,11 +9,11 @@ globs: projects/backend/**/*
 | Pieza | Estado |
 | --- | --- |
 | Login, `/me`, refresh, logout y token CSRF | Implementado (HU Base, Login, Refresh) |
-| Cierre de sesión | Backend y web probados; falta la validación mobile en emulador (HU Logout) |
-| Recuperación de contraseña y envío de correo | Backend y web probados; falta la validación mobile en emulador (HU OlvidePassword) |
-| Cambio de contraseña con sesión iniciada | Backend y web probados; falta la validación mobile en emulador (HU CambiarPassword) |
+| Cierre de sesión | Implementado y probado en backend, web y mobile (HU Logout) |
+| Recuperación de contraseña y envío de correo | Implementado y probado en backend, web y mobile (HU OlvidePassword) |
+| Cambio de contraseña con sesión iniciada | Implementado y probado en backend, web y mobile (HU CambiarPassword) |
 | Administrar sesiones y consultar la bitácora | Implementado, solo `SUPER_ADMIN` (HU SesionesAdmin, Bitacora) |
-| Mis sesiones (cada usuario las suyas) | Backend y web probados; falta la validación mobile en emulador (HU Sesiones) |
+| Mis sesiones (cada usuario las suyas) | Implementado y probado en backend, web y mobile (HU Sesiones) |
 | Administrar usuarios e invitaciones, solo `SUPER_ADMIN` (HU Usuarios) | Implementado (backend y web) |
 | Cambiar los roles de un usuario, solo `SUPER_ADMIN` (HU Roles) | Implementado (backend y web) |
 

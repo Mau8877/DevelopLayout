@@ -253,6 +253,19 @@ const esPlantilla = readFileSync(join(REPO, 'projects/backend/pom.xml'), 'utf8')
 // * Solo en la plantilla: si alguien agrega un nombre que el script no sabe cambiar,
 // * o quita algo que una regla esperaba, falla acá y no en el proyecto de otra persona.
 describe('la plantilla real', { skip: !esPlantilla && 'el proyecto ya está inicializado' }, () => {
+  it('renombra todos los contenedores, volúmenes y redes que declaran los compose', () => {
+    for (const archivo of ['docker-compose.yml', 'docker-compose.prod.yml']) {
+      const texto = readFileSync(join(REPO, archivo), 'utf8');
+      const nombres = [...texto.matchAll(/^\s+(?:container_)?name: (app-[\w-]+)/gm)].map((m) => m[1]);
+
+      assert.ok(nombres.length > 8, archivo);
+      for (const nombre of nombres) {
+        assert.ok(transformar(archivo, `name: ${nombre}
+`, crearReglas(valores)).includes(`${valores.slug}-`), `${archivo}: ${nombre}`);
+      }
+    }
+  });
+
   it('no deja nombres de la plantilla y todas las reglas encuentran algo', () => {
     const plan = planificar(REPO, valores);
 

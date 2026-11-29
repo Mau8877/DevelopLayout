@@ -46,6 +46,10 @@ Queda creado el schema `authentication` y en él quedan creadas `usuario`, `rol`
 - `docs/BASE_DE_DATOS.mermaid`
 - `.claude/rules/backend/SCHEMAS_BD_BACKEND.md`
 
+## Seguridad
+
+A01/A02: RLS forzado y sin política `USING (true)`; sin datos por defecto sensibles en la migración (no se siembra ninguna contraseña).
+
 ## Fuera de alcance (no tocar)
 
 - Models Java, repositorios y enums (UT-HUI-BASE-BE-03).
@@ -67,7 +71,3 @@ Flyway aplica la migración en una base vacía y las tres tablas existen con RLS
 6. `SELECT table_name FROM information_schema.tables WHERE table_schema = 'authentication'` lista `usuario`, `rol`, `usuario_rol`, `sesion` y `bitacora`; con `table_schema = 'public'` solo aparece `flyway_schema_history`.
 7. El diagrama de `docs/BASE_DE_DATOS.mermaid` coincide con `\d authentication.*` en `psql` (mismas tablas, columnas y FK) y se renderiza en la vista previa de Mermaid sin errores.
 8. `INSERT` en `sesion` con un `usuario_codigo` que no corresponde al `usuario_id` falla por la FK compuesta.
-
-## Seguridad
-
-A01/A02: RLS forzado y sin política `USING (true)`; sin datos por defecto sensibles en la migración (no se siembra ninguna contraseña).

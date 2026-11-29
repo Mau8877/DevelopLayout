@@ -8,6 +8,16 @@
 
 Leer las rules de [`mobile/`](../../../../.claude/rules/mobile/) y [`SEGURIDAD_OWASP.md`](../../../../.claude/rules/SEGURIDAD_OWASP.md). Estas fichas **no** sustituyen esas reglas: si hay conflicto, ganan las rules del proyecto.
 
+## Seguridad
+
+- Los tokens nuevos van al almacenamiento seguro. Solo un 401 o 403 los borra.
+
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `POST /api/v1/auth/refresh`
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

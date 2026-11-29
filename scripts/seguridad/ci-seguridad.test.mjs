@@ -34,3 +34,20 @@ describe('acciones de GitHub fijadas por SHA', () => {
     });
   }
 });
+
+describe('descarga de Maven verificada (A03)', () => {
+  const raizRepo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+  const leerArchivo = (ruta) => readFileSync(join(raizRepo, ruta), 'utf8').replaceAll('\r\n', '\n');
+
+  it('el wrapper fija la huella SHA-256 de la distribución', () => {
+    assert.match(leerArchivo('projects/backend/.mvn/wrapper/maven-wrapper.properties'),
+      /^distributionSha256Sum=[0-9a-f]{64}$/m);
+  });
+
+  it('si la huella no coincide, el CI falla en vez de usar otro Maven', () => {
+    const ci = leerArchivo('.github/workflows/ci.yml');
+    const preparaciones = ci.match(/- name: Preparar Maven/g).length;
+
+    assert.equal(ci.match(/Failed to validate Maven distribution' <<< "\$salida"[\s\S]*?exit 1/g)?.length, preparaciones);
+  });
+});

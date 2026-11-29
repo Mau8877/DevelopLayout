@@ -4,6 +4,8 @@
 | --- | --- | --- | --- | --- |
 | HU-INICIAL-REFRESH | Renovar sesión | Alta |  | Hecha |
 
+> **Validación:** `AuthRefreshTest` y `RefreshTokensTest`; en el navegador, `e2e/sesiones.spec.ts`; en la app, `refresh_interceptor_test.dart`. Nota agregada el 2026-11-28: cita las pruebas que existen y pasan a esa fecha.
+
 **Como:** usuario con sesión iniciada
 **Quiero:** que mi sesión se renueve automáticamente
 **Para:** no tener que volver a iniciar sesión cada 15 minutos
@@ -51,9 +53,11 @@ Depende de [HU-INICIAL-Login](HU-INICIAL-Login.md).
 
 ## Seguridad
 
+- **Datos sensibles:** el token de renovación.
+- **Quién puede hacerlo:** quien presenta el token vigente de una sesión activa de una cuenta activa (CA01, CA05); en la web, además, con la protección CSRF (CA07).
+- **Abuso previsible:** reutilizar un token robado (CA03, CA09), fabricar o alterar uno (CA10), alargar una sesión sin fin (CA08) y aprovechar una caída de la base o de Redis (CA06).
 - Refresh token opaco, guardado solo como hash en `sesion`, nunca en logs (OWASP A07, A09).
 - Un refresh sin conexión, con 429 o con 500 conserva la sesión del cliente.
-
 - La firma solo identifica la sesión: sin la clave no se puede fabricar un token. Si la clave se filtrara, quien conozca el identificador de una sesión podría forzar su revocación, no usarla. Cambiar la clave invalida todas las sesiones.
 
 ## Desarrollador

@@ -49,7 +49,7 @@ describe('LoginScreen', () => {
     await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }))
 
     await waitFor(() => expect(navigate).toHaveBeenCalledWith({ to: '/dashboard' }))
-    expect(post).toHaveBeenCalledWith('/auth/login', { email: 'a@b.co', password: 'ClaveSegura123' })
+    expect(post).toHaveBeenCalledWith('/auth/login', { email: 'a@b.co', password: 'ClaveSegura123' }) // gitleaks:allow
   })
 
   it('muestra el error genérico del backend si las credenciales son malas', async () => {

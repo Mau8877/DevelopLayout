@@ -8,6 +8,16 @@
 
 Leer las rules de [`frontend/`](../../../../.claude/rules/frontend/) y [`SEGURIDAD_OWASP.md`](../../../../.claude/rules/SEGURIDAD_OWASP.md). Estas fichas **no** sustituyen esas reglas: si hay conflicto, ganan las rules del proyecto.
 
+## Seguridad
+
+- La web no lee los tokens. Solo un 401 o 403 de la renovación cierra la sesión local.
+
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `POST /api/v1/auth/refresh`
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

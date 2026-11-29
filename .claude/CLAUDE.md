@@ -20,7 +20,7 @@ proyectos independientes más la infraestructura de desarrollo:
   de navegador y de producción, y `update-deps` (ver
   [scripts/README.md](../scripts/README.md)).
 - **`infrastructure/`** — configuración de Docker Compose: nginx (proxy),
-  postgres, redis, minio, prometheus, grafana. `docker-compose.yml` es solo
+  postgres, redis, minio, prometheus, alertmanager, grafana. `docker-compose.yml` es solo
   desarrollo; `docker-compose.prod.yml` es la base de producción (TLS, sin
   `docker.sock`, solo el proxy publica puertos).
 
@@ -75,7 +75,7 @@ docker compose up
 ```
 
 Levanta proxy (puerto 80), frontend (5173), backend (8080), postgres (5432),
-redis (6379), minio (9000/9001), mailpit (8025/1025), prometheus (9090) y grafana (3000), todos
+redis (6379), minio (9000/9001), mailpit (8025/1025), prometheus (9090), alertmanager (9093) y grafana (3000), todos
 publicados solo en `127.0.0.1`. Ver [docs/INFRAESTRUCTURA.md](../docs/INFRAESTRUCTURA.md)
 para el detalle de servicios y variables de entorno, y
 [docs/README.md](../docs/README.md) para el checklist de puesta en marcha de
@@ -105,17 +105,31 @@ la plantilla está en [docs/TUTORIAL.md](../docs/TUTORIAL.md).
 
 ## Cómo se agrega una función
 
+**Obligatorio y en este orden, para toda función o módulo nuevo, aunque quien lo
+pida no mencione la seguridad.** Antes de la primera línea de código se escriben
+la historia y sus unidades, **incluida la de seguridad**, con su tabla OWASP en
+`No verificado`. La documentación no se escribe después; si ya se programó sin
+ella, se dice y se anota en la ficha. Al terminar, cada fila de la tabla pasa a
+`Cumple` solo con una evidencia que se haya ejecutado de verdad: nunca se cita una
+prueba que no existe, que no se corrió o que no comprueba eso.
+
 1. Historia de Usuario con sus criterios
    ([HISTORIAS_DE_USUARIO.md](rules/HISTORIAS_DE_USUARIO.md)).
 2. Unidades de Trabajo por capa
    ([UNIDADES_DE_TRABAJO.md](rules/UNIDADES_DE_TRABAJO.md)).
 3. Código con sus pruebas, incluido el caso de acceso **denegado**.
 4. La **UT de seguridad** de la historia, siempre y al final: comprueba con
-   evidencia que todo lo implementado cumple los tres estándares OWASP.
+   evidencia que todo lo implementado cumple los tres estándares OWASP. Un módulo
+   nuevo se registra además en [docs/MODULOS.md](../docs/MODULOS.md).
 5. En el mismo cambio, lo que corresponda de la tabla de abajo.
+
+Antes de dar el trabajo por terminado se corre `pnpm test:scripts` y las pruebas
+de cada capa tocada. Qué falla solo y qué hay que revisar a mano está en
+[UNIDADES_DE_TRABAJO.md](rules/UNIDADES_DE_TRABAJO.md#qué-se-comprueba-solo-y-qué-no).
 
 | Si cambia... | Se actualiza también |
 | --- | --- |
+| Un módulo `features/` nuevo | `docs/MODULOS.md` |
 | Un endpoint o un DTO | `pnpm openapi:sync` y `pnpm openapi:types` |
 | La base (migración nueva, nunca una ya aplicada) | `docs/BASE_DE_DATOS.mermaid` |
 | Un código de error | `docs/errors/` |

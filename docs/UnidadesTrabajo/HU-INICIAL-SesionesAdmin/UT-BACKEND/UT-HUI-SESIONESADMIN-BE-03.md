@@ -27,6 +27,10 @@ Tests de CA01–CA07.
 
 - `projects/backend/src/test/java/com/example/backend/features/auth/SesionAdminControllerTest.java`
 
+## Seguridad
+
+Evidencia de API5.
+
 ## Fuera de alcance (no tocar)
 
 - Código de producción.
@@ -38,7 +42,3 @@ Pasan.
 ## Validación
 
 1. `./mvnw test` en verde.
-
-## Seguridad
-
-Evidencia de API5.

@@ -34,6 +34,14 @@
 		<!-- JasperReports: todos sus módulos (core, pdf, fonts) se versionan juntos.
 		     No lo administra el BOM de Spring Boot, se fija acá. -->
 		<jasperreports.version>7.1.1</jasperreports.version>
+		<!--
+			Librerías que traen los plugins que sí se ejecutan, en una versión sin vulnerabilidades
+			conocidas. Solo afectan a la compilación (no van en el jar). Se quitan cuando el plugin
+			ya traiga una igual o mayor: `pnpm audit:build` lo comprueba.
+		-->
+		<plexus-utils-3.version>3.6.1</plexus-utils-3.version>
+		<plexus-utils-4.version>4.0.3</plexus-utils-4.version>
+		<plugins.commons-lang3.version>3.18.0</plugins.commons-lang3.version>
 	</properties>
 	<dependencies>
 		<dependency>
@@ -200,6 +208,40 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<dependencies>
+					<dependency>
+						<groupId>org.codehaus.plexus</groupId>
+						<artifactId>plexus-utils</artifactId>
+						<version>${plexus-utils-3.version}</version>
+					</dependency>
+					<dependency>
+						<groupId>org.apache.commons</groupId>
+						<artifactId>commons-lang3</artifactId>
+						<version>${plugins.commons-lang3.version}</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-clean-plugin</artifactId>
+				<dependencies>
+					<dependency>
+						<groupId>org.codehaus.plexus</groupId>
+						<artifactId>plexus-utils</artifactId>
+						<version>${plexus-utils-4.version}</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-resources-plugin</artifactId>
+				<dependencies>
+					<dependency>
+						<groupId>org.codehaus.plexus</groupId>
+						<artifactId>plexus-utils</artifactId>
+						<version>${plexus-utils-3.version}</version>
+					</dependency>
+				</dependencies>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
@@ -219,6 +261,33 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-checkstyle-plugin</artifactId>
 				<version>3.6.0</version>
+				<dependencies>
+					<dependency>
+						<groupId>org.codehaus.plexus</groupId>
+						<artifactId>plexus-utils</artifactId>
+						<version>${plexus-utils-4.version}</version>
+					</dependency>
+					<dependency>
+						<groupId>org.apache.commons</groupId>
+						<artifactId>commons-lang3</artifactId>
+						<version>${plugins.commons-lang3.version}</version>
+					</dependency>
+					<dependency>
+						<groupId>commons-beanutils</groupId>
+						<artifactId>commons-beanutils</artifactId>
+						<version>1.11.0</version>
+					</dependency>
+					<dependency>
+						<groupId>com.google.guava</groupId>
+						<artifactId>guava</artifactId>
+						<version>33.7.2-jre</version>
+					</dependency>
+					<dependency>
+						<groupId>org.iq80.snappy</groupId>
+						<artifactId>snappy</artifactId>
+						<version>0.5</version>
+					</dependency>
+				</dependencies>
 				<configuration>
 					<configLocation>checkstyle.xml</configLocation>
 					<consoleOutput>true</consoleOutput>

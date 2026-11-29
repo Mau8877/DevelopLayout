@@ -118,13 +118,19 @@ export function completar(existente, ejemplo, resolver) {
  * los valores nunca salen de acá. Los CAMBIAME y las claves ausentes se informan aparte.
  */
 function diferencias(raiz, backend) {
-  return [...backend].flatMap(([clave, valor]) => {
+  const usuario = backend.get('SPRING_DATASOURCE_USERNAME');
+  // ! Un superusuario ignora RLS: la aplicación nunca se conecta con el dueño de la base.
+  const conSuperusuario = usuario !== undefined && (usuario === 'postgres' || usuario === raiz.get('POSTGRES_USER'));
+  const rol = conSuperusuario
+    ? ['SPRING_DATASOURCE_USERNAME (es el superusuario o el dueño y se salta RLS: usa app_runtime)']
+    : [];
+  return rol.concat([...backend].flatMap(([clave, valor]) => {
     if (!Object.hasOwn(DEBEN_COINCIDIR, clave)) return [];
     const claveRaiz = DEBEN_COINCIDIR[clave];
     const original = raiz.get(claveRaiz);
     if (original === undefined || esPlaceholder(original) || esPlaceholder(valor)) return [];
     return original === valor ? [] : [`${clave} (raíz: ${claveRaiz})`];
-  });
+  }));
 }
 
 /** Solo avisa: una URL local distinta puede ser a propósito (otro Postgres de la máquina). */

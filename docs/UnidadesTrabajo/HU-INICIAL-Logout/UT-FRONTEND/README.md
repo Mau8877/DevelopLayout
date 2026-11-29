@@ -8,6 +8,16 @@
 
 Leer las rules de [`frontend/`](../../../../.claude/rules/frontend/) y [`SEGURIDAD_OWASP.md`](../../../../.claude/rules/SEGURIDAD_OWASP.md). Estas fichas **no** sustituyen esas reglas: si hay conflicto, ganan las rules del proyecto.
 
+## Seguridad
+
+- Al salir se limpia la caché, también si el servidor no responde.
+
+## Contrato de datos / recurso HTTP
+
+La capa no define rutas de la API: consume estas.
+
+- `POST /api/v1/auth/logout`
+
 ## Orden de ejecución
 
 | Código | Nombre | Depende de |

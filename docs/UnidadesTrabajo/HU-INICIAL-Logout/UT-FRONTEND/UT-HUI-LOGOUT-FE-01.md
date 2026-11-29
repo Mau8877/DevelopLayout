@@ -27,6 +27,10 @@ Existe `useLogout` que llama a la API y limpia todo.
 
 - `projects/frontend/src/features/auth/api/useLogout.ts`
 
+## Seguridad
+
+A07: nada de datos del usuario tras salir.
+
 ## Fuera de alcance (no tocar)
 
 - El botón en la interfaz (UT 02).
@@ -38,7 +42,3 @@ Aunque el servidor falle, el cliente queda sin sesión.
 ## Validación
 
 1. `pnpm test`: éxito y fallo de red limpian la caché.
-
-## Seguridad
-
-A07: nada de datos del usuario tras salir.

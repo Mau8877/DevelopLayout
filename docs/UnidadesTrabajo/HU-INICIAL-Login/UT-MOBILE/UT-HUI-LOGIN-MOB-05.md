@@ -34,6 +34,10 @@ Existe `LoginScreen` con validación y manejo de errores.
 - `projects/mobile/lib/shared/widgets/app_text_field.dart`
 - `projects/mobile/lib/shared/widgets/app_button.dart`
 
+## Seguridad
+
+MASVS-PRIVACY: sin PII en logs; MASVS-PLATFORM: sin deep links.
+
 ## Fuera de alcance (no tocar)
 
 - Router y redirect (UT 06).
@@ -47,7 +51,3 @@ El usuario envía credenciales y ve los errores.
 
 1. `flutter run` contra el backend: login correcto y fallido.
 2. `flutter analyze` limpio.
-
-## Seguridad
-
-MASVS-PRIVACY: sin PII en logs; MASVS-PLATFORM: sin deep links.

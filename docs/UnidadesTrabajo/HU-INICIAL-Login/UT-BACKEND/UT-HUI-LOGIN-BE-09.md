@@ -30,6 +30,10 @@ Quedan tests de controller que cubren los CA de la HU.
 
 - `projects/backend/src/test/java/com/example/backend/features/auth/AuthControllerTest.java`
 
+## Seguridad
+
+Evidencia de A01/A07/A10 y de que el CSRF no se salta desde web.
+
 ## Fuera de alcance (no tocar)
 
 - Modificar código de producción (si falla, se corrige en su UT).
@@ -42,7 +46,3 @@ Todos los casos pasan en verde.
 
 1. `./mvnw test` pasa.
 2. Cada CA de la HU tiene al menos un test (ver tabla del README).
-
-## Seguridad
-
-Evidencia de A01/A07/A10 y de que el CSRF no se salta desde web.

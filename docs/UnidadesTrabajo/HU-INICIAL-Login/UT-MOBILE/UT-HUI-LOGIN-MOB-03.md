@@ -30,6 +30,10 @@ Existen los modelos y el service de login.
 - `projects/mobile/lib/features/auth/models/login_response.dart`
 - `projects/mobile/lib/features/auth/services/auth_service.dart`
 
+## Seguridad
+
+MASVS-STORAGE/PRIVACY: sin credenciales ni tokens en logs.
+
 ## Fuera de alcance (no tocar)
 
 - Providers y pantallas.
@@ -42,7 +46,3 @@ El service devuelve el usuario y deja los tokens guardados.
 ## Validación
 
 1. Tests de parsing y de `AuthService` con Dio falso (éxito y `ApiException`).
-
-## Seguridad
-
-MASVS-STORAGE/PRIVACY: sin credenciales ni tokens en logs.
