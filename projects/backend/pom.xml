@@ -39,8 +39,8 @@
 			conocidas. Solo afectan a la compilación (no van en el jar). Se quitan cuando el plugin
 			ya traiga una igual o mayor: `pnpm audit:build` lo comprueba.
 		-->
-		<plexus-utils-3.version>3.6.1</plexus-utils-3.version>
-		<plexus-utils-4.version>4.0.3</plexus-utils-4.version>
+		<plexus-utils-3.version>4.2.0</plexus-utils-3.version>
+		<plexus-utils-4.version>4.2.0</plexus-utils-4.version>
 		<plugins.commons-lang3.version>3.18.0</plugins.commons-lang3.version>
 	</properties>
 	<dependencies>
