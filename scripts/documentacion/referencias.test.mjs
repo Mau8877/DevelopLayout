@@ -16,14 +16,29 @@ import { fileURLToPath } from 'node:url';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
+// * Solo cuenta lo que git versionaría, nunca lo que haya en el disco: así el resultado es
+// * el mismo en una máquina con `.env` y dependencias instaladas que en el CI.
+const versionados = new Set(execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+  { cwd: raiz, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).split('\0')
+  .filter((f) => f && existsSync(join(raiz, f))));
+const carpetas = new Set([...versionados].flatMap((f) => {
+  const partes = f.split('/');
+  return partes.slice(1).map((_, i) => partes.slice(0, i + 1).join('/'));
+}));
+
+/** Un archivo o carpeta del repositorio, o el que se crea a partir de su `.example` (los `.env`). */
+export function enElRepositorio(ruta, archivos = versionados, dirs = carpetas) {
+  const limpia = ruta.replace(/\/$/, '') || '.';
+  return limpia === '.' || archivos.has(limpia) || dirs.has(limpia) || archivos.has(`${limpia}.example`);
+}
+
 // `project:init` quita este comando: así se sabe si esto sigue siendo la plantilla.
 const esPlantilla = Boolean(JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8')).scripts['test:init']);
 
 // En un proyecto ya creado, las fichas `HU-INICIAL-*` son historia heredada: su código
 // puede cambiar o borrarse (la guía pide quitar los ejemplos) sin que haya que tocarlas.
-const todos = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '*.md'],
-  { cwd: raiz, encoding: 'utf8' }).split('\0').filter((f) => f && existsSync(join(raiz, f)));
-const documentos = todos.filter((f) => esPlantilla || !f.includes('HU-INICIAL-'));
+const documentos = [...versionados]
+  .filter((f) => f.endsWith('.md') && (esPlantilla || !f.includes('HU-INICIAL-')));
 
 const leer = (archivo) => readFileSync(join(raiz, archivo), 'utf8').replace(/\r\n/g, '\n');
 const sinBloques = (texto) => texto.replace(/^[ \t]*```[\s\S]*?^[ \t]*```/gm, '');
@@ -68,9 +83,9 @@ function paqueteJava(carpeta = 'projects/backend/src/main/java') {
 const PAQUETE = paqueteJava();
 
 function existe(ruta) {
-  if (ruta.startsWith('routes/')) return existsSync(join(raiz, 'projects/frontend/src', ruta));
+  if (ruta.startsWith('routes/')) return enElRepositorio(`projects/frontend/src/${ruta}`);
   // La documentación de la plantilla no se renombra: se busca en el paquete que haya hoy.
-  return existsSync(join(raiz, ruta.replace(/(\/java\/)com\/[\w/]*?backend(?=\/)/, `$1${PAQUETE}`)));
+  return enElRepositorio(ruta.replace(/(\/java\/)com\/[\w/]*?backend(?=\/)/, `$1${PAQUETE}`));
 }
 
 function ancla(titulo) {
@@ -97,7 +112,7 @@ describe('referencias de la documentación', () => {
         .filter((destino) => {
           const [ruta, fragmento] = destino.split('#');
           const real = ruta ? posix.join(posix.dirname(doc), decodeURIComponent(ruta)) : doc;
-          if (!existsSync(join(raiz, real))) return true;
+          if (!enElRepositorio(real)) return true;
           return Boolean(fragmento) && real.endsWith('.md') && !anclas(real).has(decodeURIComponent(fragmento));
         })
         .map((destino) => `${doc} -> ${destino}`);
@@ -130,6 +145,18 @@ describe('referencias de la documentación', () => {
     });
 
     assert.deepEqual(faltan, []);
+  });
+
+  it('no da por bueno lo que solo está en el disco', () => {
+    const archivos = new Set(['projects/web/.env.example', 'projects/web/src/a.ts']);
+    const dirs = new Set(['projects', 'projects/web', 'projects/web/src']);
+    const esta = (ruta) => enElRepositorio(ruta, archivos, dirs);
+
+    assert.ok(esta('projects/web/src/a.ts'));
+    assert.ok(esta('projects/web/src/'));
+    assert.ok(esta('projects/web/.env'), 'se crea a partir de su ejemplo');
+    assert.ok(!esta('projects/otra/.env'), 'sin ejemplo en el repositorio no vale');
+    assert.ok(!esta('projects/web/dist/a.js'));
   });
 
   it('el control detecta lo que debe', () => {
